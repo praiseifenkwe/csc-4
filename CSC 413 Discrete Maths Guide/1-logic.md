@@ -6,6 +6,29 @@
 
 ---
 
+## 🎯 What you must be able to DO (read this first)
+This whole page boils down to these skills. Each one has a mini exam question. If you can answer it, move on. If not, open the section.
+
+| # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
+|---|---|---|---|---|
+| 1 | say whether a sentence is a proposition | Is "Close the door!" a proposition? | No (a command) | [§1](#1-propositions) |
+| 2 | fill in a truth table for any connective | p = T, q = F: find p → q and p ↔ q | F, F | [§2](#2-the-6-connectives--truth-tables) |
+| 3 | work out a bigger formula's value | p = F, q = T, r = F: (p ∨ q) ∧ ¬r | T ∧ T = **T** | [§2](#2-the-6-connectives--truth-tables) |
+| 4 | turn "only if / sufficient / necessary / unless" into → | "You pass only if you study" (p, s) | p → s | [§3](#3-the-conditional--the-tricky-one) |
+| 5 | translate an English sentence into symbols | "It's hot and not sunny" (h, s) | h ∧ ¬s | [§4](#4-translating-english--logic) |
+| 6 | write the converse, contrapositive, inverse and say which is equivalent | Contrapositive of p → q? | ¬q → ¬p (the equivalent one) | [§5](#5-converse-contrapositive-inverse) |
+| 7 | 📝 draw a full truth table and say tautology / contradiction / contingency | Classify p ∨ ¬p | tautology | [§6](#6-tautology-contradiction-contingency) |
+| 8 | negate using De Morgan | ¬(p ∧ q) = ? | ¬p ∨ ¬q | [§7](#7-logical-equivalences-the-laws) |
+| 9 | 📝 **prove an equivalence/tautology with the laws, naming each law** (asked most) | Show ¬(p → q) ≡ p ∧ ¬q | ¬(¬p ∨ q) → ¬¬p ∧ ¬q (De Morgan) → p ∧ ¬q (double negation) | [§8](#8-proving-with-the-laws) |
+| 10 | say if a formula is satisfiable | Is p ∧ ¬p satisfiable? | No | [§9](#9-satisfiability) |
+| 11 | do OR / AND / XOR on bit strings | 1100 XOR 1010 | 0110 | [§10](#10-bit-strings) |
+| 12 | 📝 evaluate a sentence from a data table | (see the phones example) | | [§11](#11-evaluating-propositions-from-data-asked-202122) |
+| 13 | 📝 solve a "who says what" logic puzzle | (see the professors example) | | [§12](#12-logic-puzzles-asked-202122) |
+
+📝 = shows up as **theory** (written/solving). The rest usually come as **objectives**.
+
+---
+
 ## 1. Propositions
 **A proposition is a declarative sentence that is either TRUE or FALSE, but not both.**
 

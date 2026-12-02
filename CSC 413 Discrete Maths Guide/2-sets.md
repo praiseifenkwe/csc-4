@@ -6,6 +6,25 @@
 
 ---
 
+## 🎯 What you must be able to DO (read this first)
+| # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
+|---|---|---|---|---|
+| 1 | switch between listing and set-builder | List {x ∈ Z \| 0 < x < 4} | {1, 2, 3} | [§2](#2-notation) |
+| 2 | name the number sets | Is −3 in N? In Z? | No, yes | [§3](#3-standard-number-sets) |
+| 3 | ⭐ tell ∈ from ⊆ (objective favourite) | A = {1, {2}}. Is 2 ∈ A? Is {2} ∈ A? | F, T | [§4](#4-subsets-and-the-empty-set) |
+| 4 | count \|S\| | \|{1, 1, {1}, ∅}\| | 3 | [§5](#5-cardinality-s) |
+| 5 | list a power set and count it | \|P({a, b, c})\| | 8 | [§6](#6-power-set) |
+| 6 | write and count a Cartesian product | A = {1,2}, B = {x}: A × B | {(1,x), (2,x)}, size 2 | [§7](#7-tuples-and-the-cartesian-product) |
+| 7 | do ∪ ∩ − ⊕ and complement | A = {1,2,3}, B = {2,4}: A ⊕ B | {1, 3, 4} | [§8](#8-set-operations) |
+| 8 | 📝 **solve a 3-set inclusion–exclusion word problem + draw the Venn** (asked 3 times) | (Java/Python/C++ example) | x = 6 | [§8](#-inclusionexclusion-for-3-sets-asked-in-3-past-papers) |
+| 9 | use the set laws | complement(A ∪ B) = ? | Ā ∩ B̄ | [§9](#9-set-identities-laws) |
+| 10 | 📝 **prove a set identity** (laws or set-builder) | Show complement(A ∩ B) = Ā ∪ B̄ | see §10(a) | [§10](#10-proofs) |
+| 11 | write sets as bit strings and operate on them | U = {a,b,c,d}, {a, c} as bits | 1010 | [§11](#11-sets-as-bit-strings) |
+
+📝 = theory (written/solving). The rest usually come as objectives.
+
+---
+
 ## 1. What is a set?
 **A set is an unordered collection of distinct objects, called elements (members).**
 - **Unordered:** {1, 2, 3} = {3, 1, 2}

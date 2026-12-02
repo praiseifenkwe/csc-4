@@ -6,6 +6,22 @@
 
 ---
 
+## 🎯 What you must be able to DO (read this first)
+| # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
+|---|---|---|---|---|
+| 1 | plug a value into a predicate | P(x): x > 3. P(2)? | F | [§2](#2-universe-of-discourse-predicates-propositional-functions) |
+| 2 | 📝 find a **truth set** (asked 2019/20, 2024/25) | Domain Z, x² < 3 | {−1, 0, 1} | [§2](#truth-set-asked-in-201920-and-202425) |
+| 3 | say if ∀x / ∃x statements are T or F | Domain {1,2,3}: ∀x (x < 3)? | F (x = 3) | [§3](#3-the-two-quantifiers) |
+| 4 | handle two quantifiers (order matters) | Domain Z: ∀x ∃y (x + y = 0)? | T (y = −x) | [§5](#5-multiple-quantifiers-order-matters) |
+| 5 | negate a quantified statement | ¬∀x P(x) = ? | ∃x ¬P(x) | [§6](#6-negating-quantifiers-de-morgan) |
+| 6 | 📝 **translate English into predicates** (asked almost every year) | "Every lecturer is strict" (L, S) | ∀x (L(x) → S(x)) | [§8](#8-translating-english--logic-expressions) |
+| 7 | 📝 translate "some / no / not all" | "Some students are lazy" (S, L) | ∃x (S(x) ∧ L(x)) | [§8](#8-translating-english--logic-expressions) |
+| 8 | know what pre/postconditions and Prolog facts/rules are | What is checked before a program runs? | the precondition | [§9](#9-preconditions-and-postconditions), [§10](#10-logic-programming-prolog) |
+
+📝 = theory (written/solving). The rest usually come as objectives.
+
+---
+
 ## 1. Why propositions aren't enough
 "If Zeph is an octopus then Zeph has 8 limbs": p → q. If Zeph isn't an octopus, it's **True** just because F → anything is T. That's unsatisfying, because propositional logic ignores **meaning**.
 

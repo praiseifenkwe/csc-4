@@ -6,6 +6,26 @@
 
 ---
 
+## 🎯 What you must be able to DO (read this first)
+| # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
+|---|---|---|---|---|
+| 1 | define the key terms (cut vertex, bridge, regular, complete, tree…) | What is a bridge? | an edge whose removal disconnects the graph | [§1](#1-basics) |
+| 2 | name the graph type (simple / multi / pseudo / directed) | Loops allowed, undirected? | pseudograph | [§2](#2-types-of-graph) |
+| 3 | find degrees, in-degree, out-degree | (see the directed example) | | [§3](#3-adjacent-incident-degree) |
+| 4 | use handshaking: Σdeg = 2\|E\| | Degrees 3, 3, 2, 2: how many edges? | 10/2 = 5 | [§4](#4-handshaking-theorem) |
+| 5 | count vertices/edges of Kₙ, Cₙ, Wₙ, Qₙ, Kₘ,ₙ | Edges of K₆? | 15 | [§5](#5-special-graphs-kₙ-cₙ-wₙ-qₙ-kₘₙ) |
+| 6 | say if a graph is bipartite | Is C₅ bipartite? | No (odd cycle) | [§6](#6-bipartite-graphs) |
+| 7 | write an adjacency matrix / list | (see the example) | | [§8](#8-representing-graphs) |
+| 8 | 📝 decide if two graphs are isomorphic and justify | different degree lists? | not isomorphic | [§9](#9-isomorphism) |
+| 9 | 📝 **colour a graph / solve a scheduling problem with Welch-Powell and find χ** (asked a lot) | χ of a triangle? | 3 | [§10](#10-graph-colouring) |
+| 10 | 📝 trace DFS (stack) and BFS (queue) | Which uses a queue? | BFS | [§11](#11-finding-a-path-dfs-vs-bfs) |
+| 11 | 📝 nearest-neighbour TSP route + total | (see the cities example) | | [§12](#12-travelling-salesman--hamilton-circuits) |
+| 12 | 📝 **find a minimum spanning tree with Kruskal / Prim** (asked a lot) | Edges in a spanning tree of 8 vertices? | 7 | [§13](#13-spanning-trees--mst-kruskal--prim) |
+
+📝 = theory (written/solving). The rest usually come as objectives.
+
+---
+
 ## 1. Basics
 - **Graph G = (V, E):** V = a non-empty set of **vertices** (nodes), E = a set of **edges** (lines joining vertices).
 - Uses in CS: car navigation, databases, web crawlers, networks, computational models.
