@@ -253,6 +253,20 @@ AF 7  ✅ take   → 5 edges = n − 1 (6 vertices). Done.
 
 **Total = 16 + 30 + 52 + 63 + 63 + 66 + 92 = 382** ✅ (matches the slide)
 
+**Prim worked example** (the past-paper a–j graph: ab 6, ac 1, ad 2, cd 2, bd 3, bg 2, gj 19, gh 8, gi 14, dh 15, hi 4, hf 4, ij 5, fi 9, ae 8, eh 8, ef 11, ei 2). Start at **a**. Each step, take the **cheapest edge leaving the tree** (one end in, one end out):
+| Step | Tree so far | Cheapest edge leaving it | Add |
+|---|---|---|---|
+| 1 | {a} | a–c **1** | c |
+| 2 | {a, c} | a–d **2** (c–d 2 ties; either is fine) | d |
+| 3 | {a, c, d} | b–d **3** | b |
+| 4 | {a, b, c, d} | b–g **2** | g |
+| 5 | + g | g–h **8** (ties with a–e 8) | h |
+| 6 | + h | h–i **4** | i |
+| 7 | + i | e–i **2** | e |
+| 8 | + e | h–f **4** | f |
+| 9 | + f | i–j **5** | j |
+**Total = 1 + 2 + 3 + 2 + 8 + 4 + 2 + 4 + 5 = 31**, the same weight as Kruskal on this graph (31), but a slightly different tree. *MST weight is unique; the tree isn't.*
+
 ---
 
 ## ✅ Check yourself

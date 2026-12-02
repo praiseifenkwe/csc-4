@@ -53,6 +53,9 @@
 - ↔ is the **opposite** of ⊕ (that's the slide's question "which operator is the opposite of ↔?" → **XOR**).
 - ¬ is **unary** (one input), the rest are **binary** (two inputs).
 - In this course, "or" means the **inclusive** ∨, not ⊕.
+- **English "or" ≠ logical ∨ (slide caveat):** "4 + 5 = 9 or Nigeria is in Europe" is **T** in logic (one part is T), but it sounds nonsensical in English. Logic only looks at truth values, not meaning.
+- **Exclusive or** example: "The entrée is served with soup or salad" (you can't have both) → ⊕.
+- **Parity remark (slide):** combining only ¬ and ⊕ can never give a column with **3 T's and 1 F** (like ∨ or →). You need other operators for that.
 - **Rows in a truth table = 2ⁿ** for n variables (2 vars → 4, 3 → 8, 4 → 16, 5 → 32).
 
 ---
