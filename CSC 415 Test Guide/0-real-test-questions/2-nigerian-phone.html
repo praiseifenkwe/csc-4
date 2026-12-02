@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nigerian Phone Validator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 10px; }
+        input, button { padding: 8px; }
+        .valid { color: green; }
+        .invalid { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Nigerian Phone Number</h1>
+
+    <form id="phoneForm">
+        <label for="phone">Phone number:</label>
+        <input type="text" id="phone" placeholder="07034188591 or +2347034188591">
+        <button type="submit">Validate</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        // Returns the number as +234XXXXXXXXXX, or null if it isn't valid.
+        //   ^       = start of the text
+        //   \d{10}  = exactly 10 digits
+        //   \+      = a real "+" sign (a plain + means something else in regex)
+        //   $       = end of the text (so nothing extra is allowed after it)
+        function formatNigerianPhone(phone) {
+            // starts with 0, then 10 digits: 07034188591
+            if (/^0\d{10}$/.test(phone)) {
+                return "+234" + phone.slice(1);      // drop the 0, put +234 in front
+            }
+            // starts with +234, then 10 digits: +2347034188591
+            if (/^\+234\d{10}$/.test(phone)) {
+                return phone;                        // already in the right format
+            }
+            return null;                             // anything else is invalid
+        }
+
+        // GRAB the elements
+        const form = document.getElementById("phoneForm");
+        const phoneBox = document.getElementById("phone");
+        const result = document.getElementById("result");
+
+        // LISTEN for submit
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const formatted = formatNigerianPhone(phoneBox.value.trim());
+
+            if (formatted === null) {
+                result.textContent = "Invalid Nigerian phone number";
+                result.className = "invalid";
+            } else {
+                result.textContent = "Valid: " + formatted;   // the single format
+                result.className = "valid";
+            }
+        });
+    </script>
+</body>
+</html>

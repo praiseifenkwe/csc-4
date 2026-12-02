@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>24-hour Time Validator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 10px; }
+        input, button { padding: 8px; }
+        .valid { color: green; }
+        .invalid { color: red; }
+    </style>
+</head>
+<body>
+    <h1>24-hour Time (HH:MM)</h1>
+
+    <form id="timeForm">
+        <label for="time">Time:</label>
+        <input type="text" id="time" placeholder="e.g. 14:30">
+        <button type="submit">Validate</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        // HH:MM from 00:00 to 23:59
+        //   ^ and $        = the WHOLE text must match, nothing extra
+        //   [01]\d         = hours 00-19 (a 0 or 1, then any digit)
+        //   2[0-3]         = hours 20-23
+        //   ( ... | ... )  = either of the two
+        //   :              = a real colon
+        //   [0-5]\d        = minutes 00-59
+        const timePattern = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+        // GRAB the elements
+        const form = document.getElementById("timeForm");
+        const timeBox = document.getElementById("time");
+        const result = document.getElementById("result");
+
+        // LISTEN for submit
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const time = timeBox.value.trim();
+
+            if (timePattern.test(time)) {
+                result.textContent = time + " is a valid time";
+                result.className = "valid";
+            } else {
+                result.textContent = "Invalid. Use HH:MM between 00:00 and 23:59";
+                result.className = "invalid";
+            }
+        });
+    </script>
+</body>
+</html>

@@ -8,6 +8,7 @@ It starts with the order to go through things, then everything you must know wit
 
 | Folder | What's inside |
 |---|---|
+| ⭐ [0-real-test-questions](CSC%20415%20Test%20Guide/0-real-test-questions/README.md) | **the REAL test papers** (Contact Book, Habit Tracker, phone + time validation) with answers |
 | [1-master-template](CSC%20415%20Test%20Guide/1-master-template/) | the todo app + localStorage, fully explained (learn first) |
 | [2-past-test-apps](CSC%20415%20Test%20Guide/2-past-test-apps/) | the 7 tasks past students actually got |
 | [3-class-demos](CSC%20415%20Test%20Guide/3-class-demos/) | the lecturer's real class demos |

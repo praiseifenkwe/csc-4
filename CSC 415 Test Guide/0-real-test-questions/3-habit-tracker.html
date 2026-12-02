@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habit Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 10px; }
+        form input, form select { padding: 8px; margin: 4px 0; }
+        button { padding: 6px 12px; cursor: pointer; }
+        #error { color: red; }
+        .habit {
+            border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin: 8px 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        /* the question: a habit completed today gets a DIFFERENT BACKGROUND */
+        .done-today { background: lightgreen; }
+    </style>
+</head>
+<body>
+    <h1>Habit Tracker</h1>
+
+    <!-- the FORM: habit name + type (daily or weekly) -->
+    <form id="habitForm">
+        <input type="text" id="name" placeholder="Habit name">
+        <select id="type">
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+        </select>
+        <label for="target">Target days per week (weekly only):</label>
+        <input type="number" id="target" min="1" max="7" value="3">
+        <button type="submit">Add habit</button>
+    </form>
+
+    <!-- where the try...catch error message shows -->
+    <p id="error"></p>
+
+    <!-- DISPLAY area: the habit list -->
+    <div id="habitList"></div>
+
+    <script>
+        // ================================================================
+        // PART 1: HELPERS (today's date + the two cookie functions)
+        // ================================================================
+
+        // today as text, e.g. "Wed Dec 02 2026". We store these in each habit.
+        function today() {
+            return new Date().toDateString();
+        }
+
+        // SAVE a cookie.  encodeURIComponent makes the JSON safe to put in a cookie.
+        // max-age = how many seconds the cookie lives (here: 1 year)
+        function setCookie(name, value) {
+            document.cookie = name + "=" + encodeURIComponent(value) + "; max-age=31536000; path=/";
+        }
+
+        // READ a cookie.  document.cookie is ONE string like "habits=...; theme=dark"
+        // so we split it into pieces and find the one starting with "habits="
+        function getCookie(name) {
+            const pieces = document.cookie.split("; ");
+            for (let piece of pieces) {
+                if (piece.startsWith(name + "=")) {
+                    return decodeURIComponent(piece.slice(name.length + 1));   // the part after "name="
+                }
+            }
+            return null;   // no cookie with that name yet
+        }
+
+        // ================================================================
+        // PART 2: THE CLASSES
+        // ================================================================
+
+        // ---- Habit: a daily habit ----
+        class Habit {
+            constructor(name, doneDates) {
+                this.name = name;
+                this.type = "daily";
+                this.doneDates = doneDates || [];   // the days it was done, e.g. ["Wed Dec 02 2026"]
+            }
+
+            isDoneToday() {
+                return this.doneDates.includes(today());
+            }
+
+            // the question: THROW an error if it's already marked done today
+            markDone() {
+                if (this.isDoneToday()) {
+                    throw new Error('"' + this.name + '" has already been marked done today');
+                }
+                this.doneDates.push(today());
+            }
+
+            // the "toggle" back: remove today from the list
+            unmarkDone() {
+                this.doneDates = this.doneDates.filter(function (d) {
+                    return d !== today();
+                });
+            }
+
+            // the number of days completed = how many dates are in the list
+            display() {
+                return this.name + " (daily): " + this.doneDates.length + " day(s) completed";
+            }
+        }
+
+        // ---- WeeklyHabit: a Habit PLUS a target number of days per week ----
+        class WeeklyHabit extends Habit {
+            constructor(name, target, doneDates) {
+                super(name, doneDates);   // let Habit's constructor fill name + doneDates
+                this.type = "weekly";
+                this.target = target;
+            }
+
+            // how many of the done dates are in THIS week (Sunday to today)
+            doneThisWeek() {
+                const startOfWeek = new Date();
+                startOfWeek.setHours(0, 0, 0, 0);                              // midnight today
+                startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay()); // back to Sunday
+                return this.doneDates.filter(function (d) {
+                    return new Date(d) >= startOfWeek;
+                }).length;
+            }
+
+            // OVERRIDE display(): show the progress, e.g. 2/3
+            display() {
+                return this.name + " (weekly): " + this.doneThisWeek() + "/" + this.target +
+                       " this week, " + this.doneDates.length + " day(s) completed";
+            }
+        }
+
+        // ---- HabitTracker: holds the array of habits + the actions ----
+        class HabitTracker {
+            constructor() {
+                this.habits = [];
+                this.load();          // fill the array from the cookie at the start
+            }
+
+            add(habit) {
+                this.habits.push(habit);
+                this.save();
+            }
+
+            // if habit.markDone() throws, the error goes up to the try...catch on the page
+            markDone(habit) {
+                habit.markDone();
+                this.save();          // only reached when there was no error
+            }
+
+            unmarkDone(habit) {
+                habit.unmarkDone();
+                this.save();
+            }
+
+            save() {
+                setCookie("habits", JSON.stringify(this.habits));
+            }
+
+            load() {
+                const text = getCookie("habits");
+                const data = text ? JSON.parse(text) : [];
+
+                // ⚠ JSON.parse gives back PLAIN objects with no methods,
+                //    so turn each one back into a real Habit / WeeklyHabit
+                this.habits = data.map(function (h) {
+                    if (h.type === "weekly") {
+                        return new WeeklyHabit(h.name, h.target, h.doneDates);
+                    }
+                    return new Habit(h.name, h.doneDates);
+                });
+            }
+        }
+
+        // ================================================================
+        // PART 3: THE PAGE
+        // ================================================================
+
+        const tracker = new HabitTracker();   // creating it also loads the saved habits
+
+        // GRAB the elements
+        const form = document.getElementById("habitForm");
+        const nameBox = document.getElementById("name");
+        const typeBox = document.getElementById("type");
+        const targetBox = document.getElementById("target");
+        const errorBox = document.getElementById("error");
+        const habitList = document.getElementById("habitList");
+
+        // ---- ADD: when the form is submitted ----
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = nameBox.value.trim();
+            if (name === "") {
+                errorBox.textContent = "Please type a habit name";
+                return;
+            }
+
+            // weekly → WeeklyHabit with its target, otherwise a normal Habit
+            if (typeBox.value === "weekly") {
+                tracker.add(new WeeklyHabit(name, Number(targetBox.value)));
+            } else {
+                tracker.add(new Habit(name));
+            }
+
+            errorBox.textContent = "";
+            form.reset();
+            showHabits();
+        });
+
+        // ---- SHOW: draw every habit ----
+        function showHabits() {
+            habitList.innerHTML = "";           // wipe the page list (the data is untouched)
+
+            for (let habit of tracker.habits) {
+                const div = document.createElement("div");
+                div.className = "habit";
+
+                // done today? add the class that gives a different background
+                if (habit.isDoneToday()) {
+                    div.classList.add("done-today");
+                }
+
+                // the text comes from display(): the overridden one for weekly habits
+                const text = document.createElement("span");
+                text.textContent = habit.display();
+                div.appendChild(text);
+
+                // "Done today" button: TRY to mark it; if it throws, CATCH and show the error
+                const doneBtn = document.createElement("button");
+                doneBtn.textContent = "Done today";
+                doneBtn.addEventListener("click", function () {
+                    try {
+                        tracker.markDone(habit);
+                        errorBox.textContent = "";
+                        showHabits();
+                    } catch (err) {
+                        errorBox.textContent = err.message;
+                    }
+                });
+                div.appendChild(doneBtn);
+
+                // the toggle back: only shown when it's done today
+                if (habit.isDoneToday()) {
+                    const undoBtn = document.createElement("button");
+                    undoBtn.textContent = "Undo";
+                    undoBtn.addEventListener("click", function () {
+                        tracker.unmarkDone(habit);
+                        errorBox.textContent = "";
+                        showHabits();
+                    });
+                    div.appendChild(undoBtn);
+                }
+
+                habitList.appendChild(div);
+            }
+        }
+
+        // draw the saved habits when the page first opens
+        showHabits();
+    </script>
+</body>
+</html>

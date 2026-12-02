@@ -1,9 +1,14 @@
 # CSC 415 / 434: Practical Test. Everything You MUST Know
 
+## 🚨 NEW: the REAL test papers → [0-real-test-questions](0-real-test-questions/README.md)
+Two real papers (Contact Book + Habit Tracker). They need **classes, extends, throw/try...catch, localStorage/cookies, regex validation**.
+**Read that page FIRST.** The rest of this guide is the foundation it builds on (forms, DOM, createElement, JSON).
+
 ## 🧭 Start here: the order to go through things
 
 | Order | Where | What to do | Time |
 |---|---|---|---|
+| **0** | [**0-real-test-questions/**](0-real-test-questions/README.md) | ⭐ The real papers: new concepts + all 4 answers, question → code with comments. | 45 min |
 | **1** | **This page** (below) | Read sections 1–8. This is everything you must know. | 30 min |
 | **2** | [1-master-template/](1-master-template/) | Open `todo-explained.html` in a browser, use it, then read the code top to bottom. | 20 min |
 | **3** | [my-practice/](my-practice/) | Rebuild the todo app yourself in `practice.html`. | 30 min |
@@ -13,6 +18,7 @@
 | — | [_extras/](_extras/) | ⚪ **Ignore for the test.** Older practice files and the long theory guide. | — |
 
 ### 📱 Reading on your phone? Follow this route
+0. ⭐ [**0-real-test-questions**](0-real-test-questions/README.md): the REAL papers, new concepts + full answers ← **start here**
 1. **This page, sections 1–11** (scroll down). Everything you must know, with all the code inline. ← the most important part
 2. [**4-small-tasks**](4-small-tasks/README.md): file extension + URL questions, with commented code
 3. [**1-master-template/todo-explained.html**](1-master-template/todo-explained.html): the full todo app as code; read the `QUESTION` / `WHY` comments
