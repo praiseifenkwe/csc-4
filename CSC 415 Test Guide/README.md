@@ -9,6 +9,7 @@
 | **3** | [my-practice/](my-practice/) | Rebuild the todo app yourself in `practice.html`. | 30 min |
 | **4** | [2-past-test-apps/](2-past-test-apps/) | The 7 actual past test tasks. Use each one, then skim its code. | 30 min |
 | **5** | [3-class-demos/](3-class-demos/) | The lecturer's real class demos. Short, so read them all. | 15 min |
+| **6** | [4-small-tasks/](4-small-tasks/) | Past test questions: **file extension** + **URL path & query**. Question → code with comments. | 10 min |
 | — | [_extras/](_extras/) | ⚪ **Ignore for the test.** Older practice files and the long theory guide. | — |
 
 > **On a computer:** open the `.html` files in Chrome to run them; open them in VS Code to read the code.

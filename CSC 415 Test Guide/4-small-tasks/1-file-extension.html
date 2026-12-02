@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>File Extension</title>
+</head>
+<body>
+    <h1>File Extension Finder</h1>
+
+    <!-- where the user types the file name -->
+    <input type="text" id="fileName" placeholder="e.g. notes.txt">
+    <button id="checkBtn">Get extension</button>
+
+    <!-- where the answer appears -->
+    <p id="result"></p>
+
+    <script>
+        // the function from above
+        function getFileExtension(fileName) {
+            const dot = fileName.lastIndexOf(".");
+            if (dot === -1) {
+                return "No extension";
+            }
+            return fileName.slice(dot + 1);
+        }
+
+        // GRAB the elements
+        const fileNameBox = document.getElementById("fileName");
+        const checkBtn = document.getElementById("checkBtn");
+        const result = document.getElementById("result");
+
+        // LISTEN for the click
+        checkBtn.addEventListener("click", function () {
+            // READ what was typed (trim removes extra spaces)
+            const name = fileNameBox.value.trim();
+
+            // empty? tell them and stop
+            if (name === "") {
+                result.textContent = "Please type a file name";
+                return;
+            }
+
+            // SHOW the answer
+            result.textContent = "Extension: " + getFileExtension(name);
+        });
+    </script>
+</body>
+</html>

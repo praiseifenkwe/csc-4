@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>URL Parser</title>
+</head>
+<body>
+    <h1>URL Parser</h1>
+
+    <!-- a FORM: pressing Enter or clicking the button triggers "submit" -->
+    <form id="form">
+        <input type="text" id="url" placeholder="https://site.com/students/list?level=400&dept=csc" size="50">
+        <button type="submit">Parse</button>
+    </form>
+
+    <!-- where the results appear -->
+    <div id="output"></div>
+
+    <script>
+        // GRAB the elements
+        const form = document.getElementById("form");
+        const urlBox = document.getElementById("url");
+        const output = document.getElementById("output");
+
+        // LISTEN for submit
+        form.addEventListener("submit", function (e) {
+            // stop the form from reloading the page
+            e.preventDefault();
+
+            // READ what was typed
+            const typed = urlBox.value.trim();
+
+            // try to turn the text into a URL object.
+            // If it isn't a valid URL, new URL() throws an error → catch shows a message
+            let url;
+            try {
+                url = new URL(typed);
+            } catch (err) {
+                output.textContent = "Invalid URL. Start with http:// or https://";
+                return;   // stop here
+            }
+
+            // BUILD the result as HTML text
+            let html = "<p><b>Path:</b> " + url.pathname + "</p>";
+            html += "<p><b>Query parameters:</b></p>";
+            html += "<ul>";
+
+            // searchParams holds every key=value pair after the "?"
+            // forEach gives us (value, key) for each pair. Note: VALUE comes first!
+            let count = 0;
+            url.searchParams.forEach(function (value, key) {
+                html += "<li>" + key + " = " + value + "</li>";
+                count++;
+            });
+
+            // no "?" in the URL → no parameters
+            if (count === 0) {
+                html += "<li>(none)</li>";
+            }
+
+            html += "</ul>";
+
+            // SHOW it
+            output.innerHTML = html;
+        });
+    </script>
+</body>
+</html>
