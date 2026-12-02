@@ -50,7 +50,8 @@
 2. Type `!` + **Tab** for the HTML skeleton.
 3. **Plan on paper (3 min):** *What data? How is it added? How is it shown? Can it be deleted/edited? Must it survive refresh?*
 4. Build in small steps. After each step: **Ctrl+S → browser F5 → F12 Console** (red errors show the line number).
-5. Get the basic version working first, then add extras. Comment your code (`// save to localStorage`).
+5. **Build only what the question asks.** Underline each requirement; each is probably a mark. Get those working first, and add extras only if you have time.
+6. Comment your code (`// save to localStorage`).
 
 ---
 
