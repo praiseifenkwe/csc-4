@@ -201,6 +201,36 @@ Welch-Powell order by degree: Bio 9, CS 8, Psych 8, Eng 7, Geog 7, Hist 7, Chem 
 
 Search from source s and stop as soon as the destination d is reached. Remember the edges you traverse.
 
+### The lecturer's DFS / BFS algorithms (slides pp. 257–262)
+Each vertex has a **STATUS**: **1 = ready** (not seen) · **2 = waiting** (in the stack/queue) · **3 = processed** (done).
+
+**DFS (uses a STACK):**
+1. Set every vertex to STATUS 1.
+2. **Push** the start vertex A onto STACK; STATUS(A) = 2.
+3. Repeat until STACK is empty:
+4. **Pop** the top vertex N, **process** it, STATUS(N) = 3.
+5. For each neighbour J of N: if STATUS 1 → push J, set 2 · if STATUS 2 → **delete the old J and push it again on top** · if STATUS 3 → ignore.
+
+**BFS (uses a QUEUE):** same, but **add to the REAR** and **remove from the FRONT**. A neighbour with STATUS 2 or 3 is ignored (not moved).
+
+**Worked example (slide graph):** edges A–B, A–C, A–D, C–K, D–K, D–L, K–L, L–J, J–M. Start at A.
+
+| DFS: STACK (top on left) | Process | | BFS: QUEUE (front on right) | Process |
+|---|---|---|---|---|
+| A | **A** | | A | **A** |
+| D, C, B | **D** | | D, C, B | **B** |
+| L, K, C, B | **L** | | D, C | **C** |
+| K, J, C, B *(K moved to top)* | **K** | | D | **D** |
+| C, J, B *(C moved to top)* | **C** | | L, K | **K** |
+| J, B | **J** | | L | **L** |
+| M, B | **M** | | J | **J** |
+| B | **B** | | M | **M** |
+| ∅ | | | ∅ | |
+
+- **DFS order: A, D, L, K, C, J, M, B** (goes deep first)
+- **BFS order: A, B, C, D, K, L, J, M** (level by level: A's neighbours first, then theirs)
+- The processing edges form a **spanning tree** (the DFS tree / BFS tree).
+
 ## 12. Travelling Salesman & Hamilton circuits
 - **TSP:** given cities and the distances between them, find the **shortest route** that visits each city **exactly once** and **returns** to the start.
 - **Hamilton circuit:** visits **every vertex exactly once** and returns to the start. (It may skip edges, but not repeat vertices.)
@@ -224,6 +254,25 @@ Search from source s and stop as soon as the destination d is reached. Remember 
 | Each step | take the **cheapest edge overall** that doesn't make a **cycle** | take the **cheapest edge with exactly one end in the tree** |
 | Stop | when you have n − 1 edges | when all vertices are in |
 | Both are **greedy** and give an MST. | | |
+
+**The slides' pseudocode (write this if asked for "the algorithm"):**
+```
+procedure Prim(G: weighted connected undirected graph with n vertices)
+    T := a minimum-weight edge
+    for i := 1 to n − 2
+        e := an edge of minimum weight incident to a vertex in T
+             and not forming a simple circuit in T if added to T
+        T := T with e added
+    return T   {T is a minimum spanning tree of G}
+
+procedure Kruskal(G: weighted connected undirected graph with n vertices)
+    T := empty graph
+    for i := 1 to n − 1
+        e := any edge in G with smallest weight that does not form
+             a simple circuit when added to T
+        T := T with e added
+    return T   {T is a minimum spanning tree of G}
+```
 
 **In-class activity 1 (Kruskal):** edges sorted: BD 3, AE 4, DF 4, BF 5, CE 5, AC 7, AF 7, BE 7, BC 8
 ```
