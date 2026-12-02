@@ -9,6 +9,7 @@ The test follows **one shape**, seen on two real papers (Contact Book and Habit 
 | **1** | [**1-real-papers**](1-real-papers/README.md) | The 2 real papers: the **new concepts** (classes, extends, throw/try-catch, cookies, regex) + **all 4 answers**, question → code with comments | 45 min |
 | **2** | [**2-the-pattern**](2-the-pattern/README.md) | The shape both papers share: how to decode a paper, the writing order, and a ✏️ template to change for any app | 20 min |
 | **3** | [**3-practice-paper**](3-practice-paper/README.md) | A new paper in the same style (Library + email). Try it, then check the solution | 40 min |
+| ✍️ | [**my-practice**](my-practice/README.md) | **Your workspace.** Write your own attempts here | — |
 | — | [_extras](_extras/README.md) | ⚪ Older material (todo app, past-student apps, class demos, small tasks). **Not needed now.** | — |
 
 ## 📱 On your phone
