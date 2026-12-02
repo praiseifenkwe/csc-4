@@ -10,6 +10,7 @@ Every topic page has the **concepts in plain words → worked examples from the 
 | **2** | [**Sets**](2-sets.md) | notation, subsets, cardinality, power set, Cartesian product, operations, identities, proofs | pp. 51–103 | 40 min |
 | **3** | [**Predicates & Quantifiers**](3-predicates-and-quantifiers.md) | ∀ ∃, order of quantifiers, negation, English → logic | pp. 104–157 | 40 min |
 | **4** | [**Graphs**](4-graphs.md) | types, degree, handshaking, Kₙ Cₙ Wₙ Qₙ, bipartite, matrices, isomorphism, colouring, DFS/BFS, TSP, MST | pp. 158–289 | 75 min |
+| **5** | [**📝 Past Questions**](5-past-questions.md) | every past-paper question on these 4 topics (2013–2025), grouped by topic + what repeats | 6 papers | — |
 
 📱 **On your phone:** tap a topic → read top to bottom → tap each **Check yourself** question at the end and answer it before revealing.
 
