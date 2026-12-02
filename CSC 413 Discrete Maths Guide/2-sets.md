@@ -1,0 +1,217 @@
+# 2 · Set Theory
+
+[← back to the guide](README.md) · Slides: Compilation pp. 51–103
+
+**Contents:** [Basics](#1-what-is-a-set) · [Notation](#2-notation) · [Number sets](#3-standard-number-sets) · [Subsets & empty set](#4-subsets-and-the-empty-set) · [Cardinality](#5-cardinality-s) · [Power set](#6-power-set) · [Tuples & Cartesian product](#7-tuples-and-the-cartesian-product) · [Operations](#8-set-operations) · [Identities](#9-set-identities-laws) · [Proofs](#10-proofs) · [Bit strings](#11-sets-as-bit-strings) · [✅ Check yourself](#-check-yourself)
+
+---
+
+## 1. What is a set?
+**A set is an unordered collection of distinct objects, called elements (members).**
+- **Unordered:** {1, 2, 3} = {3, 1, 2}
+- **Repeats don't count:** {1, 1, 2} = {1, 2}
+- Sets → uppercase (A, S). Elements → lowercase (a, x).
+- Sets are the building block of other discrete structures: relations, graphs, finite state machines…
+
+## 2. Notation
+| Symbol | Meaning |
+|---|---|
+| a ∈ A | a **is an element of** A (∈ is "epsilon") |
+| a ∉ A | a is **not** an element of A |
+| { 1, 2, 3 } | **listing** (roster) method |
+| { x \| x is a positive prime < 15 } | **set-builder** notation: "the set of x **such that** …" |
+
+**Set-builder `{ f(x) | P(x) }`:** left of `|` = what the elements look like, right of `|` = the condition. `|` reads "such that".
+- {x ∈ N | ∃y (x = 2y)} = the even natural numbers
+- {x³ | x ∈ N} = the perfect cubes {0, 1, 8, 27, 64, …}
+
+## 3. Standard number sets
+| Set | Name | Elements |
+|---|---|---|
+| **N** | natural numbers | {0, 1, 2, 3, …} (this course **includes 0**) |
+| **Z** | integers | {…, −2, −1, 0, 1, 2, …} |
+| **Z⁺** | positive integers | {1, 2, 3, …} |
+| **Q** | rational numbers | {p/q \| p, q ∈ Z, q ≠ 0}: fractions, integers, repeating decimals |
+| **R** | real numbers | all decimals |
+| **R⁺** | positive reals | |
+| **C** | complex numbers | |
+
+**Quiz from slides:** numbers in R but not in Q: **√2, π, e** (any irrational number).
+
+## 4. Subsets and the empty set
+- **S ⊆ T** (S is a **subset** of T): every element of S is also in T. In logic: **∀x (x ∈ S → x ∈ T)**
+- **S ⊂ T** (S is a **proper** subset): S ⊆ T **and** S ≠ T.
+- **Empty set ∅ = { }**: no elements (also called the null set).
+- ∅ is a subset of **every** set, and every set is a subset of itself.
+- ⚠ **∅ ≠ {∅}**. ∅ has 0 elements, {∅} has 1 element (the empty set).
+
+## 5. Cardinality |S|
+**|S| = the number of DISTINCT elements.** Finite if it's a whole number, otherwise infinite (N, Z, Q, R are infinite).
+
+**Trick:** remove duplicates, then count the **top-level** commas + 1 (an empty set has 0).
+| Set | Cardinality | Why |
+|---|---|---|
+| {1, −13, 4, −13, 1} | **3** | = {1, −13, 4} |
+| {3, {1,2,3,4}, ∅} | **3** | the inner set counts as ONE element |
+| { } | **0** | |
+| {∅, {∅}, {{∅}}} | **3** | three different elements |
+| {∅} | **1** | |
+
+## 6. Power set
+**P(S) (also written 2ˢ) = the set of ALL subsets of S. |P(S)| = 2^|S|**
+
+S = {1, 2, 3}:
+| Size | Subsets | Count |
+|---|---|---|
+| 0 | ∅ | 1 |
+| 1 | {1}, {2}, {3} | 3 |
+| 2 | {1,2}, {1,3}, {2,3} | 3 |
+| 3 | {1,2,3} | 1 |
+| | **total** | **8 = 2³** |
+
+- P(∅) = {∅} (1 element, since 2⁰ = 1)
+- Always include **∅** and **S itself** in a power set.
+
+## 7. Tuples and the Cartesian product
+- **Ordered n-tuple** (a₁, a₂, …, aₙ): **order and repetition MATTER** (unlike sets).
+  (1, 2) ≠ (2, 1), and (11, 11, 12) ≠ (11, 12). A 2-tuple is an **ordered pair**.
+- **A × B = {(a, b) | a ∈ A and b ∈ B}**: every pairing, with the first from A and the second from B.
+- **|A × B| = |A| · |B|** (and |A₁ × … × Aₙ| = |A₁| · … · |Aₙ|)
+- R² = R × R is the Cartesian plane (named after Descartes).
+- A × B ≠ B × A (in general)
+
+**Example:** A = {1,2}, B = {3,4}, C = {5,6,7} → |A × B × C| = 2 · 2 · 3 = **12**:
+(1,3,5) (1,3,6) (1,3,7) (1,4,5) (1,4,6) (1,4,7) (2,3,5) (2,3,6) (2,3,7) (2,4,5) (2,4,6) (2,4,7)
+
+**∅ × S = ∅** (since 0 · |S| = 0)
+
+## 8. Set operations
+| Operation | Symbol | Elements | Set-builder |
+|---|---|---|---|
+| Union | A ∪ B | in A **or** B (or both) | {x \| x ∈ A ∨ x ∈ B} |
+| Intersection | A ∩ B | in **both** A and B | {x \| x ∈ A ∧ x ∈ B} |
+| Difference | A − B | in A but **not** B | {x \| x ∈ A ∧ x ∉ B} |
+| Symmetric difference | A ⊕ B | in **exactly one** | {x \| x ∈ A ⊕ x ∈ B} = (A − B) ∪ (B − A) |
+| Complement | Ā | in U but **not** in A | {x \| x ∉ A} |
+
+> ⚠ Slide 81 says intersection is "elements in exactly one of the two sets". That's a **copy-paste slip** from symmetric difference. Intersection = elements in **both**.
+
+**Example:** U = {1,…,8}, A = {1,2,3,4}, B = {3,4,5,6}
+| | |
+|---|---|
+| A ∪ B | {1,2,3,4,5,6} |
+| A ∩ B | {3,4} |
+| A − B | {1,2} |
+| B − A | {5,6} |
+| A ⊕ B | {1,2,5,6} |
+| Ā | {5,6,7,8} |
+
+- **Disjoint:** A ∩ B = ∅ (nothing in common). Then |A ∪ B| = |A| + |B|.
+- In general: **|A ∪ B| = |A| + |B| − |A ∩ B|** (inclusion–exclusion)
+- **Venn diagram:** a rectangle = the universe U, circles = sets.
+
+## 9. Set identities (laws)
+These mirror the logic laws (∪ ↔ ∨, ∩ ↔ ∧, complement ↔ ¬, U ↔ T, ∅ ↔ F):
+| Law | Identities |
+|---|---|
+| Identity | A ∪ ∅ = A · A ∩ U = A |
+| Domination | A ∪ U = U · A ∩ ∅ = ∅ |
+| Idempotent | A ∪ A = A · A ∩ A = A |
+| Complementation | complement of Ā = A |
+| Commutative | A ∪ B = B ∪ A · A ∩ B = B ∩ A |
+| Associative | A ∪ (B ∪ C) = (A ∪ B) ∪ C · same for ∩ |
+| Distributive | A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C) · A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) |
+| **De Morgan** | **complement(A ∩ B) = Ā ∪ B̄ · complement(A ∪ B) = Ā ∩ B̄** |
+| Absorption | A ∪ (A ∩ B) = A · A ∩ (A ∪ B) = A |
+| Complement | A ∪ Ā = U · A ∩ Ā = ∅ |
+
+## 10. Proofs
+**(a) De Morgan, complement(A ∩ B) = Ā ∪ B̄, by set-builder:**
+```
+complement(A ∩ B) = {x | x ∉ A ∩ B}              def. of complement
+                  = {x | ¬(x ∈ A ∩ B)}           def. of ∉
+                  = {x | ¬(x ∈ A ∧ x ∈ B)}       def. of intersection
+                  = {x | ¬(x ∈ A) ∨ ¬(x ∈ B)}    De Morgan (logic)
+                  = {x | x ∉ A ∨ x ∉ B}          def. of ∉
+                  = {x | x ∈ Ā ∨ x ∈ B̄}          def. of complement
+                  = {x | x ∈ Ā ∪ B̄}              def. of union
+                  = Ā ∪ B̄                         ∎
+```
+The recipe: **definition → logic law → definition back.**
+
+**(b) Show complement(A ∪ (B ∩ C)) = (C̄ ∪ B̄) ∩ Ā:**
+```
+complement(A ∪ (B ∩ C)) = Ā ∩ complement(B ∩ C)    De Morgan (1st)
+                        = Ā ∩ (B̄ ∪ C̄)              De Morgan (2nd)
+                        = (B̄ ∪ C̄) ∩ Ā              Commutative (∩)
+                        = (C̄ ∪ B̄) ∩ Ā              Commutative (∪)   ∎
+```
+
+**(c) In-class: if A ⊆ B and B ⊆ C then A ⊆ C.**
+Take any x ∈ A. Since A ⊆ B, x ∈ B. Since B ⊆ C, x ∈ C. So every element of A is in C, i.e. **A ⊆ C**. ∎
+
+**(d) Associativity of union by set-builder:** (A ∪ B) ∪ C = {x | (x ∈ A ∨ x ∈ B) ∨ x ∈ C} = {x | x ∈ A ∨ (x ∈ B ∨ x ∈ C)} (logical associativity) = A ∪ (B ∪ C). ∎
+
+## 11. Sets as bit strings
+Fix an order for U, then **1 = in the set, 0 = not**.
+U = {ant, beetle, cicada, dragonfly} (alphabetical):
+- {ant, dragonfly} → **1001**
+- **0111** → {beetle, cicada, dragonfly}
+
+Set operations become bit operations: **∪ = OR, ∩ = AND, ⊕ = XOR, complement = flip every bit.**
+{beetle} ⊕ {ant, beetle, dragonfly} = 0100 XOR 1101 = **1001** = {ant, dragonfly}
+
+---
+
+## ✅ Check yourself
+Tap each one to see the answer.
+
+<details><summary>1. |{a, b, a, {a, b}}| = ?</summary>
+
+3 → {a, b, {a,b}}
+</details>
+
+<details><summary>2. If |S| = 5, how many subsets does S have?</summary>
+
+2⁵ = 32
+</details>
+
+<details><summary>3. List P({a, b}).</summary>
+
+{∅, {a}, {b}, {a, b}}
+</details>
+
+<details><summary>4. A = {1,2}, B = {x, y, z}. What is |A × B|? Is (x, 1) in A × B?</summary>
+
+6. No: (x, 1) is in B × A. Order matters.
+</details>
+
+<details><summary>5. Is ∅ ∈ {∅}? Is ∅ ⊆ {1,2}?</summary>
+
+Yes and yes. ∅ is an element of {∅}, and ∅ is a subset of every set.
+</details>
+
+<details><summary>6. A = {1,3,5,7}, B = {3,4,5}. Find A − B and A ⊕ B.</summary>
+
+A − B = {1, 7}. A ⊕ B = {1, 4, 7}
+</details>
+
+<details><summary>7. Complement of (A ∪ B) by De Morgan?</summary>
+
+Ā ∩ B̄
+</details>
+
+<details><summary>8. U = {1,2,3,4,5}. As bit strings, A = 11010 and B = 01110. Find A ∩ B and A ∪ B.</summary>
+
+A ∩ B = 01010 = {2, 4}. A ∪ B = 11110 = {1, 2, 3, 4}
+</details>
+
+<details><summary>9. Give a number in Q but not in Z.</summary>
+
+1/2 (any fraction that isn't a whole number)
+</details>
+
+<details><summary>10. Is {1,2} ⊂ {1,2}? Is {1,2} ⊆ {1,2}?</summary>
+
+⊂: No (a proper subset must be different). ⊆: Yes.
+</details>
