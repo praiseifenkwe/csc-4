@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 10px; }
+        form input { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin: 5px 0; }
+        button { padding: 6px 12px; cursor: pointer; margin-left: 4px; }
+        #search { width: 100%; box-sizing: border-box; padding: 8px; margin-top: 20px; }
+        #error { color: red; }
+        .book {
+            border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin: 8px 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .ebook { background: lightblue; }       /* e-books: different background */
+        .borrowed { background: lightgray; }    /* borrowed books: different background */
+    </style>
+</head>
+<body>
+    <h1>Library</h1>
+
+    <form id="bookForm">
+        <input type="text" id="title" placeholder="Title">
+        <input type="text" id="author" placeholder="Author">
+        <input type="text" id="isbn" placeholder="ISBN">
+        <input type="number" id="size" placeholder="File size in MB (e-books only)">
+        <button type="submit">Add book</button>
+    </form>
+
+    <p id="error"></p>
+    <input type="text" id="search" placeholder="Search by title...">
+    <div id="bookList"></div>
+
+    <script>
+        // ================= COOKIE HELPERS =================
+        function setCookie(name, value) {
+            document.cookie = name + "=" + encodeURIComponent(value) + "; max-age=31536000; path=/";
+        }
+
+        function getCookie(name) {
+            const pieces = document.cookie.split("; ");
+            for (let piece of pieces) {
+                if (piece.startsWith(name + "=")) {
+                    return decodeURIComponent(piece.slice(name.length + 1));
+                }
+            }
+            return null;
+        }
+
+        // ================= ITEM CLASS =================
+        class Book {
+            constructor(title, author, isbn, borrowed) {
+                this.title = title;
+                this.author = author;
+                this.isbn = isbn;
+                this.borrowed = borrowed || false;   // new books are not borrowed
+            }
+
+            // THROWS if it's already borrowed
+            borrow() {
+                if (this.borrowed) {
+                    throw new Error('"' + this.title + '" is already borrowed');
+                }
+                this.borrowed = true;
+            }
+
+            giveBack() {
+                this.borrowed = false;
+            }
+
+            display() {
+                let text = this.title + " by " + this.author + " (ISBN " + this.isbn + ")";
+                if (this.borrowed) {
+                    text += " [BORROWED]";
+                }
+                return text;
+            }
+        }
+
+        // ================= CHILD CLASS =================
+        class EBook extends Book {
+            constructor(title, author, isbn, size, borrowed) {
+                super(title, author, isbn, borrowed);
+                this.size = size;
+            }
+
+            // OVERRIDE: also show the file size
+            display() {
+                let text = this.title + " by " + this.author + " (ISBN " + this.isbn + ") | E-book, " + this.size + " MB";
+                if (this.borrowed) {
+                    text += " [BORROWED]";
+                }
+                return text;
+            }
+        }
+
+        // ================= MANAGER CLASS =================
+        class Library {
+            constructor() {
+                this.books = [];
+                this.load();
+            }
+
+            add(book) {
+                if (book.title === "") {
+                    throw new Error("Title cannot be empty");
+                }
+                const exists = this.books.find(function (b) { return b.isbn === book.isbn; });
+                if (exists) {
+                    throw new Error("A book with that ISBN already exists");
+                }
+                this.books.push(book);
+                this.save();
+            }
+
+            borrow(book) {
+                book.borrow();        // may throw → goes up to the try...catch on the page
+                this.save();
+            }
+
+            giveBack(book) {
+                book.giveBack();
+                this.save();
+            }
+
+            search(text) {
+                return this.books.filter(function (b) {
+                    return b.title.toLowerCase().includes(text.toLowerCase());
+                });
+            }
+
+            save() {
+                setCookie("books", JSON.stringify(this.books));
+            }
+
+            load() {
+                const text = getCookie("books");
+                const data = text ? JSON.parse(text) : [];
+                // rebuild the class objects; a saved "size" means it was an EBook
+                this.books = data.map(function (b) {
+                    if (b.size) {
+                        return new EBook(b.title, b.author, b.isbn, b.size, b.borrowed);
+                    }
+                    return new Book(b.title, b.author, b.isbn, b.borrowed);
+                });
+            }
+        }
+
+        // ================= THE PAGE =================
+        const library = new Library();
+
+        const form = document.getElementById("bookForm");
+        const titleBox = document.getElementById("title");
+        const authorBox = document.getElementById("author");
+        const isbnBox = document.getElementById("isbn");
+        const sizeBox = document.getElementById("size");
+        const errorBox = document.getElementById("error");
+        const searchBox = document.getElementById("search");
+        const bookList = document.getElementById("bookList");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const title = titleBox.value.trim();
+            const author = authorBox.value.trim();
+            const isbn = isbnBox.value.trim();
+            const size = sizeBox.value.trim();
+
+            let book;
+            if (size !== "") {
+                book = new EBook(title, author, isbn, Number(size));
+            } else {
+                book = new Book(title, author, isbn);
+            }
+
+            try {
+                library.add(book);
+                errorBox.textContent = "";
+                form.reset();
+                showBooks();
+            } catch (err) {
+                errorBox.textContent = err.message;
+            }
+        });
+
+        searchBox.addEventListener("input", showBooks);
+
+        function showBooks() {
+            const matches = library.search(searchBox.value.trim());
+            bookList.innerHTML = "";
+
+            for (let book of matches) {
+                const div = document.createElement("div");
+                div.className = "book";
+                if (book instanceof EBook) {
+                    div.classList.add("ebook");
+                }
+                if (book.borrowed) {
+                    div.classList.add("borrowed");   // added last, so grey wins over blue
+                }
+
+                const text = document.createElement("span");
+                text.textContent = book.display();
+                div.appendChild(text);
+
+                // Borrow: TRY, and CATCH the "already borrowed" error
+                const borrowBtn = document.createElement("button");
+                borrowBtn.textContent = "Borrow";
+                borrowBtn.addEventListener("click", function () {
+                    try {
+                        library.borrow(book);
+                        errorBox.textContent = "";
+                        showBooks();
+                    } catch (err) {
+                        errorBox.textContent = err.message;
+                    }
+                });
+                div.appendChild(borrowBtn);
+
+                // Return: only shown while borrowed (the toggle back)
+                if (book.borrowed) {
+                    const returnBtn = document.createElement("button");
+                    returnBtn.textContent = "Return";
+                    returnBtn.addEventListener("click", function () {
+                        library.giveBack(book);
+                        errorBox.textContent = "";
+                        showBooks();
+                    });
+                    div.appendChild(returnBtn);
+                }
+
+                bookList.appendChild(div);
+            }
+        }
+
+        showBooks();
+    </script>
+</body>
+</html>

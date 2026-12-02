@@ -1,11 +1,16 @@
-# ⚪ Extras: NOT needed for the test
+# ⚪ Extras: NOT needed right now
 
 [← back to the main guide](../README.md)
 
-Kept for reference only. Everything important is in the main guide and folders 1–3.
+Older material from before we had the real papers. It's useful background (DOM, forms, localStorage, URLs), but **folders 1–3 of the main guide are what matter now.**
 
-| What | Why it's here |
+| What | What it is |
 |---|---|
-| `full-guide.md` | The first long guide: theory (HTTP, URI, HTML, CSS), traps, cheat sheet. **Its file links use old names** (e.g. `practice/16-todo-app.html` is now `2-past-test-apps/1-todo-list.html`). |
-| `old-practice/` | Practice apps built from the slides before we knew what past tests looked like (grades, quiz, cart, classes, DOM basics, string methods, recap exercises…). |
-| `guessed-demos/` | Early guesses at the class demos, based only on the folder names. Replaced by `3-class-demos/`. |
+| [old-main-guide.md](old-main-guide.md) | The previous main guide: HTML, JS basics, DOM, events, localStorage, the todo template. **Its links point to the old locations** (the folders below used to sit next to it). |
+| [1-master-template](1-master-template/) | The todo app, explained top to bottom |
+| [2-past-test-apps](2-past-test-apps/README.md) | 7 apps built from what past students said in the group chat (todo, URL, notepad, flashcards, warehouse, logger, form) |
+| [3-class-demos](3-class-demos/README.md) | The lecturer's real class demo HTML + script guesses |
+| [4-small-tasks](4-small-tasks/README.md) | File extension + URL path & query, question → code |
+| [my-practice](my-practice/) | Your own todo rebuild |
+| `full-guide.md` | The first long theory guide (old file names) |
+| `old-practice/`, `guessed-demos/` | Early practice files and guesses |

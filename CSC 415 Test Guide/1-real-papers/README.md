@@ -1,4 +1,4 @@
-# 0 · REAL Test Questions ⭐ (read this first)
+# 1 · The Real Papers ⭐ (read this first)
 
 [← back to the main guide](../README.md)
 
@@ -886,6 +886,8 @@ function isValidTime(time) {
 ---
 
 ## 🔁 Adapting to a different app
+> Full version with a ✏️ template: [**2-the-pattern**](../2-the-pattern/README.md). Practise it: [**3-practice-paper**](../3-practice-paper/README.md).
+
 Your paper will probably be the same shape with a new app. Swap the names:
 
 | Piece | Contact Book | Habit Tracker | Your app (e.g. Library) |

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Validator</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 30px auto; padding: 0 10px; }
+        input, button { padding: 8px; }
+        .valid { color: green; }
+        .invalid { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Email Validator</h1>
+
+    <form id="emailForm">
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="e.g. Ada@Gmail.com">
+        <button type="submit">Validate</button>
+    </form>
+
+    <p id="result"></p>
+
+    <script>
+        // something@something.something, with no spaces
+        //   [^\s@]+  = one or more characters that are NOT a space and NOT an @
+        //   @        = exactly one @
+        //   \.       = a real dot
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        const form = document.getElementById("emailForm");
+        const emailBox = document.getElementById("email");
+        const result = document.getElementById("result");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const email = emailBox.value.trim();
+
+            if (emailPattern.test(email)) {
+                result.textContent = "Valid: " + email.toLowerCase();   // the single format
+                result.className = "valid";
+            } else {
+                result.textContent = "Invalid email address";
+                result.className = "invalid";
+            }
+        });
+    </script>
+</body>
+</html>

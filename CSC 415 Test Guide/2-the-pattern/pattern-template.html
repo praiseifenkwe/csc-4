@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATTERN TEMPLATE</title>
+    <!-- ================= BLOCK 1: CSS ================= -->
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 30px auto; padding: 0 10px; }
+        form input { display: block; width: 100%; box-sizing: border-box; padding: 8px; margin: 5px 0; }
+        button { padding: 6px 12px; cursor: pointer; }
+        #error { color: red; }
+        .item {
+            border: 1px solid #ccc; border-radius: 6px; padding: 10px; margin: 8px 0;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .special { background: lightblue; }   /* ✏️ the "different background" from the question */
+    </style>
+</head>
+<body>
+    <!-- ================= BLOCK 2: HTML ================= -->
+    <h1>My App</h1>                                                   <!-- ✏️ app name -->
+
+    <form id="itemForm">
+        <input type="text" id="name" placeholder="Name">               <!-- ✏️ one input per field -->
+        <input type="text" id="code" placeholder="Unique code">
+        <input type="text" id="extra" placeholder="Extra (optional)">  <!-- ✏️ the child class's extra field -->
+        <button type="submit">Add</button>
+    </form>
+
+    <p id="error"></p>                                                 <!-- error from try...catch shows here -->
+    <input type="text" id="search" placeholder="Search by name...">   <!-- only if the question asks for search -->
+    <div id="itemList"></div>                                          <!-- the display area -->
+
+    <script>
+        // ================= BLOCK 3: THE ITEM CLASS =================
+        class Item {                                          // ✏️ Contact / Habit / Book ...
+            constructor(name, code) {                         // ✏️ its fields
+                this.name = name;
+                this.code = code;
+            }
+            display() {                                       // the text shown on the page
+                return this.name + " | " + this.code;
+            }
+        }
+
+        // ================= BLOCK 4: THE CHILD CLASS =================
+        class SpecialItem extends Item {                      // ✏️ BusinessContact / WeeklyHabit ...
+            constructor(name, code, extra) {
+                super(name, code);                            // parent fills its own fields FIRST
+                this.extra = extra;                           // ✏️ the extra field
+            }
+            display() {                                       // OVERRIDE: same name, new version
+                return this.name + " | " + this.code + " | " + this.extra;
+            }
+        }
+
+        // ================= BLOCK 5: THE MANAGER CLASS =================
+        class Manager {                                       // ✏️ ContactBook / HabitTracker ...
+            constructor() {
+                this.items = [];
+                this.load();
+            }
+
+            add(item) {
+                if (item.name === "") {                       // ✏️ the error rules from the question
+                    throw new Error("Name cannot be empty");
+                }
+                const exists = this.items.find(function (i) { return i.code === item.code; });
+                if (exists) {
+                    throw new Error("That code already exists");
+                }
+                this.items.push(item);
+                this.save();
+            }
+
+            delete(code) {
+                this.items = this.items.filter(function (i) { return i.code !== code; });
+                this.save();
+            }
+
+            search(text) {
+                return this.items.filter(function (i) {
+                    return i.name.toLowerCase().includes(text.toLowerCase());
+                });
+            }
+
+            save() {
+                localStorage.setItem("items", JSON.stringify(this.items));
+                // COOKIE version: setCookie("items", JSON.stringify(this.items));
+            }
+
+            load() {
+                const data = JSON.parse(localStorage.getItem("items")) || [];
+                // COOKIE version: const text = getCookie("items"); const data = text ? JSON.parse(text) : [];
+
+                // REBUILD the class objects (JSON.parse loses the methods)
+                this.items = data.map(function (i) {
+                    if (i.extra) {                            // ✏️ how to tell it was the child class
+                        return new SpecialItem(i.name, i.code, i.extra);
+                    }
+                    return new Item(i.name, i.code);
+                });
+            }
+        }
+
+        // ================= BLOCK 6: THE PAGE =================
+        const manager = new Manager();
+
+        const form = document.getElementById("itemForm");
+        const nameBox = document.getElementById("name");
+        const codeBox = document.getElementById("code");
+        const extraBox = document.getElementById("extra");
+        const errorBox = document.getElementById("error");
+        const searchBox = document.getElementById("search");
+        const itemList = document.getElementById("itemList");
+
+        // ADD: submit → build the right class → TRY add → CATCH shows the error
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            const name = nameBox.value.trim();
+            const code = codeBox.value.trim();
+            const extra = extraBox.value.trim();
+
+            let item;
+            if (extra !== "") {
+                item = new SpecialItem(name, code, extra);
+            } else {
+                item = new Item(name, code);
+            }
+
+            try {
+                manager.add(item);
+                errorBox.textContent = "";
+                form.reset();
+                showItems();
+            } catch (err) {
+                errorBox.textContent = err.message;
+            }
+        });
+
+        searchBox.addEventListener("input", showItems);
+
+        // SHOW: wipe → loop → createElement → fill → appendChild
+        function showItems() {
+            const matches = manager.search(searchBox.value.trim());
+            itemList.innerHTML = "";
+
+            for (let item of matches) {
+                const div = document.createElement("div");
+                div.className = "item";
+                if (item instanceof SpecialItem) {            // ✏️ the special-background rule
+                    div.classList.add("special");
+                }
+
+                const text = document.createElement("span");
+                text.textContent = item.display();
+
+                const deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+                deleteBtn.addEventListener("click", function () {
+                    manager.delete(item.code);
+                    showItems();
+                });
+
+                div.appendChild(text);
+                div.appendChild(deleteBtn);
+                itemList.appendChild(div);
+            }
+        }
+
+        showItems();
+    </script>
+</body>
+</html>
