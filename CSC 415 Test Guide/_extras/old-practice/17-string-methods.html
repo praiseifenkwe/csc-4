@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>String Methods</title>
+  <!--
+    Tari's advice: know WHY and WHEN to use each string method.
+    Part A: a live playground. Type any text and see every method's result.
+    Part B: classic string exercises a lecturer can ask (all solved below; output in the page + console).
+    Strings are IMMUTABLE: every method returns a NEW string, the original never changes.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    input { width: 400px; padding: 8px; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ccc; padding: 5px 10px; text-align: left; font-size: 0.9em; }
+    th { background: #1e3a8a; color: white; }
+    td:first-child { font-family: monospace; white-space: nowrap; }
+    pre { background: #f4f4f4; padding: 12px; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h2>A. String Methods Playground</h2>
+  <input id="text" value="  Hello World from JavaScript  ">
+  <table>
+    <thead><tr><th>Code</th><th>Result</th><th>Use it WHEN you need to…</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <h2>B. Classic String Exercises</h2>
+  <pre id="out"></pre>
+
+  <script>
+    // ================= A. PLAYGROUND =================
+    const methods = [
+      ["s.length",                   s => s.length,                   "count characters (password length, max chars)"],
+      ["s.trim()",                   s => s.trim(),                   "remove spaces at both ends (ALWAYS on form input)"],
+      ["s.toUpperCase()",            s => s.toUpperCase(),            "shout / compare without case"],
+      ["s.toLowerCase()",            s => s.toLowerCase(),            "case-insensitive compare/search"],
+      ["s.charAt(2)",                s => s.charAt(2),                "get ONE character by position (same as s[2])"],
+      ["s.indexOf('o')",             s => s.indexOf("o"),             "find WHERE something is (-1 = not found)"],
+      ["s.lastIndexOf('o')",         s => s.lastIndexOf("o"),         "find the LAST position"],
+      ["s.includes('World')",        s => s.includes("World"),        "check IF it contains something (true/false)"],
+      ["s.trim().startsWith('He')",  s => s.trim().startsWith("He"),  "check the beginning (e.g. phone starts with +234)"],
+      ["s.trim().endsWith('pt')",    s => s.trim().endsWith("pt"),    "check the ending (e.g. file ends with .pdf)"],
+      ["s.slice(2, 7)",              s => s.slice(2, 7),              "cut out part (end NOT included; negatives count from the end)"],
+      ["s.trim().slice(-6)",         s => s.trim().slice(-6),         "get the last N characters"],
+      ["s.substring(2, 7)",          s => s.substring(2, 7),          "like slice, but no negatives"],
+      ["s.replace('o', '0')",        s => s.replace("o", "0"),        "change the FIRST match"],
+      ["s.replaceAll('o', '0')",     s => s.replaceAll("o", "0"),     "change ALL matches (or replace(/o/g, …))"],
+      ["s.trim().split(' ')",        s => JSON.stringify(s.trim().split(" ")), "break into an ARRAY (words, CSV, cookies by ';')"],
+      ["s.trim().split('')",         s => JSON.stringify(s.trim().split("").slice(0, 8)) + "…", "break into characters (to reverse/count)"],
+      ["[...].join('-')",            s => s.trim().split(" ").join("-"), "array back into a string"],
+      ["s.repeat(2)",                s => s.trim().repeat(2),         "repeat text"],
+      ["'7'.padStart(3, '0')",       s => "7".padStart(3, "0"),       "pad numbers: 007, matric numbers"],
+      ["s.concat('!')",              s => s.concat("!"),              "join strings (same as +)"],
+      ["`Hi ${s.trim()}`",           s => `Hi ${s.trim()}`,           "build text with variables (template literal)"],
+      ["Number('42') / String(42)",  s => typeof Number("42") + " / " + typeof String(42), "convert between number and string"],
+      ["s.match(/o/g)",              s => JSON.stringify(s.match(/o/g)), "find ALL pattern matches (regex)"],
+      ["s.search(/World/)",          s => s.search(/World/),          "position of a regex match"]
+    ];
+
+    function renderTable() {
+      const s = document.getElementById("text").value;
+      document.getElementById("rows").innerHTML = methods.map(([code, fn, why]) =>
+        `<tr><td>${code}</td><td>"${String(fn(s)).replace(/</g, "&lt;")}"</td><td>${why}</td></tr>`).join("");
+    }
+    document.getElementById("text").addEventListener("input", renderTable);
+    renderTable();
+
+    // ================= B. EXERCISES =================
+    function show(...parts) {
+      const line = parts.join(" ");
+      console.log(line);
+      document.getElementById("out").textContent += line + "\n";
+    }
+
+    // 1. Reverse a string: split → reverse → join
+    const reverse = s => s.split("").reverse().join("");
+    show("1. reverse('JavaScript') →", reverse("JavaScript"));
+
+    // 2. Palindrome: clean it, compare to its reverse
+    function isPalindrome(s) {
+      const clean = s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      return clean === reverse(clean);
+    }
+    show("2. isPalindrome('Madam') →", isPalindrome("Madam"), "| 'A man, a plan, a canal: Panama' →", isPalindrome("A man, a plan, a canal: Panama"), "| 'hello' →", isPalindrome("hello"));
+
+    // 3. Count vowels: loop + includes
+    function countVowels(s) {
+      let count = 0;
+      for (let ch of s.toLowerCase()) if ("aeiou".includes(ch)) count++;
+      return count;
+    }
+    show("3. countVowels('University of Lagos') →", countVowels("University of Lagos"));
+
+    // 4. Capitalise first letter: charAt(0).toUpperCase() + slice(1)
+    const capitalize = s => s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+    show("4. capitalize('lAGOS') →", capitalize("lAGOS"));
+
+    // 5. Title Case every word: split → map → join
+    const titleCase = s => s.trim().split(" ").map(capitalize).join(" ");
+    show("5. titleCase('web design and data security') →", titleCase("web design and data security"));
+
+    // 6. Word count: trim + split on one-or-more spaces
+    const wordCount = s => s.trim() === "" ? 0 : s.trim().split(/\s+/).length;
+    show("6. wordCount('  I   love   JS  ') →", wordCount("  I   love   JS  "));
+
+    // 7. Initials
+    const initials = name => name.trim().split(/\s+/).map(w => w.charAt(0).toUpperCase()).join(".") + ".";
+    show("7. initials('chinua albert achebe') →", initials("chinua albert achebe"));
+
+    // 8. Count occurrences of a character
+    const countChar = (s, c) => s.split(c).length - 1;
+    show("8. countChar('banana', 'a') →", countChar("banana", "a"));
+
+    // 9. Longest word
+    function longestWord(s) {
+      let longest = "";
+      for (let w of s.split(" ")) if (w.length > longest.length) longest = w;
+      return longest;
+    }
+    show("9. longestWord('The quick brown fox jumped') →", longestWord("The quick brown fox jumped"));
+
+    // 10. Mask a phone/card number: slice + padStart
+    const mask = num => num.slice(-4).padStart(num.length, "*");
+    show("10. mask('08031234567') →", mask("08031234567"));
+
+    // 11. Get the email username and domain: indexOf / split
+    const email = "ada.bello@unilag.edu.ng";
+    show("11. username:", email.slice(0, email.indexOf("@")), "| domain:", email.split("@")[1]);
+
+    // 12. Character frequency (object as a counter)
+    function frequency(s) {
+      const counts = {};
+      for (let ch of s) counts[ch] = (counts[ch] || 0) + 1;
+      return JSON.stringify(counts);
+    }
+    show("12. frequency('hello') →", frequency("hello"));
+
+    // 13. Truncate long text
+    const truncate = (s, n) => s.length > n ? s.slice(0, n) + "..." : s;
+    show("13. truncate('Hypertext Transfer Protocol', 10) →", truncate("Hypertext Transfer Protocol", 10));
+
+    // 14. Remove all spaces / Slugify for a URL
+    const slug = s => s.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-");
+    show("14. slug('CSC 415: Web Design!') →", slug("CSC 415: Web Design!"));
+
+    // 15. Check anagram
+    const sortLetters = s => s.toLowerCase().replace(/\s/g, "").split("").sort().join("");
+    show("15. isAnagram('listen', 'silent') →", sortLetters("listen") === sortLetters("silent"));
+  </script>
+</body>
+</html>

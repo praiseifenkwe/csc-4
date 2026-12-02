@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Todo List</title>
+  <!--
+    PLAN FIRST, CODE SECOND (Tari's advice). A todo list needs:
+      CREATE  → a form gets the value → store it in an array (variable)
+      READ    → show it on the page with DOM manipulation (createElement / appendChild)
+      UPDATE  → mark done (toggle), edit the text
+      DELETE  → remove from the array
+      PERSIST → localStorage, so it survives a refresh (we USE localStorage, not build it)
+
+    DATA SHAPE: todos = [ { id: 1, text: "Read DOM slides", done: false }, ... ]
+
+    EVERY action follows the same 3 steps:
+      1. change the array   2. save()   3. render()
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2ff; display: flex; justify-content: center; padding-top: 40px; }
+    .app { background: white; padding: 20px; border-radius: 10px; width: 420px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    form { display: flex; gap: 6px; }
+    input[type="text"] { flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; background: #2563eb; }
+    button.del { background: #dc2626; } button.edit { background: #f59e0b; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #eee; }
+    li span { flex: 1; }
+    li.done span { text-decoration: line-through; color: #999; }
+    .filters button { background: #e5e7eb; color: #333; }
+    .filters button.active { background: #2563eb; color: white; }
+    #error { color: red; font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h2>✅ My Todos</h2>
+
+    <form id="todoForm">
+      <input type="text" id="todoInput" placeholder="What do you need to do?">
+      <button type="submit">Add</button>
+    </form>
+    <p id="error"></p>
+
+    <div class="filters">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="active">Active</button>
+      <button data-filter="done">Done</button>
+    </div>
+
+    <ul id="list"></ul>
+    <p id="summary"></p>
+    <button class="del" id="clearDone">Clear completed</button>
+  </div>
+
+  <script>
+    // ---------- DATA ----------
+    let todos = JSON.parse(localStorage.getItem("todos")) || [];
+    let filter = "all";
+
+    function save() {
+      localStorage.setItem("todos", JSON.stringify(todos));   // USING localStorage
+    }
+
+    // ---------- READ (render with DOM) ----------
+    function render() {
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+
+      let shown = todos;
+      if (filter === "active") shown = todos.filter(t => !t.done);
+      if (filter === "done")   shown = todos.filter(t => t.done);
+
+      for (let todo of shown) {
+        const li = document.createElement("li");
+        if (todo.done) li.classList.add("done");
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = todo.done;
+        checkbox.addEventListener("change", () => toggleTodo(todo.id));
+
+        const span = document.createElement("span");
+        span.textContent = todo.text;
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit";
+        editBtn.addEventListener("click", () => editTodo(todo.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "✕";
+        delBtn.className = "del";
+        delBtn.addEventListener("click", () => deleteTodo(todo.id));
+
+        li.append(checkbox, span, editBtn, delBtn);
+        list.appendChild(li);
+      }
+
+      const left = todos.filter(t => !t.done).length;
+      document.getElementById("summary").textContent = `${left} of ${todos.length} task(s) left`;
+    }
+
+    // ---------- CREATE ----------
+    document.getElementById("todoForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("todoInput");
+      const text = input.value.trim();
+      const error = document.getElementById("error");
+
+      if (text === "") { error.textContent = "Please type a task"; return; }
+      if (todos.some(t => t.text.toLowerCase() === text.toLowerCase())) {
+        error.textContent = "That task already exists"; return;
+      }
+      error.textContent = "";
+
+      todos.push({ id: Date.now() + Math.random(), text: text, done: false });
+      save(); render();
+      input.value = "";
+    });
+
+    // ---------- UPDATE ----------
+    function toggleTodo(id) {
+      const todo = todos.find(t => t.id === id);
+      todo.done = !todo.done;
+      save(); render();
+    }
+
+    function editTodo(id) {
+      const todo = todos.find(t => t.id === id);
+      const newText = prompt("Edit task:", todo.text);
+      if (newText !== null && newText.trim() !== "") {
+        todo.text = newText.trim();
+        save(); render();
+      }
+    }
+
+    // ---------- DELETE ----------
+    function deleteTodo(id) {
+      todos = todos.filter(t => t.id !== id);
+      save(); render();
+    }
+
+    document.getElementById("clearDone").addEventListener("click", function () {
+      todos = todos.filter(t => !t.done);
+      save(); render();
+    });
+
+    // ---------- FILTERS ----------
+    document.querySelectorAll(".filters button").forEach(btn => {
+      btn.addEventListener("click", function () {
+        filter = this.dataset.filter;   // reads data-filter="..."
+        document.querySelectorAll(".filters button").forEach(b => b.classList.remove("active"));
+        this.classList.add("active");
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flash Cards</title>
+  <!--
+    PAST TEST TASK: "a note pad with flash cards"
+    PLAN:
+      DATA    → cards = [ { id, question, answer } ]
+      CREATE  → form with question + answer → push()
+      READ    → show ONE card at a time (index), click to flip and see the answer
+      NAV     → Previous / Next / Shuffle
+      DELETE  → delete the current card
+      PERSIST → localStorage
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2ff; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    .card-box { width: 380px; height: 200px; background: white; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                display: flex; align-items: center; justify-content: center; text-align: center; padding: 20px;
+                font-size: 1.3em; cursor: pointer; user-select: none; box-sizing: border-box; }
+    .card-box.flipped { background: #dcfce7; }
+    .label { font-size: 0.6em; color: #64748b; display: block; margin-bottom: 8px; }
+    .controls { margin: 12px 0; }
+    button { padding: 8px 14px; border: none; border-radius: 5px; cursor: pointer; color: white; background: #4f46e5; margin: 2px; }
+    button.del { background: #dc2626; }
+    form { background: white; padding: 15px; border-radius: 8px; width: 380px; box-sizing: border-box; }
+    form input, form textarea { width: 100%; padding: 7px; margin: 4px 0; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <h1>🃏 Flash Cards</h1>
+
+  <div class="card-box" id="card">No cards yet</div>
+  <p id="position"></p>
+
+  <div class="controls">
+    <button id="prevBtn">◀ Prev</button>
+    <button id="flipBtn">Flip</button>
+    <button id="nextBtn">Next ▶</button>
+    <button id="shuffleBtn">🔀 Shuffle</button>
+    <button id="deleteBtn" class="del">Delete</button>
+  </div>
+
+  <form id="cardForm">
+    <h3>Add a card</h3>
+    <input type="text" id="question" placeholder="Question (front)">
+    <textarea id="answer" rows="2" placeholder="Answer (back)"></textarea>
+    <button type="submit">Add Card</button>
+  </form>
+
+  <script>
+    // ---------- DATA ----------
+    let cards = JSON.parse(localStorage.getItem("flashcards")) || [
+      // starter cards so it isn't empty the first time
+      { id: 1, question: "What does HTML stand for?", answer: "HyperText Markup Language" },
+      { id: 2, question: "Which status code means Not Found?", answer: "404" },
+      { id: 3, question: "JSON text → object?", answer: "JSON.parse()" }
+    ];
+    let current = 0;        // which card is showing
+    let showAnswer = false; // front or back
+
+    function save() {
+      localStorage.setItem("flashcards", JSON.stringify(cards));
+    }
+
+    // ---------- READ: show the current card ----------
+    function render() {
+      const box = document.getElementById("card");
+      const pos = document.getElementById("position");
+
+      if (cards.length === 0) {
+        box.textContent = "No cards yet. Add one below!";
+        box.classList.remove("flipped");
+        pos.textContent = "";
+        return;
+      }
+
+      const card = cards[current];
+      box.innerHTML = showAnswer
+        ? `<div><span class="label">ANSWER</span>${card.answer}</div>`
+        : `<div><span class="label">QUESTION</span>${card.question}</div>`;
+      box.classList.toggle("flipped", showAnswer);   // adds class if true, removes if false
+      pos.textContent = `Card ${current + 1} of ${cards.length}`;
+    }
+
+    // ---------- NAVIGATION ----------
+    function flip() { showAnswer = !showAnswer; render(); }
+
+    function next() {
+      if (cards.length === 0) return;
+      current = (current + 1) % cards.length;                  // % wraps back to 0 at the end
+      showAnswer = false; render();
+    }
+
+    function prev() {
+      if (cards.length === 0) return;
+      current = (current - 1 + cards.length) % cards.length;   // wraps to the last card
+      showAnswer = false; render();
+    }
+
+    function shuffle() {
+      for (let i = cards.length - 1; i > 0; i--) {             // Fisher-Yates shuffle
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];            // swap
+      }
+      current = 0; showAnswer = false;
+      save(); render();
+    }
+
+    // ---------- CREATE ----------
+    document.getElementById("cardForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const question = document.getElementById("question").value.trim();
+      const answer = document.getElementById("answer").value.trim();
+      if (question === "" || answer === "") { alert("Fill in both question and answer"); return; }
+
+      cards.push({ id: Date.now() + Math.random(), question, answer });
+      current = cards.length - 1;      // jump to the new card
+      showAnswer = false;
+      save(); render();
+      this.reset();
+    });
+
+    // ---------- DELETE ----------
+    function deleteCurrent() {
+      if (cards.length === 0 || !confirm("Delete this card?")) return;
+      cards.splice(current, 1);                     // remove 1 item at position current
+      if (current >= cards.length) current = 0;
+      showAnswer = false;
+      save(); render();
+    }
+
+    // ---------- EVENTS ----------
+    document.getElementById("card").addEventListener("click", flip);
+    document.getElementById("flipBtn").addEventListener("click", flip);
+    document.getElementById("nextBtn").addEventListener("click", next);
+    document.getElementById("prevBtn").addEventListener("click", prev);
+    document.getElementById("shuffleBtn").addEventListener("click", shuffle);
+    document.getElementById("deleteBtn").addEventListener("click", deleteCurrent);
+
+    // keyboard: ← → to move, space to flip
+    document.addEventListener("keydown", function (e) {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;  // don't hijack typing
+      if (e.key === "ArrowRight") next();
+      if (e.key === "ArrowLeft") prev();
+      if (e.key === " ") { e.preventDefault(); flip(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>

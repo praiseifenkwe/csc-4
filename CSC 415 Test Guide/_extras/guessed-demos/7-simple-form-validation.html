@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Form Validation</title>
+  <!--
+    LIKELY TASK: check that fields are not empty (and maybe email/age are valid)
+    before the form submits. This uses EXACTLY his slide's style:
+      <form onsubmit="return valForm(event)">  → return false blocks the submit.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; }
+    form { max-width: 320px; }
+    input { display: block; width: 100%; padding: 8px; margin: 8px 0; box-sizing: border-box; }
+    #wrapper { color: red; font-weight: bold; min-height: 1.2em; }
+    #wrapper.ok { color: green; }
+  </style>
+</head>
+<body>
+  <h2>Simple Form Validation</h2>
+  <div id="wrapper"></div>
+
+  <form action="#" method="get" onsubmit="return valForm(event)">
+    <input type="text" id="firstName" name="firstName" placeholder="First name">
+    <input type="text" id="lastName" name="lastName" placeholder="Last name">
+    <input type="text" id="email" name="email" placeholder="Email">
+    <input type="text" id="age" name="age" placeholder="Age">
+    <input type="submit" value="Submit">
+  </form>
+
+  <script>
+    function message(m, ok) {
+      const w = document.getElementById("wrapper");
+      w.innerHTML = m;
+      w.className = ok ? "ok" : "";
+    }
+
+    function valForm(event) {
+      // event.target is the form, so .children gives the inputs by id/name
+      let p = event.target.children;
+
+      if (p.firstName.value.trim() == "") {
+        message("Need a first name!!");
+        p.firstName.focus();
+        return false;
+      }
+      if (p.lastName.value.trim() == "") {
+        message("Need a last name!!");
+        p.lastName.focus();
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email.value)) {
+        message("Need a valid email!!");
+        p.email.focus();
+        return false;
+      }
+      const age = Number(p.age.value);
+      if (p.age.value == "" || isNaN(age) || age < 1 || age > 120) {
+        message("Need a valid age (1-120)!!");
+        p.age.focus();
+        return false;
+      }
+
+      message(`Thank you ${p.firstName.value}, form is valid ✔`, true);
+      // return true would actually submit (go to action page).
+      // We return false here only so you can see the success message.
+      return false;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login and Attendance</title>
+  <!--
+    TASK (his "Practice: Login and Attendance System" slide):
+    Part A (do...while): prompt username & password until correct (student / 1234).
+                         Wrong -> "Invalid login, try again". Right -> "Login successful".
+    Part B (while):      array of 5 student names + attendance array. Ask P or A for each.
+    Part C (for):        display each student and their status.
+    NOTE: prompt()/alert() pop up as soon as the page opens.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    li.P { color: green; } li.A { color: red; }
+  </style>
+</head>
+<body>
+  <h2>Attendance Register</h2>
+  <ul id="list"></ul>
+
+  <script>
+    // ---------- PART A: LOGIN with do...while ----------
+    let username, password;
+    do {
+      username = prompt("Username:");
+      password = prompt("Password:");
+      if (username !== "student" || password !== "1234") {
+        alert("Invalid login, try again");
+      }
+    } while (username !== "student" || password !== "1234");
+    alert("Login successful");
+
+    // ---------- PART B: ATTENDANCE with while ----------
+    const students = ["Ada", "Bola", "Chidi", "Ngozi", "Emeka"];
+    const attendance = [];
+
+    let i = 0;
+    while (i < students.length) {
+      let status = prompt(`Is ${students[i]} Present or Absent? Enter P or A`);
+      status = (status || "").trim().toUpperCase();
+      if (status === "P" || status === "A") {
+        attendance.push(status);
+        i++;                       // only move to next student on valid input
+      } else {
+        alert("Please enter only P or A");
+      }
+    }
+
+    // ---------- PART C: DISPLAY with for ----------
+    const list = document.getElementById("list");
+    for (let j = 0; j < students.length; j++) {
+      const word = attendance[j] === "P" ? "Present" : "Absent";
+      console.log(students[j] + ": " + word);
+
+      const li = document.createElement("li");
+      li.className = attendance[j];
+      li.textContent = `${students[j]}: ${word}`;
+      list.appendChild(li);
+    }
+  </script>
+</body>
+</html>

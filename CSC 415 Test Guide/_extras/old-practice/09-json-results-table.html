@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON Results Table</title>
+  <!--
+    TASK (his "Assignment (2)" slide):
+    Parse schoolData with JSON.parse(), loop through BOTH classes, compute each student's
+    average across CSC101, CSC102, CSC103, display a table: Name, Average, Status (pass mark 50).
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    table { border-collapse: collapse; width: 500px; margin-bottom: 25px; }
+    th, td { border: 1px solid #999; padding: 8px; }
+    th { background: #1e3a8a; color: white; }
+    .Pass { color: green; font-weight: bold; }
+    .Fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Results</h1>
+  <div id="output"></div>
+
+  <script>
+    // Data from his slide (JSON TEXT, so the keys are in double quotes, inside backticks)
+    let schoolData = `{
+      "classA": [
+        {"name":"Amara",  "CSC101":72, "CSC102":55, "CSC103":68},
+        {"name":"Chidi",  "CSC101":40, "CSC102":48, "CSC103":35},
+        {"name":"Ngozi",  "CSC101":85, "CSC102":90, "CSC103":78},
+        {"name":"Emeka",  "CSC101":60, "CSC102":52, "CSC103":44}
+      ],
+      "classB": [
+        {"name":"Fatima",   "CSC101":91, "CSC102":88, "CSC103":95},
+        {"name":"Tunde",    "CSC101":30, "CSC102":45, "CSC103":50},
+        {"name":"Blessing", "CSC101":77, "CSC102":63, "CSC103":70},
+        {"name":"Seun",     "CSC101":55, "CSC102":49, "CSC103":58}
+      ]
+    }`;
+
+    let data;
+    try {
+      data = JSON.parse(schoolData);       // text -> object
+    } catch (e) {
+      document.getElementById("output").textContent = "Invalid JSON: " + e.message;
+      throw e;
+    }
+
+    const output = document.getElementById("output");
+
+    // for...in loops over the KEYS: "classA", "classB"
+    for (let className in data) {
+      let rows = "";
+
+      // for...of loops over the VALUES: each student object
+      for (let student of data[className]) {
+        const average = (student.CSC101 + student.CSC102 + student.CSC103) / 3;
+        const status = average >= 50 ? "Pass" : "Fail";
+        rows += `<tr>
+                   <td>${student.name}</td>
+                   <td>${average.toFixed(2)}</td>
+                   <td class="${status}">${status}</td>
+                 </tr>`;
+      }
+
+      output.innerHTML += `
+        <h2>${className}</h2>
+        <table>
+          <tr><th>Name</th><th>Average</th><th>Status</th></tr>
+          ${rows}
+        </table>`;
+    }
+  </script>
+</body>
+</html>

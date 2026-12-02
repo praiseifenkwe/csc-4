@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JSON</title>
+  <!--
+    LIKELY TASK (based on his JSON slides):
+    A. JSON.parse(): turn a JSON string into an object and display values (his voters example)
+    B. Nested JSON: display student data in a table
+    C. JSON.stringify(): turn form input into a JSON string
+    D. try/catch for invalid JSON
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    .box { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; max-width: 600px; }
+    table { border-collapse: collapse; } th, td { border: 1px solid #999; padding: 6px 10px; }
+    pre { background: #f4f4f4; padding: 10px; }
+    input { padding: 6px; margin: 3px; }
+    textarea { width: 100%; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>A. JSON.parse(): his voters example</h3>
+    <p id="display"></p>
+  </div>
+
+  <div class="box">
+    <h3>B. Nested JSON → table</h3>
+    <div id="tableArea"></div>
+  </div>
+
+  <div class="box">
+    <h3>C. JSON.stringify(): object → text</h3>
+    <input id="fname" placeholder="First name">
+    <input id="lname" placeholder="Last name">
+    <input id="age" type="number" placeholder="Age">
+    <button id="toJson">Convert to JSON</button>
+    <pre id="jsonOut"></pre>
+  </div>
+
+  <div class="box">
+    <h3>D. Paste JSON and parse it (try/catch)</h3>
+    <textarea id="raw" rows="3">{"name": "Ada", "course": "CSC415"}</textarea>
+    <button id="parseBtn">Parse</button>
+    <p id="parseOut"></p>
+  </div>
+
+  <script>
+    // ---------- A ----------
+    let voters = `{"APC":[{"firstname":"Bola","lastname":"Tinubu"},{"firstname":"Raji","lastname":"Fasola"}],
+                   "LP":[{"firstname":"Peter","lastname":"Obi"},{"firstname":"Godstime","lastname":"MIT"}]}`;
+    let obj = JSON.parse(voters);    // text → object
+    document.getElementById("display").innerHTML =
+      obj.APC[0].firstname + " " + obj.APC[0].lastname + "<br>" +
+      obj.LP[0].firstname + " " + obj.LP[0].lastname;
+
+    // ---------- B ----------
+    let mit = `{"student1":[{"matric":523674,"firstname":"Bola","lastname":"Tinubu"},{"MIT815":60,"MIT814":70}],
+                "student2":[{"matric":623234,"firstname":"Godstime","lastname":"Adekunle"},{"MIT815":70,"MIT814":80}]}`;
+    let obj2 = JSON.parse(mit);
+
+    let html = "<table><tr><th>Matric</th><th>Name</th><th>MIT815</th><th>MIT814</th></tr>";
+    for (let key in obj2) {                    // key = "student1", "student2"
+      const info = obj2[key][0];               // [0] = personal details
+      const scores = obj2[key][1];             // [1] = scores
+      html += `<tr><td>${info.matric}</td><td>${info.firstname} ${info.lastname}</td>
+               <td>${scores.MIT815}</td><td>${scores.MIT814}</td></tr>`;
+    }
+    html += "</table>";
+    document.getElementById("tableArea").innerHTML = html;
+
+    // ---------- C ----------
+    document.getElementById("toJson").addEventListener("click", function () {
+      const person = {
+        firstname: document.getElementById("fname").value,
+        lastname: document.getElementById("lname").value,
+        age: Number(document.getElementById("age").value)
+      };
+      const text = JSON.stringify(person);           // object → text
+      document.getElementById("jsonOut").textContent =
+        "typeof: " + typeof text + "\n" + text;
+    });
+
+    // ---------- D ----------
+    document.getElementById("parseBtn").addEventListener("click", function () {
+      const out = document.getElementById("parseOut");
+      try {
+        const data = JSON.parse(document.getElementById("raw").value);
+        out.style.color = "green";
+        out.textContent = "Valid! Keys: " + Object.keys(data).join(", ");
+      } catch (e) {
+        out.style.color = "red";
+        out.textContent = "Invalid JSON: " + e.message;
+      }
+    });
+  </script>
+</body>
+</html>

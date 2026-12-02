@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Change Live Text</title>
+  <!--
+    LIKELY TASK: as the user types in an input box, a heading/paragraph on the page
+    changes LIVE (no button). Key idea: the "input" event fires on every keystroke.
+    Bonus versions below: change text with a button, and change colour/size live.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; }
+    input, select { padding: 8px; margin: 6px 0; width: 280px; }
+    #live { color: #2563eb; min-height: 1.2em; }
+    .box { border: 1px solid #ccc; padding: 15px; border-radius: 8px; margin-bottom: 20px; max-width: 500px; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h3>1. Live text (updates as you type)</h3>
+    <input type="text" id="textInput" placeholder="Type something...">
+    <h1 id="live">Hello World</h1>
+    <p>Characters: <span id="count">0</span></p>
+  </div>
+
+  <div class="box">
+    <h3>2. Change text with a button</h3>
+    <p id="message">This is the original text.</p>
+    <button onclick="changeText()">Change Text</button>
+    <button onclick="resetText()">Reset</button>
+  </div>
+
+  <div class="box">
+    <h3>3. Change style live</h3>
+    <select id="colorPick">
+      <option value="black">Black</option>
+      <option value="red">Red</option>
+      <option value="green">Green</option>
+      <option value="blue">Blue</option>
+    </select>
+    <input type="range" id="sizePick" min="12" max="60" value="32">
+  </div>
+
+  <script>
+    // ---- 1. LIVE TEXT ----
+    const textInput = document.getElementById("textInput");
+    const live = document.getElementById("live");
+
+    textInput.addEventListener("input", function () {
+      // if the box is empty, fall back to the default text
+      live.textContent = textInput.value || "Hello World";
+      document.getElementById("count").textContent = textInput.value.length;
+    });
+
+    // ---- 2. BUTTON (his slide style: onclick attribute) ----
+    function changeText() {
+      document.getElementById("message").innerHTML = "The text has been <b>changed</b>!";
+    }
+    function resetText() {
+      document.getElementById("message").textContent = "This is the original text.";
+    }
+
+    // ---- 3. LIVE STYLE ----
+    document.getElementById("colorPick").addEventListener("change", function () {
+      live.style.color = this.value;
+    });
+    document.getElementById("sizePick").addEventListener("input", function () {
+      live.style.fontSize = this.value + "px";
+    });
+  </script>
+</body>
+</html>

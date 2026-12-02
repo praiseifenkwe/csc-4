@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Leap Year, Calculator, Quotes</title>
+  <!--
+    THREE small tasks from his slides:
+    A. Leap year function: divisible by 4, EXCEPT divisible by 100, UNLESS divisible by 400
+    B. Build a calculator
+    C. Inspiration quote app
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f7f7f7; }
+    .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; max-width: 420px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    input, select, button { padding: 8px; margin: 4px 2px; }
+    button { background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    .out { margin-top: 10px; font-weight: bold; }
+    blockquote { font-style: italic; font-size: 1.1em; border-left: 4px solid #2563eb; padding-left: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- A. LEAP YEAR -->
+  <div class="card">
+    <h3>A. Leap Year Checker</h3>
+    <input type="number" id="year" placeholder="Enter a year">
+    <button id="leapBtn">Check</button>
+    <div class="out" id="leapOut"></div>
+  </div>
+
+  <!-- B. CALCULATOR -->
+  <div class="card">
+    <h3>B. Calculator</h3>
+    <input type="number" id="num1" placeholder="First number">
+    <select id="op">
+      <option value="+">+</option>
+      <option value="-">−</option>
+      <option value="*">×</option>
+      <option value="/">÷</option>
+      <option value="%">%</option>
+    </select>
+    <input type="number" id="num2" placeholder="Second number">
+    <button id="calcBtn">=</button>
+    <div class="out" id="calcOut"></div>
+  </div>
+
+  <!-- C. QUOTES -->
+  <div class="card">
+    <h3>C. Inspiration Quote</h3>
+    <blockquote id="quote">Click the button for inspiration.</blockquote>
+    <p id="author"></p>
+    <button id="quoteBtn">New Quote</button>
+  </div>
+
+  <script>
+    // ---------- A. LEAP YEAR ----------
+    function isLeapYear(year) {
+      return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    }
+    // tests from the slide: 1984, 2004 yes; 1800, 1900 no; 1600, 2000 yes
+    console.log(1984, isLeapYear(1984), 1900, isLeapYear(1900), 2000, isLeapYear(2000));
+
+    document.getElementById("leapBtn").addEventListener("click", function () {
+      const year = Number(document.getElementById("year").value);
+      const out = document.getElementById("leapOut");
+      if (!year) { out.textContent = "Please enter a valid year"; return; }
+      out.textContent = isLeapYear(year) ? `${year} is a leap year ✅` : `${year} is NOT a leap year ❌`;
+    });
+
+    // ---------- B. CALCULATOR ----------
+    function calculate(a, b, op) {
+      switch (op) {
+        case "+": return a + b;
+        case "-": return a - b;
+        case "*": return a * b;
+        case "/": return b === 0 ? "Cannot divide by zero" : a / b;
+        case "%": return a % b;
+        default:  return "Unknown operator";
+      }
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", function () {
+      const a = document.getElementById("num1").value;
+      const b = document.getElementById("num2").value;
+      const out = document.getElementById("calcOut");
+      if (a === "" || b === "") { out.textContent = "Enter both numbers"; return; }
+      // Number() because input values are STRINGS ("2" + "3" = "23")
+      out.textContent = "Result: " + calculate(Number(a), Number(b), document.getElementById("op").value);
+    });
+
+    // ---------- C. QUOTES ----------
+    const quotes = [
+      { text: "The best way to get started is to quit talking and begin doing.", author: "Walt Disney" },
+      { text: "It always seems impossible until it's done.", author: "Nelson Mandela" },
+      { text: "Don't watch the clock; do what it does. Keep going.", author: "Sam Levenson" },
+      { text: "Success is not final, failure is not fatal.", author: "Winston Churchill" },
+      { text: "Believe you can and you're halfway there.", author: "Theodore Roosevelt" }
+    ];
+
+    document.getElementById("quoteBtn").addEventListener("click", function () {
+      const q = quotes[Math.floor(Math.random() * quotes.length)];
+      document.getElementById("quote").textContent = `"${q.text}"`;
+      document.getElementById("author").textContent = "— " + q.author;
+    });
+  </script>
+</body>
+</html>

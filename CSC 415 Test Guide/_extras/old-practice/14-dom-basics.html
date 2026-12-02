@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DOM Basics</title>
+  <!--
+    EVERYTHING from his DOM + Events slides in one page:
+      A. Traversing: children, childNodes, parentElement, previous/nextElementSibling (forest/treasure)
+      B. Selecting: getElementById, getElementsByTagName (+item, namedItem), getElementsByClassName,
+                    querySelector, querySelectorAll
+      C. onclick handler (the "Don't click me" slide)
+      D. Toggle display (the "magic" slide)
+      E. Rainbow: change style in a loop
+      F. Create new elements: createElement + appendChild (random number slide)
+      G. addEventListener + window.onload + `this` (random colour square slide)
+      H. event.target (the "Welcome firstname lastname" slide)
+      I. Add / remove / toggle classes, change attributes
+    Open F12 → Console to see the traversal/selection results.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    section { border: 1px solid #ccc; border-radius: 8px; padding: 12px; margin-bottom: 15px; max-width: 650px; }
+    h3 { margin-top: 0; }
+    #forest div { margin-left: 15px; border-left: 2px solid #16a34a; padding-left: 6px; }
+    #treasure { color: goldenrod; font-weight: bold; }
+    .rainbow div { height: 30px; width: 30px; background-color: white; display: inline-block; border: 1px solid #ccc; }
+    #square { width: 100px; height: 100px; background-color: grey; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; text-align: center; }
+    .highlight { background: yellow; font-weight: bold; }
+    pre { background: #f4f4f4; padding: 8px; font-size: 0.85em; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>DOM Basics</h1>
+
+  <!-- A. TRAVERSING -->
+  <section>
+    <h3>A. Traversing the DOM (forest → treasure)</h3>
+    <div id="forest">
+      <div id="tree1">Oak</div>
+      <div id="tree2">
+        <div id="shrubbery">
+          <div id="treasure">X (treasure)</div>
+        </div>
+        <div id="mushroom">
+          <div id="bug">bug</div>
+        </div>
+      </div>
+    </div>
+    <button onclick="traverse()">Traverse</button>
+    <pre id="traverseOut"></pre>
+  </section>
+
+  <!-- B. SELECTING -->
+  <section>
+    <h3>B. Selecting elements</h3>
+    <div id="one" class="example">Hi! (one)</div>
+    <div id="two" class="example">Hi! (two)</div>
+    <div id="three" class="something">Hi! (three)</div>
+    <button onclick="selecting()">Run selectors</button>
+    <pre id="selectOut"></pre>
+  </section>
+
+  <!-- C. ONCLICK -->
+  <section>
+    <h3>C. Click handler</h3>
+    <button onclick="stop()">Don't click me</button>
+    <span id="stopMsg"></span>
+  </section>
+
+  <!-- D. TOGGLE DISPLAY -->
+  <section>
+    <h3>D. Toggle display</h3>
+    <p id="magic">I might disappear and appear.</p>
+    <button onclick="toggleDisplay()">Magic!</button>
+  </section>
+
+  <!-- E. RAINBOW -->
+  <section>
+    <h3>E. Rainbow (change style in a loop)</h3>
+    <div class="rainbow">
+      <div id="red"></div><div id="orange"></div><div id="yellow"></div><div id="green"></div>
+      <div id="blue"></div><div id="indigo"></div><div id="violet"></div>
+    </div>
+    <button onclick="rainbowify()">Make me a rainbow</button>
+  </section>
+
+  <!-- F. CREATE ELEMENTS -->
+  <section>
+    <h3>F. Create new elements</h3>
+    <button onclick="addRandomNumber()">Add a number</button>
+    <div id="numbers"></div>
+  </section>
+
+  <!-- G. EVENT LISTENER -->
+  <section>
+    <h3>G. addEventListener + this (random colour)</h3>
+    <div id="square">Click for magic</div>
+  </section>
+
+  <!-- H. EVENT TARGET -->
+  <section>
+    <h3>H. event.target</h3>
+    <div id="welcome">Hi there!</div>
+    <form>
+      <input type="text" name="firstname" placeholder="First name">
+      <input type="text" name="lastname" placeholder="Last name">
+      <input type="button" onclick="sendInfo(event)" value="Submit">
+    </form>
+  </section>
+
+  <!-- I. CLASSES & ATTRIBUTES -->
+  <section>
+    <h3>I. classList & attributes</h3>
+    <p id="target">Style me with classes.</p>
+    <button onclick="document.getElementById('target').classList.add('highlight')">Add class</button>
+    <button onclick="document.getElementById('target').classList.remove('highlight')">Remove class</button>
+    <button onclick="document.getElementById('target').classList.toggle('highlight')">Toggle class</button>
+    <br><br>
+    <a id="link" href="https://www.w3.org">This link goes to W3C</a>
+    <button onclick="changeLink()">Change link attribute</button>
+  </section>
+
+  <script>
+    // ---------- A. TRAVERSING ----------
+    function traverse() {
+      const lines = [];
+
+      // DOWN with .children (elements only, can use ids)
+      const forest = document.getElementById("forest");
+      const treasure = forest.children.tree2.children.shrubbery.children.treasure;
+      lines.push("children route → " + treasure.textContent);
+
+      // DOWN with .childNodes (includes whitespace TEXT nodes, so use indexes)
+      // forest.childNodes: [0] text, [1] tree1, [2] text, [3] tree2 ...
+      const viaNodes = forest.childNodes[3].childNodes[1].childNodes[1];
+      lines.push("childNodes route → " + viaNodes.id);
+
+      // UP with parentElement
+      const tree2 = forest.children.tree2;
+      lines.push("tree2.parentElement → " + tree2.parentElement.id);
+
+      // SIDEWAYS with siblings
+      lines.push("tree2.previousElementSibling → " + tree2.previousElementSibling.id);
+      lines.push("tree1.nextElementSibling → " + forest.children.tree1.nextElementSibling.id);
+      lines.push("tree1.nextSibling (any node) → " + forest.children.tree1.nextSibling.nodeName);
+
+      console.dir(treasure);
+      document.getElementById("traverseOut").textContent = lines.join("\n");
+    }
+
+    // ---------- B. SELECTING ----------
+    function selecting() {
+      const lines = [];
+      lines.push('getElementById("two") → ' + document.getElementById("two").textContent);
+
+      const divs = document.getElementsByTagName("div");   // HTMLCollection
+      lines.push('getElementsByTagName("div").length → ' + divs.length);
+      lines.push('  .namedItem("one") → ' + divs.namedItem("one").textContent);
+
+      const ex = document.getElementsByClassName("example");
+      lines.push('getElementsByClassName("example").length → ' + ex.length + "  (item(1): " + ex.item(1).id + ")");
+
+      lines.push('querySelector(".something") → ' + document.querySelector(".something").id);   // FIRST match
+
+      const all = document.querySelectorAll(".example, .something");                             // ALL matches (NodeList)
+      const ids = [];
+      all.forEach(el => ids.push(el.id));
+      lines.push('querySelectorAll(".example, .something") → ' + ids.join(", "));
+
+      document.getElementById("selectOut").textContent = lines.join("\n");
+    }
+
+    // ---------- C. ONCLICK ----------
+    function stop() {
+      alert("I told you not to click!");
+      document.getElementById("stopMsg").textContent = " 😠";
+    }
+
+    // ---------- D. TOGGLE ----------
+    function toggleDisplay() {
+      let p = document.getElementById("magic");
+      if (p.style.display === "none") {
+        p.style.display = "block";
+      } else {
+        p.style.display = "none";
+      }
+    }
+
+    // ---------- E. RAINBOW ----------
+    function rainbowify() {
+      let divs = document.querySelectorAll(".rainbow div");
+      for (let i = 0; i < divs.length; i++) {
+        divs[i].style.backgroundColor = divs[i].id;   // the id IS a colour name
+      }
+    }
+
+    // ---------- F. CREATE ----------
+    function addRandomNumber() {
+      let el = document.createElement("p");                 // 1. create
+      el.innerText = Math.floor(Math.random() * 100);
+      document.getElementById("numbers").appendChild(el);   // 2. add to DOM
+    }
+
+    // ---------- G. LISTENER ----------
+    window.onload = function () {
+      document.getElementById("square").addEventListener("click", changeColor);
+    };
+    function changeColor() {
+      let red = Math.floor(Math.random() * 256);
+      let green = Math.floor(Math.random() * 256);
+      let blue = Math.floor(Math.random() * 256);
+      this.style.backgroundColor = `rgb(${red}, ${green}, ${blue})`;   // `this` = the clicked element
+    }
+
+    // ---------- H. EVENT TARGET ----------
+    function sendInfo(event) {
+      let p = event.target.parentElement;   // the button's parent = the form
+      document.getElementById("welcome").innerHTML =
+        "Welcome " + p.firstname.value + " " + p.lastname.value;
+    }
+
+    // ---------- I. ATTRIBUTES ----------
+    function changeLink() {
+      const a = document.getElementById("link");
+      a.setAttribute("href", "https://developer.mozilla.org");
+      a.textContent = "Now it goes to MDN (" + a.getAttribute("href") + ")";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Logger + File Extension</title>
+  <!--
+    PAST TEST TASK: "a logger using local storage, and return file extension given a file name"
+
+    PART A: LOGGER PLAN
+      DATA    → logs = [ { time, level, message } ]
+      CREATE  → type a message, pick a level (INFO / WARNING / ERROR) → push()
+      READ    → render the list, newest first, coloured by level
+      FILTER  → show only one level
+      DELETE  → clear all logs
+      PERSIST → localStorage
+
+    PART B: FILE EXTENSION
+      "report.final.pdf" → "pdf"
+      Idea: take everything AFTER the LAST dot → lastIndexOf(".") + slice()
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #f8fafc; padding: 20px; }
+    .card { background: white; padding: 16px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); max-width: 700px; }
+    input, select { padding: 7px; }
+    button { padding: 7px 12px; border: none; border-radius: 4px; cursor: pointer; color: white; background: #2563eb; }
+    button.del { background: #dc2626; }
+    #logList { font-family: monospace; list-style: none; padding: 0; max-height: 300px; overflow-y: auto; }
+    #logList li { padding: 6px 8px; border-bottom: 1px solid #eee; }
+    .INFO { color: #2563eb; } .WARNING { color: #d97706; } .ERROR { color: #dc2626; font-weight: bold; }
+    #extResult { font-size: 1.2em; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== PART A: LOGGER ===================== -->
+  <div class="card">
+    <h2>📝 Logger</h2>
+    <form id="logForm">
+      <select id="level">
+        <option value="INFO">INFO</option>
+        <option value="WARNING">WARNING</option>
+        <option value="ERROR">ERROR</option>
+      </select>
+      <input type="text" id="message" placeholder="Log message" style="width:300px">
+      <button type="submit">Log</button>
+    </form>
+    <p>
+      Show:
+      <select id="filter">
+        <option value="ALL">All</option>
+        <option value="INFO">INFO</option>
+        <option value="WARNING">WARNING</option>
+        <option value="ERROR">ERROR</option>
+      </select>
+      <button class="del" id="clearBtn">Clear logs</button>
+      <span id="logCount"></span>
+    </p>
+    <ul id="logList"></ul>
+  </div>
+
+  <!-- ===================== PART B: FILE EXTENSION ===================== -->
+  <div class="card">
+    <h2>📄 File Extension Finder</h2>
+    <input type="text" id="fileName" placeholder="e.g. report.final.pdf" style="width:300px">
+    <button id="extBtn">Get extension</button>
+    <div id="extResult"></div>
+  </div>
+
+  <script>
+    // ===================== PART A: LOGGER =====================
+    let logs = JSON.parse(localStorage.getItem("logs")) || [];
+
+    function save() {
+      localStorage.setItem("logs", JSON.stringify(logs));
+    }
+
+    // can also be called from code: addLog("ERROR", "Payment failed")
+    function addLog(level, message) {
+      logs.unshift({                                  // unshift = add to the FRONT (newest first)
+        time: new Date().toLocaleString(),
+        level: level,
+        message: message
+      });
+      save();
+      render();
+    }
+
+    function render() {
+      const filter = document.getElementById("filter").value;
+      const list = document.getElementById("logList");
+      list.innerHTML = "";
+
+      const shown = filter === "ALL" ? logs : logs.filter(l => l.level === filter);
+
+      for (let log of shown) {
+        const li = document.createElement("li");
+        li.className = log.level;
+        li.textContent = `[${log.time}] [${log.level}] ${log.message}`;
+        list.appendChild(li);
+      }
+      document.getElementById("logCount").textContent = ` ${shown.length} log(s)`;
+    }
+
+    document.getElementById("logForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const message = document.getElementById("message").value.trim();
+      if (message === "") { alert("Type a message"); return; }
+      addLog(document.getElementById("level").value, message);
+      document.getElementById("message").value = "";
+    });
+
+    document.getElementById("filter").addEventListener("change", render);
+
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      if (!confirm("Clear all logs?")) return;
+      logs = [];
+      localStorage.removeItem("logs");
+      render();
+    });
+
+    // log page visits automatically (shows the logger working on its own)
+    addLog("INFO", "Page opened");
+
+    // ===================== PART B: FILE EXTENSION =====================
+    function getFileExtension(fileName) {
+      fileName = fileName.trim();
+      const dot = fileName.lastIndexOf(".");        // position of the LAST dot (-1 if none)
+
+      // no dot, or dot is the first char (".gitignore") or the last char ("file.")
+      if (dot <= 0 || dot === fileName.length - 1) return "";
+
+      return fileName.slice(dot + 1).toLowerCase(); // everything after the dot
+    }
+    // Shorter version (same idea): fileName.split(".").pop()
+    //   but it returns the whole name when there's NO dot, so check includes(".") first.
+
+    // quick tests in the console
+    console.log(getFileExtension("photo.JPG"));          // jpg
+    console.log(getFileExtension("report.final.pdf"));   // pdf
+    console.log(getFileExtension("README"));             // ""
+    console.log(getFileExtension(".gitignore"));         // ""
+
+    document.getElementById("extBtn").addEventListener("click", function () {
+      const name = document.getElementById("fileName").value;
+      const ext = getFileExtension(name);
+      const out = document.getElementById("extResult");
+      out.textContent = ext ? `Extension: .${ext}` : "No extension found";
+      addLog("INFO", `Checked file "${name}" → ${ext || "no extension"}`);   // the two parts working together
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Input Value Display</title>
+  <!--
+    LIKELY TASK: the user types into an input, clicks a button, and the value is
+    displayed on the page (and/or in an alert / console).
+    Key: input.value gets what was typed; element.textContent shows it.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; }
+    input { padding: 8px; width: 250px; }
+    button { padding: 8px 14px; cursor: pointer; }
+    #display { margin-top: 15px; font-size: 1.2em; color: green; }
+    ul { padding-left: 20px; }
+  </style>
+</head>
+<body>
+  <h2>Input Value Display</h2>
+
+  <input type="text" id="userInput" placeholder="Enter your name">
+  <button id="showBtn">Display</button>
+  <button id="clearBtn">Clear</button>
+
+  <p id="display"></p>
+
+  <h3>History</h3>
+  <ul id="history"></ul>
+
+  <script>
+    const input = document.getElementById("userInput");
+    const display = document.getElementById("display");
+
+    function showValue() {
+      const value = input.value.trim();
+
+      if (value === "") {
+        display.style.color = "red";
+        display.textContent = "Please enter something first!";
+        return;
+      }
+
+      display.style.color = "green";
+      display.textContent = "You entered: " + value;   // show on page
+      console.log("Value:", value);                     // show in console
+
+      // also add to a history list (createElement + appendChild)
+      const li = document.createElement("li");
+      li.textContent = value;
+      document.getElementById("history").appendChild(li);
+
+      input.value = "";      // clear the box
+      input.focus();
+    }
+
+    document.getElementById("showBtn").addEventListener("click", showValue);
+
+    // pressing Enter also works
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") showValue();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", function () {
+      display.textContent = "";
+      document.getElementById("history").innerHTML = "";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz App</title>
+  <!--
+    TASK (his "Assignment" slide):
+    Multiple-choice quiz, at least 4 questions, shown ONE AT A TIME.
+    On selecting an answer: background turns GREEN (correct) or RED (wrong), then moves on.
+    Show final score and a grade remark at the end.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2ff; display: flex; justify-content: center; padding-top: 50px; transition: background 0.3s; }
+    .quiz { background: white; padding: 25px; border-radius: 10px; width: 420px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .option { display: block; width: 100%; padding: 10px; margin: 8px 0; text-align: left; border: 1px solid #ccc; border-radius: 6px; background: #f9fafb; cursor: pointer; font-size: 1em; }
+    .option:hover { background: #e0e7ff; }
+    .option:disabled { cursor: default; }
+    .correct { background: #22c55e !important; color: white; }
+    .wrong { background: #ef4444 !important; color: white; }
+    #progress { color: #666; }
+    button.restart { padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="quiz" id="quiz"></div>
+
+  <script>
+    const questions = [
+      { q: "What does HTML stand for?",
+        options: ["Hyper Trainer Marking Language", "HyperText Markup Language", "HyperText Marketing Language", "High Text Markup Language"],
+        answer: 1 },
+      { q: "Which HTTP status code means 'Not Found'?",
+        options: ["200", "304", "404", "500"],
+        answer: 2 },
+      { q: "Which method converts a JSON string to a JavaScript object?",
+        options: ["JSON.stringify()", "JSON.parse()", "JSON.object()", "JSON.convert()"],
+        answer: 1 },
+      { q: "Which CSS selector selects an element with id 'main'?",
+        options: [".main", "main", "#main", "*main"],
+        answer: 2 },
+      { q: "Who invented the World Wide Web?",
+        options: ["Bill Gates", "Tim Berners-Lee", "Steve Jobs", "Brendan Eich"],
+        answer: 1 }
+    ];
+
+    let current = 0;
+    let score = 0;
+    const quiz = document.getElementById("quiz");
+
+    function showQuestion() {
+      document.body.style.background = "#eef2ff";
+      const item = questions[current];
+
+      quiz.innerHTML = `
+        <p id="progress">Question ${current + 1} of ${questions.length}</p>
+        <h3>${item.q}</h3>
+        <div id="options"></div>`;
+
+      const optionsDiv = document.getElementById("options");
+      item.options.forEach((text, index) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.textContent = text;
+        btn.addEventListener("click", () => checkAnswer(index, btn));
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(chosen, btn) {
+      const item = questions[current];
+      const allButtons = document.querySelectorAll(".option");
+      allButtons.forEach(b => b.disabled = true);           // stop double clicking
+
+      if (chosen === item.answer) {
+        score++;
+        btn.classList.add("correct");
+        document.body.style.background = "#bbf7d0";          // green
+      } else {
+        btn.classList.add("wrong");
+        allButtons[item.answer].classList.add("correct");    // reveal right answer
+        document.body.style.background = "#fecaca";          // red
+      }
+
+      // move on after 1.2 seconds
+      setTimeout(() => {
+        current++;
+        if (current < questions.length) showQuestion();
+        else showResult();
+      }, 1200);
+    }
+
+    function showResult() {
+      document.body.style.background = "#eef2ff";
+      const percent = Math.round((score / questions.length) * 100);
+      let remark;
+      if (percent >= 80)      remark = "Excellent! 🎉";
+      else if (percent >= 60) remark = "Very Good 👍";
+      else if (percent >= 40) remark = "Fair, keep practising";
+      else                    remark = "Poor, study more 📚";
+
+      quiz.innerHTML = `
+        <h2>Quiz Complete!</h2>
+        <p>Your score: <b>${score} / ${questions.length}</b> (${percent}%)</p>
+        <p>Remark: <b>${remark}</b></p>
+        <button class="restart" id="restart">Try Again</button>`;
+
+      document.getElementById("restart").addEventListener("click", () => {
+        current = 0; score = 0; showQuestion();
+      });
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>

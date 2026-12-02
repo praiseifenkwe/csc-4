@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grades</title>
+  <!--
+    TASK (his "Practice: Student Grades" slide):
+    Store names and scores of 5 students in TWO separate arrays.
+    1. for loop through the arrays
+    2. if-else: passed (score >= 50) or failed
+    3. if-else: assign grade A-F
+    4. switch: remark  A Excellent, B Very Good, C Good, D Fair, E Poor, F Fail
+    5. Display name, score, grade, remark
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    table { border-collapse: collapse; width: 600px; }
+    th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+    th { background: #2563eb; color: white; }
+    .pass { color: green; font-weight: bold; }
+    .fail { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Student Results</h2>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Score</th><th>Status</th><th>Grade</th><th>Remark</th></tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+
+  <script>
+    const names  = ["Ada", "Bola", "Chidi", "Ngozi", "Emeka"];
+    const scores = [78, 45, 62, 55, 91];
+
+    const tbody = document.getElementById("tableBody");
+
+    for (let i = 0; i < names.length; i++) {
+      const score = scores[i];
+
+      // 2. pass / fail
+      let status;
+      if (score >= 50) {
+        status = "Passed";
+      } else {
+        status = "Failed";
+      }
+
+      // 3. grade (UNILAG-style 5-point scale)
+      let grade;
+      if (score >= 70)      grade = "A";
+      else if (score >= 60) grade = "B";
+      else if (score >= 50) grade = "C";
+      else if (score >= 45) grade = "D";
+      else if (score >= 40) grade = "E";
+      else                  grade = "F";
+
+      // 4. remark with switch
+      let remark;
+      switch (grade) {
+        case "A": remark = "Excellent"; break;
+        case "B": remark = "Very Good"; break;
+        case "C": remark = "Good"; break;
+        case "D": remark = "Fair"; break;
+        case "E": remark = "Poor"; break;
+        default:  remark = "Fail";
+      }
+
+      // 5. display (also in console, in case he wants console output)
+      console.log(`${names[i]} - ${score} - ${status} - ${grade} - ${remark}`);
+
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${names[i]}</td>
+        <td>${score}</td>
+        <td class="${score >= 50 ? "pass" : "fail"}">${status}</td>
+        <td>${grade}</td>
+        <td>${remark}</td>`;
+      tbody.appendChild(row);
+    }
+  </script>
+</body>
+</html>

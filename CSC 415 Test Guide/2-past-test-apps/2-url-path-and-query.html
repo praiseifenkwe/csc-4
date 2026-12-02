@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>URL Parser</title>
+  <!--
+    LIKELY TASK (ties to his Lecture 2 "Analyse a URL"):
+    The user enters a URL; break it into its parts:
+      scheme : // user:password @ host : port / path ? query # fragment
+    TWO ways shown:
+      1. The built-in URL object (easiest, use this in the test)
+      2. Doing it by hand with split()/indexOf(), in case he says "don't use URL()"
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    input { width: 520px; padding: 8px; }
+    button { padding: 8px 14px; }
+    table { border-collapse: collapse; margin-top: 15px; min-width: 520px; }
+    th, td { border: 1px solid #999; padding: 6px 10px; text-align: left; }
+    th { background: #1e3a8a; color: white; }
+    .error { color: red; }
+    .examples button { margin: 3px; font-size: 0.8em; }
+  </style>
+</head>
+<body>
+  <h2>URL Parser</h2>
+  <input type="text" id="urlInput" value="http://user:pass@mail.unilag.edu.ng:8080/zimbra/inbox.html?hl=fr&tab=wv&q=victor+hugo#section1">
+  <button id="parseBtn">Parse</button>
+
+  <div class="examples">Examples from his slides:
+    <button>http://www.tc3.edu/instruct/sbrown/swt/symbol.htm</button>
+    <button>http://brownmath.com/swt/chap09.htm#c09_DefMargerr</button>
+    <button>http://video.google.com/?hl=fr&amp;tab=wv&amp;q=victor+hugo</button>
+    <button>http://mail.unilag.edu.ng:8080/zimbra/#1</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    // ---------- METHOD 1: built-in URL object ----------
+    function parseWithURL(text) {
+      const u = new URL(text);           // throws an error if the URL is invalid
+      const params = [];
+      u.searchParams.forEach((value, key) => params.push(`${key} = ${value}`));
+
+      return {
+        "Scheme (protocol)": u.protocol.replace(":", ""),
+        "Username": u.username || "(none)",
+        "Password": u.password || "(none)",
+        "Host": u.hostname,
+        "Port": u.port || "(default: " + (u.protocol === "https:" ? 443 : 80) + ")",
+        "Path": u.pathname,
+        "Resource (file)": u.pathname.split("/").pop() || "(none)",
+        "Query": u.search ? u.search.substring(1) : "(none)",
+        "Query parameters": params.length ? params.join("<br>") : "(none)",
+        "Fragment": u.hash ? u.hash.substring(1) : "(none)"
+      };
+    }
+
+    // ---------- METHOD 2: by hand ----------
+    function parseByHand(text) {
+      let rest = text;
+      let fragment = "", query = "", scheme = "", authority = "", path = "";
+
+      // fragment: after #
+      if (rest.includes("#")) { fragment = rest.split("#")[1]; rest = rest.split("#")[0]; }
+      // query: after ?
+      if (rest.includes("?")) { query = rest.split("?")[1]; rest = rest.split("?")[0]; }
+      // scheme: before ://
+      const i = rest.indexOf("://");
+      scheme = rest.substring(0, i);
+      rest = rest.substring(i + 3);
+      // authority = up to first "/", path = the rest
+      const slash = rest.indexOf("/");
+      authority = slash === -1 ? rest : rest.substring(0, slash);
+      path = slash === -1 ? "/" : rest.substring(slash);
+      // user:pass@ ?
+      let userinfo = "";
+      if (authority.includes("@")) { userinfo = authority.split("@")[0]; authority = authority.split("@")[1]; }
+      const [host, port] = authority.split(":");
+
+      return { scheme, userinfo, host, port: port || "", path, query, fragment };
+    }
+
+    function run() {
+      const text = document.getElementById("urlInput").value.trim();
+      const out = document.getElementById("output");
+      try {
+        const parts = parseWithURL(text);
+        let rows = "";
+        for (let key in parts) rows += `<tr><td>${key}</td><td>${parts[key]}</td></tr>`;
+        out.innerHTML = `<table><tr><th>Part</th><th>Value</th></tr>${rows}</table>`;
+
+        console.log("Built-in URL:", parts);
+        console.log("By hand:", parseByHand(text));
+      } catch (e) {
+        out.innerHTML = `<p class="error">Invalid URL: ${e.message}. Include the scheme, e.g. http://</p>`;
+      }
+    }
+
+    document.getElementById("parseBtn").addEventListener("click", run);
+    document.querySelectorAll(".examples button").forEach(btn =>
+      btn.addEventListener("click", () => {
+        document.getElementById("urlInput").value = btn.textContent;
+        run();
+      }));
+    run();
+  </script>
+</body>
+</html>

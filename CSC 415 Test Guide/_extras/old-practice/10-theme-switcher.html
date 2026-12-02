@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theme Switcher</title>
+  <!--
+    TASK (his "Practice" slide):
+    Theme switcher (light/dark) that remembers the user's choice,
+    first with a COOKIE, then with LOCALSTORAGE.
+    Pick the mode with the dropdown, toggle, then refresh the page. The theme stays.
+    NOTE: Chrome may block cookies on file:// pages. Use Live Server or Firefox to test cookie mode.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 40px; transition: 0.3s; background: white; color: #222; }
+    body.dark { background: #1f2937; color: #f3f4f6; }
+    .card { padding: 20px; border-radius: 8px; border: 1px solid #ccc; max-width: 400px; }
+    body.dark .card { border-color: #555; background: #374151; }
+    button, select { padding: 8px 14px; margin-top: 10px; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Theme Switcher</h2>
+    <p>Current theme: <b id="current">light</b></p>
+    <label>Remember using:
+      <select id="mode">
+        <option value="localStorage">localStorage</option>
+        <option value="cookie">Cookie</option>
+      </select>
+    </label>
+    <br>
+    <button id="toggle">🌙 Toggle Theme</button>
+  </div>
+
+  <script>
+    // ---------- COOKIE HELPERS ----------
+    function setCookie(name, value, days) {
+      const maxAge = days * 24 * 60 * 60;   // seconds
+      document.cookie = `${name}=${encodeURIComponent(value)}; max-age=${maxAge}; path=/`;
+    }
+
+    // Same idea as his getCookie(): split on ";", trim, find the one that starts with the key
+    function getCookie(name) {
+      const cookies = decodeURIComponent(document.cookie).split(";");
+      for (let c of cookies) {
+        c = c.trim();
+        if (c.startsWith(name + "=")) {
+          return c.substring(name.length + 1);
+        }
+      }
+      return null;
+    }
+
+    // ---------- SAVE / LOAD depending on chosen mode ----------
+    const modeSelect = document.getElementById("mode");
+
+    function saveTheme(theme) {
+      if (modeSelect.value === "cookie") setCookie("theme", theme, 365);
+      else localStorage.setItem("theme", theme);
+    }
+
+    function loadTheme() {
+      return getCookie("theme") || localStorage.getItem("theme") || "light";
+    }
+
+    function applyTheme(theme) {
+      if (theme === "dark") document.body.classList.add("dark");
+      else document.body.classList.remove("dark");
+      document.getElementById("current").textContent = theme;
+      document.getElementById("toggle").textContent = theme === "dark" ? "☀️ Toggle Theme" : "🌙 Toggle Theme";
+    }
+
+    // ---------- EVENTS ----------
+    document.getElementById("toggle").addEventListener("click", function () {
+      const newTheme = document.body.classList.contains("dark") ? "light" : "dark";
+      applyTheme(newTheme);
+      saveTheme(newTheme);
+    });
+
+    // remember which storage mode was picked too
+    modeSelect.value = localStorage.getItem("mode") || "localStorage";
+    modeSelect.addEventListener("change", () => localStorage.setItem("mode", modeSelect.value));
+
+    applyTheme(loadTheme());   // on page load
+  </script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Recap Exercises (DOM deck slides 8-16)</title>
+  <!--
+    ALL the "Write the Code" / "Challenge" / "Find the Bug" exercises from the
+    recap section of his DOM deck. Output appears on the page AND in the console (F12).
+    The prompt() exercises (positive even number, guessing game) run when you click their buttons.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    pre { background: #f4f4f4; padding: 12px; border-radius: 6px; white-space: pre-wrap; }
+    button { padding: 8px 14px; margin: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Recap Exercises</h1>
+  <button onclick="positiveEvenTable()">Run: positive even number + times table</button>
+  <button onclick="guessingGame()">Run: guessing game</button>
+  <pre id="out"></pre>
+
+  <script>
+    function show(...parts) {
+      const line = parts.map(p => typeof p === "object" ? JSON.stringify(p) : p).join(" ");
+      console.log(line);
+      document.getElementById("out").textContent += line + "\n";
+    }
+    function heading(t) { show("\n===== " + t + " ====="); }
+
+    // ================= FUNCTIONS & CONTROL STRUCTURES =================
+    heading("1. getDayName (switch)");
+    function getDayName(n) {
+      switch (n) {
+        case 1: return "Monday";
+        case 2: return "Tuesday";
+        case 3: return "Wednesday";
+        case 4: return "Thursday";
+        case 5: return "Friday";
+        case 6: return "Saturday";
+        case 7: return "Sunday";
+        default: return "Invalid day";
+      }
+    }
+    show(getDayName(1), getDayName(7), getDayName(9));
+
+    heading("2. canVote (ternary)");
+    const canVote = age => age >= 18 ? "Eligible" : "Not eligible";
+    show(canVote(20), canVote(15));
+
+    heading("3. FizzBuzz 1-30");
+    let fb = [];
+    for (let i = 1; i <= 30; i++) {
+      if (i % 3 === 0 && i % 5 === 0) fb.push("FizzBuzz");   // check BOTH first!
+      else if (i % 3 === 0) fb.push("Fizz");
+      else if (i % 5 === 0) fb.push("Buzz");
+      else fb.push(i);
+    }
+    show(fb.join(" "));
+
+    heading("4. isPrime (loop + break), primes 1-50");
+    function isPrime(n) {
+      if (n < 2) return false;
+      let prime = true;
+      for (let i = 2; i * i <= n; i++) {
+        if (n % i === 0) { prime = false; break; }
+      }
+      return prime;
+    }
+    let primes = [];
+    for (let n = 1; n <= 50; n++) if (isPrime(n)) primes.push(n);
+    show(primes.join(" "));
+
+    heading("5. calculateBill (tariff + 7.5% VAT)");
+    function calculateBill(units) {
+      let cost = 0;
+      if (units <= 100) {
+        cost = units * 50;
+      } else if (units <= 200) {
+        cost = 100 * 50 + (units - 100) * 75;
+      } else {
+        cost = 100 * 50 + 100 * 75 + (units - 200) * 100;
+      }
+      return cost * 1.075;    // add 7.5% VAT
+    }
+    show("calculateBill(250) =", calculateBill(250), "(expected 18812.5)");
+    show("calculateBill(80) =", calculateBill(80));
+
+    // prompt-based ones run on button click
+    function positiveEvenTable() {
+      let n;
+      do {
+        n = Number(prompt("Enter a positive even number:"));
+      } while (!(n > 0 && n % 2 === 0));
+      heading("Times table of " + n);
+      let i = 1;
+      while (i <= 12) {
+        show(`${n} x ${i} = ${n * i}`);
+        i++;
+      }
+    }
+
+    function guessingGame() {
+      const secret = Math.floor(Math.random() * 100) + 1;
+      let attempts = 0, guess, won = false;
+      do {
+        guess = Number(prompt(`Guess the number (1-100). Attempt ${attempts + 1} of 7:`));
+        attempts++;
+        if (guess === secret) { won = true; }
+        else if (guess > secret) alert("Too high");
+        else alert("Too low");
+      } while (!won && attempts < 7);
+      heading("Guessing game");
+      show(won ? `Correct! You used ${attempts} attempt(s).` : `Out of attempts. The number was ${secret}.`);
+    }
+
+    // ================= ARRAYS =================
+    heading("6. Prices: highest, lowest, total, average (no sort)");
+    let prices = [1200, 450, 3000, 800, 150];
+    let highest = prices[0], lowest = prices[0], total = 0;
+    for (let p of prices) {
+      if (p > highest) highest = p;
+      if (p < lowest) lowest = p;
+      total += p;
+    }
+    show("highest", highest, "lowest", lowest, "total", total, "average", total / prices.length);
+
+    heading("7. Shopping list operations");
+    let list = [];
+    list.push("Rice", "Bread", "Eggs", "Milk", "Sugar");
+    list.shift();      // remove first
+    list.pop();        // remove last
+    show("list:", list, "includes Bread?", list.includes("Bread"), "indexOf Bread:", list.indexOf("Bread"));
+    let merged = list.concat(["Yam", "Beans"]);
+    merged.sort();
+    show("sorted:", merged);
+    merged.reverse();
+    show("reversed:", merged);
+
+    heading("8. Remove duplicates (includes + push)");
+    let dupes = [3, 7, 3, 9, 7, 1, 9], unique = [];
+    for (let x of dupes) if (!unique.includes(x)) unique.push(x);
+    show(unique, "(expected [3,7,9,1])");
+
+    heading("9. Second largest (no sort)");
+    function secondLargest(arr) {
+      let first = -Infinity, second = -Infinity;
+      for (let x of arr) {
+        if (x > first) { second = first; first = x; }
+        else if (x > second && x !== first) second = x;
+      }
+      return second;
+    }
+    show(secondLargest([5, 12, 9, 12, 3]), "(expected 9)");
+
+    heading("10. Rotate left k steps (shift + push)");
+    function rotateLeft(arr, k) {
+      const copy = [...arr];
+      for (let i = 0; i < k; i++) copy.push(copy.shift());
+      return copy;
+    }
+    show(rotateLeft([1, 2, 3, 4, 5], 2), "(expected [3,4,5,1,2])");
+
+    heading("11. Merge two sorted arrays (no sort)");
+    function mergeSorted(a, b) {
+      let i = 0, j = 0, result = [];
+      while (i < a.length && j < b.length) {
+        if (a[i] <= b[j]) result.push(a[i++]);
+        else result.push(b[j++]);
+      }
+      while (i < a.length) result.push(a[i++]);
+      while (j < b.length) result.push(b[j++]);
+      return result;
+    }
+    show(mergeSorted([1, 4, 7], [2, 3, 8, 10]));
+
+    // ================= OBJECTS, LOOPS & JSON =================
+    heading("12. phone object");
+    let phone = {
+      brand: "Samsung",
+      model: "Galaxy A54",
+      price: 350000,
+      colors: ["black", "white", "lime"],
+      specs: { ram: "8GB", storage: "256GB" }
+    };
+    for (let key in phone) show(`  ${key}:`, phone[key]);           // for...in = keys
+    for (let c of phone.colors) show("  colour:", c);              // for...of = values
+    show("dot:", phone.specs.ram, " bracket:", phone["specs"]["ram"]);
+
+    heading("13. books: after 2010, break, continue");
+    let books = [
+      { title: "Things Fall Apart", author: "Chinua Achebe", year: 1958 },
+      { title: "Half of a Yellow Sun", author: "Chimamanda Adichie", year: 2006 },
+      { title: "Eloquent JavaScript", author: "Marijn Haverbeke", year: 2018 },
+      { title: "Americanah", author: "Chimamanda Adichie", year: 2013 }
+    ];
+    for (let b of books) if (b.year > 2010) show("  after 2010:", b.title);
+    for (let b of books) {
+      if (b.author === "Chimamanda Adichie") { show("  first Adichie book:", b.title); break; }
+    }
+    for (let b of books) {
+      if (b.year < 2000) continue;
+      show("  2000 or later:", b.title);
+    }
+
+    heading("14. JSON round trip");
+    let phoneText = JSON.stringify(phone);
+    show("typeof:", typeof phoneText);
+    let phoneBack = JSON.parse(phoneText);
+    show("model:", phoneBack.model);
+
+    heading("15. Orders challenge");
+    let data = `{
+      "customer": "Ada",
+      "orders": [
+        {"item": "Laptop", "price": 450000, "qty": 1},
+        {"item": "Mouse",  "price": 8000,   "qty": 3},
+        {"item": "USB",    "price": 3500,   "qty": 4}
+      ]
+    }`;
+    let order = JSON.parse(data);
+    let orderTotal = 0, best = null;
+    for (let o of order.orders) {
+      const cost = o.price * o.qty;
+      orderTotal += cost;
+      if (best === null || cost > best.price * best.qty) best = o;
+    }
+    show("total:", orderTotal, "(expected 488000)");
+    show("highest cost line:", best.item, best.price * best.qty);
+    order.orders.push({ item: "Keyboard", price: 15000, qty: 1 });
+    order.total = order.orders.reduce((s, o) => s + o.price * o.qty, 0);
+    show("back to JSON:", JSON.stringify(order));
+
+    // ================= FIND THE BUG =================
+    heading("16. Find the bug: scope & const (FIXED)");
+    // Original: total was declared INSIDE addTax and never returned, so
+    // console.log(total) → ReferenceError: total is not defined   (this is the FIRST error)
+    // rate = 0.2 → TypeError: Assignment to constant variable (rate is const)
+    // rate SHOULD be const: a tax rate should not change by accident.
+    const rate = 0.1;
+    function addTax(price) {
+      let total = price + price * rate;
+      return total;                      // FIX: return it
+    }
+    show("addTax(100) =", addTax(100));
+
+    heading("17. Find three bugs: averagePass (FIXED)");
+    // pass mark is 50
+    function averagePass(list) {
+      let sum = 0;
+      let count = 0;
+      for (let i = 0; i < list.length; i++) {   // BUG 1: <= read past the end (undefined)
+        if (list[i] >= 50) {                     // BUG 2: > 50 excluded a score of exactly 50
+          sum += list[i];
+          count++;
+        }
+      }
+      if (count === 0) {                         // BUG 3: = assigned instead of comparing
+        return "No passes";
+      }
+      return sum / count;
+    }
+    show(averagePass([40, 50, 60, 90]), "(expected 66.666...)");
+    show("averagePass([]) →", averagePass([]));
+    show("(Buggy original printed Infinity: count = 0 set count to 0, then 150 / 0.)");
+
+    heading("18. Copying objects");
+    let p = { name: "Ada", skills: ["JS"] };
+    let q = p;                   // SAME object, not a copy
+    q.name = "Bola";
+    q.skills.push("CSS");
+    show(p.name, p.skills.length, "(Bola 2: q and p are the same object)");
+    let r = JSON.parse(JSON.stringify(p));   // real copy
+    r.skills.push("HTML");
+    show(p.skills.length, r.skills.length, "(2 3: r is independent)");
+  </script>
+</body>
+</html>

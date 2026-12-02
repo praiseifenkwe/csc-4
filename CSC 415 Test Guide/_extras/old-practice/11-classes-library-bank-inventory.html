@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Classes: Library, Bank, Inventory</title>
+  <!--
+    THREE class-based tasks from his slides (output on the page + console F12):
+    A. Library Management System: Book(title, author, year, available), Library(add, borrow, return, list available)
+    B. BankAccount(owner, balance, deposit, withdraw, showBalance)
+       SavingsAccount extends BankAccount (interestRate, addInterest, override withdraw so balance never < 1000)
+    C. Shop Inventory: Product(name, price, quantity), listProducts, totalStockValue, lowStock, sell(name, qty)
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    pre { background: #f4f4f4; padding: 15px; border-radius: 6px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <h2>Classes Demo</h2>
+  <pre id="out"></pre>
+
+  <script>
+    function show(text) {
+      console.log(text);
+      document.getElementById("out").textContent += text + "\n";
+    }
+
+    // ===================== A. LIBRARY =====================
+    show("===== A. LIBRARY =====");
+
+    class Book {
+      constructor(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+        this.available = true;
+      }
+    }
+
+    class Library {
+      constructor() { this.books = []; }
+
+      addBook(book) {
+        this.books.push(book);
+        show(`Added: ${book.title}`);
+      }
+
+      findBook(title) {
+        return this.books.find(b => b.title.toLowerCase() === title.toLowerCase());
+      }
+
+      borrowBook(title) {
+        const book = this.findBook(title);
+        if (!book) return show(`"${title}" not found`);
+        if (!book.available) return show(`"${title}" is already borrowed`);
+        book.available = false;
+        show(`You borrowed "${book.title}"`);
+      }
+
+      returnBook(title) {
+        const book = this.findBook(title);
+        if (!book || book.available) return show(`"${title}" was not borrowed`);
+        book.available = true;
+        show(`You returned "${book.title}"`);
+      }
+
+      listAvailable() {
+        show("Available books:");
+        for (let b of this.books) {
+          if (b.available) show(`  - ${b.title} by ${b.author} (${b.year})`);
+        }
+      }
+    }
+
+    const lib = new Library();
+    lib.addBook(new Book("Things Fall Apart", "Chinua Achebe", 1958));
+    lib.addBook(new Book("Eloquent JavaScript", "Marijn Haverbeke", 2018));
+    lib.addBook(new Book("Learn PHP 7", "Steve Prettyman", 2016));
+    lib.borrowBook("Eloquent JavaScript");
+    lib.borrowBook("Eloquent JavaScript");   // already borrowed
+    lib.listAvailable();
+    lib.returnBook("Eloquent JavaScript");
+    lib.listAvailable();
+
+    // ===================== B. BANK =====================
+    show("\n===== B. BANK ACCOUNT =====");
+
+    class BankAccount {
+      constructor(owner, balance = 0) {
+        this.owner = owner;
+        this.balance = balance;
+      }
+      deposit(amount) {
+        if (amount <= 0) return show("Deposit must be positive");
+        this.balance += amount;
+        show(`${this.owner} deposited ₦${amount}`);
+      }
+      withdraw(amount) {
+        if (amount > this.balance) return show(`REFUSED: ${this.owner} has insufficient balance for ₦${amount}`);
+        this.balance -= amount;
+        show(`${this.owner} withdrew ₦${amount}`);
+      }
+      showBalance() {
+        show(`${this.owner}'s balance: ₦${this.balance}`);
+      }
+    }
+
+    class SavingsAccount extends BankAccount {
+      constructor(owner, balance, interestRate) {
+        super(owner, balance);              // call parent constructor
+        this.interestRate = interestRate;   // e.g. 0.05 = 5%
+      }
+      addInterest() {
+        const interest = this.balance * this.interestRate;
+        this.balance += interest;
+        show(`Interest of ₦${interest} added for ${this.owner}`);
+      }
+      // OVERRIDE: balance must never go below 1000
+      withdraw(amount) {
+        if (this.balance - amount < 1000) {
+          return show(`REFUSED: ${this.owner}'s savings balance cannot go below ₦1000`);
+        }
+        super.withdraw(amount);
+      }
+    }
+
+    const acc = new BankAccount("Ada", 5000);
+    acc.deposit(2000);
+    acc.withdraw(10000);   // refused
+    acc.withdraw(3000);
+    acc.showBalance();
+
+    const sav = new SavingsAccount("Bola", 10000, 0.05);
+    sav.deposit(5000);
+    sav.withdraw(14500);   // refused (would leave 500)
+    sav.addInterest();
+    sav.withdraw(2000);
+    sav.showBalance();
+
+    // ===================== C. INVENTORY =====================
+    show("\n===== C. SHOP INVENTORY =====");
+
+    class Product {
+      constructor(name, price, quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+      }
+    }
+
+    const inventory = [
+      new Product("Rice (50kg)", 75000, 10),
+      new Product("Garri (paint)", 2500, 3),
+      new Product("Indomie (carton)", 9000, 20),
+      new Product("Groundnut Oil (5L)", 12000, 4),
+      new Product("Sugar (bag)", 60000, 7)
+    ];
+
+    function listProducts() {
+      for (let p of inventory) show(`  ${p.name}: ₦${p.price} × ${p.quantity}`);
+    }
+    function totalStockValue() {
+      let total = 0;
+      for (let p of inventory) total += p.price * p.quantity;
+      return total;
+    }
+    function lowStock() {
+      return inventory.filter(p => p.quantity < 5);
+    }
+    function sell(name, qty) {
+      let found = null;
+      for (let p of inventory) {
+        if (p.name === name) { found = p; break; }   // break once found
+      }
+      if (!found) return show(`Error: ${name} not found`);
+      if (found.quantity < qty) return show(`Error: not enough ${name} (only ${found.quantity} left)`);
+      found.quantity -= qty;
+      show(`Sold ${qty} × ${name}. Remaining: ${found.quantity}`);
+    }
+
+    listProducts();
+    show("Total stock value: ₦" + totalStockValue());
+    show("Low stock: " + lowStock().map(p => p.name).join(", "));
+    sell("Sugar (bag)", 2);
+    sell("Garri (paint)", 10);   // error
+    show("Inventory as JSON:\n" + JSON.stringify(inventory, null, 2));
+  </script>
+</body>
+</html>

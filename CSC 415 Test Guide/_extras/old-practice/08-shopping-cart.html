@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart</title>
+  <!--
+    TASK (his "Assignment" slide):
+    Display at least 5 products, each with an "Add to Cart" button.
+    Clicking adds the item to a cart section showing name, price and a "Remove" button.
+    Running total updates as items are added or removed.
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    .layout { display: flex; gap: 20px; align-items: flex-start; }
+    .products { display: grid; grid-template-columns: repeat(3, 160px); gap: 12px; }
+    .product, .cart { background: white; padding: 12px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    .product { text-align: center; }
+    .cart { width: 300px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 6px 0; }
+    button { padding: 6px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; background: #16a34a; }
+    button.remove { background: #dc2626; }
+    #total { font-size: 1.2em; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>🛒 Mini Shop</h1>
+  <div class="layout">
+    <div class="products" id="products"></div>
+    <div class="cart">
+      <h2>Cart (<span id="count">0</span>)</h2>
+      <div id="cartItems"><p>Cart is empty</p></div>
+      <div id="total">Total: ₦0</div>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "Laptop",     price: 450000 },
+      { id: 2, name: "Mouse",      price: 8000 },
+      { id: 3, name: "USB Drive",  price: 3500 },
+      { id: 4, name: "Headphones", price: 25000 },
+      { id: 5, name: "Keyboard",   price: 15000 },
+      { id: 6, name: "Phone",      price: 180000 }
+    ];
+
+    let cart = [];   // each item: { id, name, price, qty }
+
+    // toLocaleString adds commas: 450000 -> 450,000
+    const naira = n => "₦" + n.toLocaleString();
+
+    // Show the products
+    const productsDiv = document.getElementById("products");
+    products.forEach(p => {
+      const div = document.createElement("div");
+      div.className = "product";
+      div.innerHTML = `<h4>${p.name}</h4><p>${naira(p.price)}</p>`;
+      const btn = document.createElement("button");
+      btn.textContent = "Add to Cart";
+      btn.addEventListener("click", () => addToCart(p.id));
+      div.appendChild(btn);
+      productsDiv.appendChild(div);
+    });
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty++;
+      } else {
+        const p = products.find(p => p.id === id);
+        cart.push({ ...p, qty: 1 });   // copy product + qty
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartDiv = document.getElementById("cartItems");
+      cartDiv.innerHTML = "";
+
+      if (cart.length === 0) cartDiv.innerHTML = "<p>Cart is empty</p>";
+
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `<span>${item.name} × ${item.qty}<br><small>${naira(item.price * item.qty)}</small></span>`;
+        const btn = document.createElement("button");
+        btn.className = "remove";
+        btn.textContent = "Remove";
+        btn.addEventListener("click", () => removeFromCart(item.id));
+        row.appendChild(btn);
+        cartDiv.appendChild(row);
+      });
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("total").textContent = "Total: " + naira(total);
+      document.getElementById("count").textContent = count;
+    }
+  </script>
+</body>
+</html>

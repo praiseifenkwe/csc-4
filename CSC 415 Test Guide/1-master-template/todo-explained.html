@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App: Explained (top-down)</title>
+    <style>
+        /* a finished todo gets this class → crossed out */
+        .finished { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+
+<!--
+==========================================================================
+ THE BIG IDEA
+==========================================================================
+ The app is TWO things kept in sync:
+   1. THE DATA: an array called `todos` (in memory + saved in localStorage)
+   2. THE PAGE: the <ul> the user sees
+
+ We never edit the page directly. Every action does:
+   change the DATA  →  saveTodos()  →  showTodos()
+
+ HOW THIS FILE IS ORDERED (top-down, "write it when you need it"):
+   STEP 1  the starting things (the data + the page elements)
+   STEP 2  the ACTION: what happens when the user clicks Add
+   STEP 3  saveTodos(): written because STEP 2 needed it
+   STEP 4  showTodos(): written because STEP 2 needed it
+   STEP 5  press "start": draw the list when the page opens
+==========================================================================
+
+ NAME DICTIONARY
+   inputBox      → the text box (on the page)
+   addButton     → the Add button (on the page)
+   listOnPage    → the <ul> where todos appear (on the page)
+   todos         → the ARRAY of all todos (data)
+   todo          → ONE todo object inside a loop: { id, text, finished }
+   saveTodos()   → puts the todos array into localStorage
+   showTodos()   → redraws the <ul> from the todos array
+==========================================================================
+-->
+
+<body>
+
+    <h1>My Todo List</h1>
+
+    <input type="text" id="inputBox" placeholder="Type a todo...">
+    <button id="addButton">Add</button>
+
+    <ul id="listOnPage"></ul>
+
+
+    <script>
+        // =====================================================================
+        // STEP 1: THE STARTING THINGS
+        // ---------------------------------------------------------------------
+        // Before anything can happen we need:
+        //   (a) the data: any todos saved from last time
+        //   (b) the page elements we'll touch
+        // These MUST be at the top: everything below uses them.
+        // =====================================================================
+
+        // (a) the data. Load saved todos, or start with an empty array.
+        //     getItem → saved TEXT (or null) · JSON.parse → back into a real array · || [] → empty if nothing saved
+        let todos = JSON.parse(localStorage.getItem("todos")) || [];
+
+        // (b) the page elements
+        const inputBox = document.getElementById("inputBox");
+        const addButton = document.getElementById("addButton");
+        const listOnPage = document.getElementById("listOnPage");
+
+
+        // =====================================================================
+        // STEP 2: THE ACTION. What happens when the user clicks "Add"?
+        // ---------------------------------------------------------------------
+        // Think it through in plain English first:
+        //   1. read what they typed
+        //   2. if it's empty, complain and stop
+        //   3. add it to the data
+        //   4. remember it (save)     ← "I need a save tool"   → written in STEP 3
+        //   5. show it on the page    ← "I need a show tool"   → written in STEP 4
+        //   6. clear the box
+        // =====================================================================
+        addButton.addEventListener("click", function () {
+
+            // 1. read what they typed
+            const typed = inputBox.value.trim();
+
+            // 2. empty? complain and stop
+            if (typed === "") {
+                alert("Please type a todo");
+                return;
+            }
+
+            // 3. add it to the data, as an OBJECT so each todo has its own details
+            todos.push({
+                id: Date.now() + Math.random(),   // unique number, used later to find THIS todo
+                text: typed,                       // what they typed
+                finished: false                    // new todos aren't done yet
+            });
+
+            // 4. remember it   (tool written in STEP 3)
+            saveTodos();
+
+            // 5. show it       (tool written in STEP 4)
+            showTodos();
+
+            // 6. clear the box
+            inputBox.value = "";
+        });
+
+
+        // =====================================================================
+        // STEP 3: THE SAVE TOOL (STEP 2 needed it)
+        // ---------------------------------------------------------------------
+        // localStorage only stores TEXT → JSON.stringify turns the array into text.
+        // =====================================================================
+        function saveTodos() {
+            localStorage.setItem("todos", JSON.stringify(todos));
+        }
+
+
+        // =====================================================================
+        // STEP 4: THE SHOW TOOL (STEP 2 needed it)
+        // ---------------------------------------------------------------------
+        // Plain English:
+        //   1. rub out the old list on the page (the DATA is untouched)
+        //   2. for each todo in the data, build one line on the page:
+        //        <li> [checkbox] text [Delete] </li>
+        //   Building any element = CREATE → FILL → APPEND
+        //
+        // While building each line we realise we need two more things:
+        //   - a Delete button  → "what happens when it's clicked?"
+        //   - a checkbox       → "what happens when it's ticked?"
+        // Each one follows the same rule: change the data → saveTodos() → showTodos()
+        // =====================================================================
+        function showTodos() {
+
+            // 1. rub out the old drawing (otherwise you get duplicates)
+            listOnPage.innerHTML = "";
+
+            // 2. one line per todo
+            for (let todo of todos) {
+
+                // the line itself: a container for the 3 pieces below
+                const li = document.createElement("li");
+
+                // ---- piece 1: the text ----
+                const textPart = document.createElement("span");
+                textPart.textContent = todo.text;
+                if (todo.finished) {
+                    textPart.className = "finished";        // crossed out (see <style>)
+                }
+
+                // ---- piece 2: the Delete button ----
+                // "What happens when Delete is clicked?" → remove THIS todo from the data
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.addEventListener("click", function () {
+                    // filter = keep every item that is NOT this todo
+                    todos = todos.filter(function (item) {
+                        return item.id !== todo.id;
+                    });
+                    saveTodos();
+                    showTodos();
+                });
+
+                // ---- piece 3: the checkbox ----
+                // "What happens when it's ticked?" → flip THIS todo's finished (false ↔ true)
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = todo.finished;            // show it ticked if already finished
+                checkbox.addEventListener("change", function () {
+                    todo.finished = !todo.finished;          // ! = the opposite
+                    saveTodos();
+                    showTodos();
+                });
+
+                // put the 3 pieces in the line, then the line in the list
+                li.appendChild(checkbox);
+                li.appendChild(textPart);
+                li.appendChild(deleteButton);
+                listOnPage.appendChild(li);
+            }
+        }
+
+
+        // =====================================================================
+        // STEP 5: PRESS START
+        // ---------------------------------------------------------------------
+        // Writing a function doesn't RUN it. This line runs showTodos once,
+        // so todos saved from last time appear as soon as the page opens.
+        // MUST be at the very bottom.
+        // =====================================================================
+        showTodos();
+
+
+        /* =====================================================================
+           WRITE IT YOURSELF (top-down)
+           ---------------------------------------------------------------------
+           1. HTML: input#inputBox, button#addButton, ul#listOnPage
+           2. let todos = JSON.parse(localStorage.getItem("todos")) || [];
+              + 3 getElementById lines
+           3. addButton click: read → empty? stop → push → saveTodos() → showTodos() → clear
+           4. "I called saveTodos, so write it":  setItem + JSON.stringify
+           5. "I called showTodos, so write it":  wipe → loop → li with text
+                → add Delete (filter)  → add checkbox (flip)
+           6. showTodos(); at the very bottom
+           ===================================================================== */
+    </script>
+</body>
+
+</html>

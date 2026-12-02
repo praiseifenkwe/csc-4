@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student and Course Classes</title>
+  <!--
+    TASK (his "Classwork: Student and Course" slide):
+    Student: matric no, first name, surname, age, gender, department
+             methods: changeSurname, registerCourse (must be a Course instance), displayCourses
+    Course:  course code, course title, credit unit, lecturer
+    Create 3 courses + 1 student, register, change surname, display titles.
+    Results go to the page AND the console (F12).
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; padding: 30px; }
+    pre { background: #f4f4f4; padding: 15px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Student Course Registration</h2>
+  <pre id="output"></pre>
+
+  <script>
+    // helper: print to page and console
+    function show(text) {
+      console.log(text);
+      document.getElementById("output").textContent += text + "\n";
+    }
+
+    class Course {
+      constructor(code, title, creditUnit, lecturer) {
+        this.code = code;
+        this.title = title;
+        this.creditUnit = creditUnit;
+        this.lecturer = lecturer;
+      }
+    }
+
+    class Student {
+      constructor(matricNo, firstName, surname, age, gender, department) {
+        this.matricNo = matricNo;
+        this.firstName = firstName;
+        this.surname = surname;
+        this.age = age;
+        this.gender = gender;
+        this.department = department;
+        this.courses = [];          // registered courses
+      }
+
+      changeSurname(newSurname) {
+        const old = this.surname;
+        this.surname = newSurname;
+        show(`Surname changed from ${old} to ${newSurname}`);
+      }
+
+      registerCourse(course) {
+        if (!(course instanceof Course)) {
+          show("Error: only Course objects can be registered");
+          return;
+        }
+        if (this.courses.includes(course)) {
+          show(`${course.code} is already registered`);
+          return;
+        }
+        this.courses.push(course);
+        show(`${this.firstName} registered for ${course.code}`);
+      }
+
+      displayCourses() {
+        show(`\nCourses registered by ${this.firstName} ${this.surname} (${this.matricNo}):`);
+        if (this.courses.length === 0) { show("  None"); return; }
+        let totalUnits = 0;
+        for (let c of this.courses) {
+          show(`  - ${c.title}`);
+          totalUnits += c.creditUnit;
+        }
+        show(`Total credit units: ${totalUnits}`);
+      }
+    }
+
+    // ---- Test it ----
+    const csc415 = new Course("CSC415", "Web Design and Data Security", 3, "Dr. Odumuyiwa");
+    const csc413 = new Course("CSC413", "Discrete Mathematics", 3, "Dr. Lecturer");
+    const csc419 = new Course("CSC419", "Software Design and Architecture", 3, "Dr. Lecturer");
+
+    const student = new Student("230000001", "Ada", "Bello", 21, "Female", "Computer Science");
+
+    student.registerCourse(csc415);
+    student.registerCourse(csc413);
+    student.registerCourse(csc419);
+    student.registerCourse("CSC999");   // shows the instanceof check working
+    student.changeSurname("Okafor");   // e.g. after marriage
+    student.displayCourses();
+  </script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Warehouse Inventory</title>
+  <!--
+    PAST TEST TASK: "warehouse inventory app"
+    PLAN:
+      DATA    → items = [ { id, name, category, qty, price } ]
+      CREATE  → form → push()
+      READ    → render() a table with the DOM
+      UPDATE  → + / − buttons change qty, Edit changes name/price
+      DELETE  → filter()
+      PERSIST → localStorage (save after EVERY change, load on start)
+      EXTRA   → search, low-stock warning, total stock value
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #f1f5f9; padding: 20px; }
+    .card { background: white; padding: 16px; border-radius: 8px; margin-bottom: 15px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    form input, form select { padding: 7px; margin: 3px; }
+    button { padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer; color: white; background: #2563eb; }
+    button.del { background: #dc2626; } button.edit { background: #f59e0b; } button.small { background: #64748b; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 8px; text-align: left; }
+    th { background: #1e293b; color: white; }
+    tr.low { background: #fee2e2; }
+    .stats span { margin-right: 25px; font-weight: bold; }
+    #error { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>📦 Warehouse Inventory</h1>
+
+  <div class="card">
+    <form id="itemForm">
+      <input type="text" id="name" placeholder="Item name">
+      <select id="category">
+        <option value="Electronics">Electronics</option>
+        <option value="Food">Food</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Other">Other</option>
+      </select>
+      <input type="number" id="qty" placeholder="Quantity" min="0">
+      <input type="number" id="price" placeholder="Unit price (₦)" min="0">
+      <button type="submit">Add Item</button>
+    </form>
+    <p id="error"></p>
+  </div>
+
+  <div class="card stats">
+    <span>Items: <span id="count">0</span></span>
+    <span>Total units: <span id="units">0</span></span>
+    <span>Stock value: ₦<span id="value">0</span></span>
+    <span style="color:#dc2626">Low stock: <span id="lowCount">0</span></span>
+  </div>
+
+  <div class="card">
+    <input type="text" id="search" placeholder="🔍 Search by name or category" style="padding:7px;width:300px">
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Category</th><th>Qty</th><th>Price</th><th>Value</th><th>Actions</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+
+  <script>
+    const LOW_STOCK = 5;
+
+    // ---------- DATA ----------
+    let items = JSON.parse(localStorage.getItem("inventory")) || [];
+
+    function save() {
+      localStorage.setItem("inventory", JSON.stringify(items));
+    }
+
+    // ---------- READ: draw the table ----------
+    function render() {
+      const term = document.getElementById("search").value.toLowerCase();
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      const shown = items.filter(it =>
+        it.name.toLowerCase().includes(term) || it.category.toLowerCase().includes(term));
+
+      for (let item of shown) {
+        const tr = document.createElement("tr");
+        if (item.qty < LOW_STOCK) tr.className = "low";
+
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td>${item.category}</td>
+          <td>${item.qty}</td>
+          <td>₦${item.price.toLocaleString()}</td>
+          <td>₦${(item.qty * item.price).toLocaleString()}</td>
+          <td></td>`;
+
+        const actions = tr.lastElementChild;
+        actions.append(
+          makeButton("+", "small", () => changeQty(item.id, 1)),
+          makeButton("−", "small", () => changeQty(item.id, -1)),
+          makeButton("Edit", "edit", () => editItem(item.id)),
+          makeButton("Delete", "del", () => deleteItem(item.id))
+        );
+        tbody.appendChild(tr);
+      }
+
+      if (shown.length === 0) tbody.innerHTML = `<tr><td colspan="6">No items</td></tr>`;
+
+      // stats
+      document.getElementById("count").textContent = items.length;
+      document.getElementById("units").textContent = items.reduce((s, it) => s + it.qty, 0);
+      document.getElementById("value").textContent = items.reduce((s, it) => s + it.qty * it.price, 0).toLocaleString();
+      document.getElementById("lowCount").textContent = items.filter(it => it.qty < LOW_STOCK).length;
+    }
+
+    function makeButton(text, cls, onClick) {
+      const b = document.createElement("button");
+      b.textContent = text;
+      b.className = cls;
+      b.addEventListener("click", onClick);
+      return b;
+    }
+
+    // ---------- CREATE ----------
+    document.getElementById("itemForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const category = document.getElementById("category").value;
+      const qty = Number(document.getElementById("qty").value);
+      const price = Number(document.getElementById("price").value);
+      const error = document.getElementById("error");
+
+      if (name === "") { error.textContent = "Item name is required"; return; }
+      if (document.getElementById("qty").value === "" || qty < 0) { error.textContent = "Enter a valid quantity"; return; }
+      if (document.getElementById("price").value === "" || price < 0) { error.textContent = "Enter a valid price"; return; }
+
+      // same name already there? → just add to its quantity
+      const existing = items.find(it => it.name.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        items.push({ id: Date.now() + Math.random(), name, category, qty, price });
+      }
+      error.textContent = "";
+      save(); render();
+      this.reset();
+    });
+
+    // ---------- UPDATE ----------
+    function changeQty(id, amount) {
+      const item = items.find(it => it.id === id);
+      if (item.qty + amount < 0) return;       // never below 0
+      item.qty += amount;
+      save(); render();
+    }
+
+    function editItem(id) {
+      const item = items.find(it => it.id === id);
+      const newName = prompt("Item name:", item.name);
+      if (newName === null) return;            // user pressed Cancel
+      const newPrice = Number(prompt("Unit price:", item.price));
+      if (newName.trim() !== "") item.name = newName.trim();
+      if (!isNaN(newPrice) && newPrice >= 0) item.price = newPrice;
+      save(); render();
+    }
+
+    // ---------- DELETE ----------
+    function deleteItem(id) {
+      if (!confirm("Delete this item?")) return;
+      items = items.filter(it => it.id !== id);
+      save(); render();
+    }
+
+    document.getElementById("search").addEventListener("input", render);
+
+    render();
+  </script>
+</body>
+</html>

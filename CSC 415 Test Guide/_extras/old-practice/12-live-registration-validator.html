@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Registration Validator</title>
+  <!--
+    TASK (his "Assignment (2)" slide):
+    Real-time registration form validator using regex:
+      - username: alphanumeric, 5-15 characters
+      - password: min 8 chars, at least one uppercase, one digit, one special character
+      - Nigerian phone: +234 followed by 10 digits
+    Show LIVE feedback beside each field AS THE USER TYPES ("input" event).
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0fdf4; padding: 40px; }
+    form { background: white; padding: 25px; border-radius: 8px; max-width: 520px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    .field { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+    label { width: 90px; font-weight: bold; }
+    input { flex: 1; padding: 8px; border: 2px solid #ccc; border-radius: 4px; }
+    input.ok { border-color: #16a34a; }
+    input.bad { border-color: #dc2626; }
+    .msg { width: 170px; font-size: 0.85em; }
+    .msg.ok { color: #16a34a; } .msg.bad { color: #dc2626; }
+    button { padding: 10px 20px; background: #16a34a; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    button:disabled { background: #9ca3af; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <form id="form">
+    <h2>Sign Up</h2>
+    <div class="field">
+      <label for="username">Username</label>
+      <input id="username" placeholder="e.g. ada2024">
+      <span class="msg" id="username-msg"></span>
+    </div>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="e.g. Secret@123">
+      <span class="msg" id="password-msg"></span>
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" placeholder="+2348012345678">
+      <span class="msg" id="phone-msg"></span>
+    </div>
+    <button type="submit" id="submitBtn" disabled>Register</button>
+    <p id="done"></p>
+  </form>
+
+  <script>
+    // One rule per field: pattern + messages
+    const rules = {
+      username: {
+        pattern: /^[A-Za-z0-9]{5,15}$/,
+        bad: "5-15 letters/numbers only"
+      },
+      password: {
+        // (?=.*X) means "somewhere there must be an X"
+        pattern: /^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/,
+        bad: "8+ chars, 1 uppercase, 1 digit, 1 special"
+      },
+      phone: {
+        pattern: /^\+234\d{10}$/,
+        bad: "Must be +234 then 10 digits"
+      }
+    };
+
+    const valid = { username: false, password: false, phone: false };
+
+    function validate(id) {
+      const input = document.getElementById(id);
+      const msg = document.getElementById(id + "-msg");
+      const ok = rules[id].pattern.test(input.value);
+
+      valid[id] = ok;
+      input.className = ok ? "ok" : "bad";
+      msg.className = "msg " + (ok ? "ok" : "bad");
+      msg.textContent = ok ? "✔ Looks good" : "✖ " + rules[id].bad;
+
+      if (input.value === "") {          // don't shout at empty fields
+        input.className = ""; msg.textContent = "";
+      }
+      // enable the button only when ALL are valid
+      document.getElementById("submitBtn").disabled = !(valid.username && valid.password && valid.phone);
+    }
+
+    // LIVE: the "input" event fires on every keystroke
+    for (let id in rules) {
+      document.getElementById(id).addEventListener("input", () => validate(id));
+    }
+
+    document.getElementById("form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("done").textContent = "🎉 Registration successful!";
+    });
+  </script>
+</body>
+</html>

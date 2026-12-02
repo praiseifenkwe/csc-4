@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Validator</title>
+  <!--
+    TASK (from his "Practice" slide):
+    Create a form with a form validator for
+      - name     (only letters)
+      - email
+      - password (accept only letters and numbers, 10 characters long)
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f2f5; display: flex; justify-content: center; padding-top: 40px; }
+    form { background: white; padding: 25px; border-radius: 8px; width: 320px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    h2 { text-align: center; margin-top: 0; }
+    label { display: block; margin-top: 12px; font-weight: bold; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+    input.invalid { border-color: red; }
+    input.valid { border-color: green; }
+    .error { color: red; font-size: 0.85em; min-height: 1em; }
+    button { margin-top: 18px; width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    #result { margin-top: 12px; text-align: center; font-weight: bold; color: green; }
+  </style>
+</head>
+<body>
+
+  <form id="regForm">
+    <h2>Register</h2>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Letters only">
+    <div class="error" id="nameError"></div>
+
+    <label for="email">Email</label>
+    <input type="text" id="email" placeholder="you@example.com">
+    <div class="error" id="emailError"></div>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="10 letters/numbers">
+    <div class="error" id="passwordError"></div>
+
+    <button type="submit">Submit</button>
+    <div id="result"></div>
+  </form>
+
+  <script>
+    // Regex patterns. ^ and $ make the WHOLE input match
+    const nameRe     = /^[A-Za-z ]+$/;                                  // letters (and spaces) only
+    const emailRe    = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const passwordRe = /^[A-Za-z0-9]{10}$/;                             // exactly 10 letters/numbers
+
+    // Shows or clears an error for one field. Returns true if valid.
+    function check(inputId, pattern, message) {
+      const input = document.getElementById(inputId);
+      const errorDiv = document.getElementById(inputId + "Error");
+      const value = input.value.trim();
+
+      if (value === "") {
+        errorDiv.textContent = "This field is required";
+      } else if (!pattern.test(value)) {
+        errorDiv.textContent = message;
+      } else {
+        errorDiv.textContent = "";
+        input.className = "valid";
+        return true;
+      }
+      input.className = "invalid";
+      return false;
+    }
+
+    document.getElementById("regForm").addEventListener("submit", function (e) {
+      e.preventDefault(); // stop the page from reloading
+
+      // Run all three checks (not && so every error shows at once)
+      const okName  = check("name", nameRe, "Name must contain letters only");
+      const okEmail = check("email", emailRe, "Enter a valid email address");
+      const okPass  = check("password", passwordRe, "Password must be exactly 10 letters or numbers");
+
+      const result = document.getElementById("result");
+      if (okName && okEmail && okPass) {
+        result.textContent = "✅ Form submitted successfully!";
+        this.reset();
+        document.querySelectorAll("input").forEach(i => i.className = "");
+      } else {
+        result.textContent = "";
+      }
+    });
+  </script>
+</body>
+</html>

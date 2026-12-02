@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Biodata Page</title>
+  <!--
+    In case he asks for a pure HTML + CSS page.
+    Shows: HTML5 semantic tags (header, nav, main, section, article, aside, footer, figure),
+    a table with caption/thead/tbody/colgroup, a form with many input types,
+    lists, links, and EVERY CSS selector type from his CSS lecture.
+  -->
+  <style>
+    /* universal selector */
+    * { box-sizing: border-box; }
+
+    /* type selector */
+    body { font-family: Arial, sans-serif; margin: 0; background-color: #f4f6f9; color: #333; }
+
+    /* grouping selectors */
+    h1, h2, h3 { font-family: Georgia, serif; }
+
+    header { background: #1e3a8a; color: white; padding: 20px; text-align: center; }
+
+    /* descendant selector */
+    nav ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 20px; background: #2563eb; }
+    nav a { color: white; text-decoration: none; display: block; padding: 12px; }
+    nav a:hover { background: #1d4ed8; }   /* pseudo-class */
+
+    .container { display: flex; gap: 20px; max-width: 1000px; margin: 20px auto; padding: 0 15px; }
+    main { flex: 3; }
+    aside { flex: 1; background: white; padding: 15px; border-radius: 8px; height: fit-content; }
+
+    /* class selector */
+    .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+
+    /* id selector */
+    #intro { text-align: justify; }
+
+    /* child selector: only <p> directly inside .card */
+    .card > p { line-height: 1.6; }
+
+    /* element with class */
+    p.note { color: #b45309; font-style: italic; }
+
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    caption { font-weight: bold; margin-bottom: 8px; }
+    tbody tr:nth-child(even) { background: #f1f5f9; }
+
+    /* attribute selector */
+    input[type="text"], input[type="email"], input[type="number"], select, textarea {
+      width: 100%; padding: 8px; margin: 4px 0 12px; border: 1px solid #ccc; border-radius: 4px;
+    }
+    input[type="submit"] { background: #16a34a; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+
+    figure { margin: 0; text-align: center; }
+    figcaption { font-size: 0.85em; color: #666; }
+
+    footer { text-align: center; padding: 15px; background: #111827; color: #9ca3af; }
+
+    /* responsive: stack on small screens */
+    @media (max-width: 700px) { .container { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Department of Computer Science</h1>
+    <p>University of Lagos</p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#register">Register</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <main>
+      <section class="card" id="about">
+        <h2>About the Course</h2>
+        <p id="intro">CSC 415 covers web application development: HTML5 for structure, CSS for
+          presentation, JavaScript for interactivity, and PHP/MySQL on the server side.</p>
+        <p class="note">Note: practical test holds at NITHub.</p>
+        <ol>
+          <li>Introduction to Web application development</li>
+          <li>HTML5</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>PHP/MySQL</li>
+        </ol>
+      </section>
+
+      <section class="card" id="results">
+        <h2>Results</h2>
+        <table>
+          <caption>CSC 415 Test Scores</caption>
+          <colgroup>
+            <col span="2" style="background-color:#eef2ff">
+            <col>
+          </colgroup>
+          <thead>
+            <tr><th>Matric</th><th>Surname</th><th>Score</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>230000001</td><td>Bello</td><td>72</td></tr>
+            <tr><td>230000002</td><td>Okafor</td><td>65</td></tr>
+            <tr><td>230000003</td><td>Musa</td><td>81</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card" id="register">
+        <h2>Biodata Form</h2>
+        <form action="#" method="post">
+          <label for="fname">First name</label>
+          <input type="text" id="fname" name="fname" required>
+
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="age">Age</label>
+          <input type="number" id="age" name="age" min="15" max="60">
+
+          <label>Gender</label><br>
+          <input type="radio" id="m" name="gender" value="M"> <label for="m">Male</label>
+          <input type="radio" id="f" name="gender" value="F"> <label for="f">Female</label><br><br>
+
+          <label for="level">Level</label>
+          <select id="level" name="level">
+            <option>100</option><option>200</option><option>300</option><option selected>400</option>
+          </select>
+
+          <label for="bio">Short bio</label>
+          <textarea id="bio" name="bio" rows="3"></textarea>
+
+          <input type="checkbox" id="agree" required> <label for="agree">I confirm this is correct</label><br><br>
+          <input type="submit" value="Submit">
+        </form>
+      </section>
+    </main>
+
+    <aside>
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="https://www.w3.org" target="_blank">W3C</a></li>
+        <li><a href="https://developer.mozilla.org" target="_blank">MDN Docs</a></li>
+      </ul>
+      <figure>
+        <!-- In the test use a real file, e.g. src="images/logo.png" -->
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='100'%3E%3Crect width='150' height='100' fill='%232563eb'/%3E%3Ctext x='75' y='55' fill='white' font-size='16' text-anchor='middle'%3ECSC 415%3C/text%3E%3C/svg%3E" alt="Placeholder image" width="150">
+        <figcaption>Figure 1: Placeholder</figcaption>
+      </figure>
+    </aside>
+  </div>
+
+  <footer>
+    &copy; 2026 Department of Computer Science, UNILAG
+  </footer>
+
+</body>
+</html>

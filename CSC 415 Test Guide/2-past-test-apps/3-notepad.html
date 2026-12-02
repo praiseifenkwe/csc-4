@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Notes App</title>
+  <!--
+    TASK (his "Practice" slide):
+    A simple, user-friendly Note application to create, edit and manage personal notes (use localStorage).
+    Pattern: data array -> render() -> buttons change data -> save() -> render()
+  -->
+  <style>
+    body { font-family: Arial, sans-serif; background: #fdf6e3; padding: 30px; }
+    .container { max-width: 600px; margin: auto; }
+    input, textarea { width: 100%; padding: 8px; margin: 5px 0; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; }
+    button { padding: 7px 14px; border: none; border-radius: 4px; cursor: pointer; color: white; background: #2563eb; margin-right: 5px; }
+    button.edit { background: #f59e0b; }
+    button.delete { background: #dc2626; }
+    button.cancel { background: #6b7280; }
+    .note { background: #fff9c4; padding: 12px; margin-top: 12px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .note h3 { margin: 0 0 5px; }
+    .note small { color: #666; display: block; margin: 6px 0; }
+    #empty { color: #777; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 My Notes</h1>
+    <input type="text" id="title" placeholder="Note title">
+    <textarea id="body" rows="4" placeholder="Write your note..."></textarea>
+    <button id="saveBtn">Add Note</button>
+    <button id="cancelBtn" class="cancel" style="display:none">Cancel Edit</button>
+    <input type="text" id="search" placeholder="🔍 Search notes..." style="margin-top:15px">
+    <p id="empty"></p>
+    <div id="notes"></div>
+  </div>
+
+  <script>
+    // 1. DATA (load from localStorage, or start empty)
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+    let editingId = null;   // null = adding, otherwise the id of the note being edited
+
+    const titleInput = document.getElementById("title");
+    const bodyInput  = document.getElementById("body");
+    const saveBtn    = document.getElementById("saveBtn");
+    const cancelBtn  = document.getElementById("cancelBtn");
+    const searchBox  = document.getElementById("search");
+
+    function save() {
+      localStorage.setItem("notes", JSON.stringify(notes));
+    }
+
+    // 2. RENDER
+    function render() {
+      const container = document.getElementById("notes");
+      container.innerHTML = "";
+      const term = searchBox.value.toLowerCase();
+
+      const shown = notes.filter(n =>
+        n.title.toLowerCase().includes(term) || n.body.toLowerCase().includes(term));
+
+      document.getElementById("empty").textContent =
+        shown.length === 0 ? "No notes yet. Add one above!" : "";
+
+      shown.forEach(note => {
+        const div = document.createElement("div");
+        div.className = "note";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = note.title;          // textContent = safe from HTML injection
+        const p = document.createElement("p");
+        p.textContent = note.body;
+        const small = document.createElement("small");
+        small.textContent = "Last updated: " + note.date;
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit";
+        editBtn.addEventListener("click", () => startEdit(note.id));
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.className = "delete";
+        delBtn.addEventListener("click", () => deleteNote(note.id));
+
+        div.append(h3, p, small, editBtn, delBtn);
+        container.appendChild(div);
+      });
+    }
+
+    // 3. ACTIONS
+    function addOrUpdate() {
+      const title = titleInput.value.trim();
+      const body  = bodyInput.value.trim();
+      if (title === "" || body === "") {
+        alert("Please fill in both title and note");
+        return;
+      }
+      const date = new Date().toLocaleString();
+
+      if (editingId === null) {
+        // unique id: time + random, so two notes never share an id
+        notes.unshift({ id: Date.now() + Math.random(), title, body, date });   // newest first
+      } else {
+        const note = notes.find(n => n.id === editingId);
+        note.title = title;
+        note.body = body;
+        note.date = date;
+      }
+      save();
+      resetForm();
+      render();
+    }
+
+    function startEdit(id) {
+      const note = notes.find(n => n.id === id);
+      titleInput.value = note.title;
+      bodyInput.value = note.body;
+      editingId = id;
+      saveBtn.textContent = "Update Note";
+      cancelBtn.style.display = "inline-block";
+      titleInput.focus();
+    }
+
+    function deleteNote(id) {
+      if (!confirm("Delete this note?")) return;
+      notes = notes.filter(n => n.id !== id);
+      if (editingId === id) resetForm();
+      save();
+      render();
+    }
+
+    function resetForm() {
+      titleInput.value = "";
+      bodyInput.value = "";
+      editingId = null;
+      saveBtn.textContent = "Add Note";
+      cancelBtn.style.display = "none";
+    }
+
+    // 4. EVENTS
+    saveBtn.addEventListener("click", addOrUpdate);
+    cancelBtn.addEventListener("click", resetForm);
+    searchBox.addEventListener("input", render);
+
+    render();   // initial draw. Notes survive page refresh!
+  </script>
+</body>
+</html>
