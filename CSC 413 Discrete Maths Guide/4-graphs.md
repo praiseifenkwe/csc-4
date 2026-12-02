@@ -11,6 +11,29 @@
 - Uses in CS: car navigation, databases, web crawlers, networks, computational models.
 - A **tree** is a special graph (connected, no cycles). This course starts from graphs and restricts them to get trees.
 
+### Key terms (past papers ask these as objectives!)
+| Term | Meaning |
+|---|---|
+| **Path** | a sequence of edges joining a sequence of vertices |
+| **Cycle (circuit)** | a path that starts and ends at the same vertex. **Simple cycle** = no repeated vertices (except start = end) |
+| **Connected** | there's a path between **every** pair of vertices |
+| **Complete graph** | **every vertex is joined to every other vertex** (Kₙ) |
+| **Regular graph** | **all vertices have the same degree** (k-regular) |
+| **Cut vertex (cut point)** | a vertex v whose removal makes G **disconnected** (G − v disconnected) |
+| **Bridge (cut edge)** | an edge e whose removal makes G disconnected (G − e disconnected) |
+| **Tree** | connected, **no cycles**. A tree with n vertices has exactly **n − 1 edges**. **All trees are graphs.** |
+| **Rooted tree** | a tree with one vertex chosen as the root. A **binary tree** is a rooted tree where each vertex has ≤ 2 children |
+| **DAG (directed acyclic graph)** | directed, with no directed cycles. E.g. **course prerequisites** form a DAG |
+| **Planar** | can be drawn with no edges crossing |
+| **Multiple (parallel) edges** | two or more edges joining the **same pair** of vertices |
+| **Loop** | an edge from a vertex to itself |
+
+**Quick numbers:**
+- A connected graph on n vertices has **at least n − 1 edges** (exactly n − 1 ⇒ it's a tree).
+- A connected graph **with a cycle** needs **at least n edges** (a cycle Cₙ has n).
+- A connected graph has **at least 1** spanning tree.
+- There are **7** non-isomorphic simple graphs with up to 3 vertices (1 with 1 vertex + 2 with 2 + 4 with 3).
+
 ## 2. Types of graph
 | Type | Directed? | Multiple edges between the same pair? | Loops (self-edges)? | Edge is… |
 |---|---|---|---|---|

@@ -110,6 +110,20 @@ S = {1, 2, 3}:
 - In general: **|A ∪ B| = |A| + |B| − |A ∩ B|** (inclusion–exclusion)
 - **Venn diagram:** a rectangle = the universe U, circles = sets.
 
+### ⭐ Inclusion–exclusion for 3 sets (asked in 3 past papers!)
+**|A ∪ B ∪ C| = |A| + |B| + |C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|**
+(add singles, subtract pairs, add back the triple)
+
+**Recipe to fill a 3-circle Venn diagram (do it from the MIDDLE outwards):**
+1. Middle: |A∩B∩C|
+2. Each "exactly two" region: |A∩B| − middle, etc.
+3. Each "only one" region: |A| − (its two pair regions) − middle
+4. Check: all 7 regions add up to |A ∪ B ∪ C|
+
+**Example (2016/17):** 109 students take at least one of Java (45), Python (61), C++ (53). J∩P = 18, P∩C = 15, J∩C = 23.
+- All three: 109 = 45 + 61 + 53 − 18 − 15 − 23 + x = 103 + x → **x = 6**
+- Only Python = 61 − (18 − 6) − (15 − 6) − 6 = 61 − 12 − 9 − 6 = **34**
+
 ## 9. Set identities (laws)
 These mirror the logic laws (∪ ↔ ∨, ∩ ↔ ∧, complement ↔ ¬, U ↔ T, ∅ ↔ F):
 | Law | Identities |

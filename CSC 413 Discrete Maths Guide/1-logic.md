@@ -2,7 +2,7 @@
 
 [← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2)
 
-**Contents:** [Propositions](#1-propositions) · [Connectives](#2-the-6-connectives--truth-tables) · [Conditional →](#3-the-conditional--the-tricky-one) · [Translating English](#4-translating-english--logic) · [Converse / Contrapositive / Inverse](#5-converse-contrapositive-inverse) · [Tautology etc.](#6-tautology-contradiction-contingency) · [Equivalence laws](#7-logical-equivalences-the-laws) · [Proof by laws](#8-proving-with-the-laws) · [Satisfiability](#9-satisfiability) · [Bit strings](#10-bit-strings) · [✅ Check yourself](#-check-yourself)
+**Contents:** [Propositions](#1-propositions) · [Connectives](#2-the-6-connectives--truth-tables) · [Conditional →](#3-the-conditional--the-tricky-one) · [Translating English](#4-translating-english--logic) · [Converse / Contrapositive / Inverse](#5-converse-contrapositive-inverse) · [Tautology etc.](#6-tautology-contradiction-contingency) · [Equivalence laws](#7-logical-equivalences-the-laws) · [Proof by laws](#8-proving-with-the-laws) · [Satisfiability](#9-satisfiability) · [Bit strings](#10-bit-strings) · [Propositions from data](#11-evaluating-propositions-from-data-asked-202122) · [Logic puzzles](#12-logic-puzzles-asked-202122) · [✅ Check yourself](#-check-yourself)
 
 ---
 
@@ -232,6 +232,22 @@ XOR → 11 1001 1101 0000
 OR  → 11 1011 1111 1001
 AND → 00 0010 0010 1001
 ```
+
+---
+
+## 11. Evaluating propositions from data (asked 2021/22)
+**Method:** split the sentence into atomic parts, find each part's T/F from the data, then apply the connective.
+Phones: A (256 MB RAM, 32 GB ROM, 8 MP) · B (288, 64, 4) · C (128, 32, 5)
+- "C has more ROM **or** a higher-resolution camera than B": 32 > 64 is F, 5 > 4 is T → F ∨ T = **T**
+- "**If** B has more RAM and more ROM than C, **then** it has a higher-resolution camera": (T ∧ T) → (4 > 5 = F) → T → F = **F**
+
+## 12. Logic puzzles (asked 2021/22)
+**Method:** for each person's statement, ask "what must be true for them to say this?"
+*Three professors are asked "Does everyone want coffee?" P1: "I don't know." P2: "I don't know." P3: "No, not everyone wants coffee."*
+- If P1 did NOT want coffee, P1 would know the answer is "No". P1 says "I don't know", so **P1 wants coffee**.
+- Same reasoning for P2: **P2 wants coffee**.
+- P3 knows P1 and P2 both want it. If P3 wanted it too, P3 would say "Yes". P3 says "No", so **P3 doesn't want coffee**.
+- **The hostess gives coffee to P1 and P2 only.**
 
 ---
 

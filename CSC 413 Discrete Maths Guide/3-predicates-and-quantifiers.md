@@ -23,6 +23,14 @@ The fix: **"For all x, if x is an octopus then x has 8 limbs"**, i.e. **∀x (P(
 - In Java: a predicate is a **boolean method**. `isPrime(17)` is a call (a proposition), and `boolean isPrime(int n){…}` is the propositional function.
 - Different variables can have **different universes**: in "x is at least n inches taller than y", x and y are people and n ∈ R.
 
+### Truth set (asked in 2019/20 and 2024/25)
+**The truth set of P(x) = all values in the domain that make P(x) TRUE.**
+Domain Z: P(x): x² < 3 → truth set **{−1, 0, 1}** · Q(x): x² = 2 → **∅** (√2 isn't an integer)
+
+- If a sentence still has a **free** (unquantified) variable, it's a **propositional function**: give its **truth set**.
+- If **every** variable is quantified, it's a **statement**: give **True/False**.
+- **Restricted domain:** (∀x ∈ A) P(x) means "for every x in A". (∃x ∈ A) P(x) means "for some x in A".
+
 ## 3. The two quantifiers
 | Quantifier | Symbol | Read | ∀/∃x P(x) is TRUE when… | Is like… | To show FALSE |
 |---|---|---|---|---|---|
