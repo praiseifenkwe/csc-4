@@ -12,6 +12,13 @@
 | **6** | [4-small-tasks/](4-small-tasks/) | Past test questions: **file extension** + **URL path & query**. Question → code with comments. | 10 min |
 | — | [_extras/](_extras/) | ⚪ **Ignore for the test.** Older practice files and the long theory guide. | — |
 
+### 📱 Reading on your phone? Follow this route
+1. **This page, sections 1–11** (scroll down). Everything you must know, with all the code inline. ← the most important part
+2. [**4-small-tasks**](4-small-tasks/README.md): file extension + URL questions, with commented code
+3. [**1-master-template/todo-explained.html**](1-master-template/todo-explained.html): the full todo app as code; read the `QUESTION` / `WHY` comments
+4. [**3-class-demos**](3-class-demos/README.md): tap any folder → `script.js` (each is 10–20 lines)
+5. *(optional)* [**2-past-test-apps**](2-past-test-apps/README.md): skim the table to see what each app does
+
 > **On a computer:** open the `.html` files in Chrome to run them; open them in VS Code to read the code.
 > **On GitHub / phone:** this page and every folder's README display nicely; `.html` files show as code (to *run* one, download it and open it in a browser).
 
