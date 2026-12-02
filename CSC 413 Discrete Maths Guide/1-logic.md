@@ -22,9 +22,31 @@
 
 > These are **Questions 1 & 2 from the class quiz** (Questions.pdf). The answers above are the lecturer's.
 
-- **Atomic** propositions: p, q, r, s… (the "letters").
-- **Compound** propositions: atomic ones joined with **connectives** (¬ ∧ ∨ ⊕ → ↔).
-- Propositional logic only cares about **truth values**, not meaning: "Clinton was president" and "Lions like to sleep" are equally related (both just T).
+### Atomic vs compound propositions
+**Atomic proposition** = one simple statement that can't be broken into smaller statements. We give each one a letter (p, q, r, s…).
+
+| Letter | Atomic proposition | Truth value |
+|---|---|---|
+| p | "It is raining." | (say) T |
+| q | "I carry an umbrella." | (say) F |
+| r | "Lagos is in Nigeria." | T |
+
+**Compound proposition** = two or more atomic ones joined with **connectives** (¬ ∧ ∨ ⊕ → ↔, explained in §2).
+
+| English | In symbols | How to get its truth value (p = T, q = F) |
+|---|---|---|
+| "It is **not** raining." | ¬p | ¬T = **F** |
+| "It is raining **and** I carry an umbrella." | p ∧ q | T ∧ F = **F** |
+| "It is raining **or** I carry an umbrella." | p ∨ q | T ∨ F = **T** |
+| "**If** it is raining **then** I carry an umbrella." | p → q | T → F = **F** |
+
+👉 **How to spot them:** if the sentence has "and / or / not / if…then / if and only if" joining two claims, it's **compound**. If it's just one claim, it's **atomic**.
+
+### Logic only looks at T/F, not meaning
+Propositional logic doesn't care what the sentences are *about*. Only whether each part is T or F.
+- p = "Clinton was president" (T), q = "Lions like to sleep" (T).
+- p ∧ q = T ∧ T = **T**. Logic happily joins them even though they have nothing to do with each other.
+- Same with "2 + 2 = 4 and the sky is blue": T ∧ T = **T**.
 
 ---
 
@@ -39,6 +61,17 @@
 | Conditional | p → q | if p then q | `!p \|\| q` | **false only when T → F** |
 | Biconditional | p ↔ q | p if and only if q | `p == q` | **same** truth value |
 
+**Each connective with a real example.** Let p = "I passed" and q = "I'm happy".
+
+| Connective | English | When is it TRUE? | Example values → result |
+|---|---|---|---|
+| ¬p | "I did **not** pass" | when p is F | p = T → ¬p = **F** |
+| p ∧ q | "I passed **and** I'm happy" | both happened | p = T, q = F → **F** (I'm not happy) |
+| p ∨ q | "I passed **or** I'm happy" | at least one happened | p = F, q = T → **T** |
+| p ⊕ q | "**Either** I passed **or** I'm happy, **not both**" | exactly one happened | p = T, q = T → **F** (both happened) |
+| p → q | "**If** I passed **then** I'm happy" | only fails when I passed but I'm NOT happy | p = T, q = F → **F** · p = F, q = F → **T** |
+| p ↔ q | "I'm happy **if and only if** I passed" | both same (both T or both F) | p = F, q = F → **T** |
+
 **All in one table (learn this):**
 
 | p | q | ¬p | p∧q | p∨q | p⊕q | p→q | p↔q |
@@ -51,7 +84,12 @@
 **Memory tricks:**
 - ∧ is T only in row 1. ∨ is F only in row 4. **→ is F only in row 2 (T→F).**
 - ↔ is the **opposite** of ⊕ (that's the slide's question "which operator is the opposite of ↔?" → **XOR**).
-- ¬ is **unary** (one input), the rest are **binary** (two inputs).
+- ¬ is **unary** (one input), the rest are **binary** (two inputs). Example: ¬p needs only p, while p ∧ q needs both p and q.
+- **Evaluating a bigger one, step by step.** p = T, q = F, r = T. Find (p ∨ q) → ¬r:
+  1. p ∨ q = T ∨ F = **T**
+  2. ¬r = ¬T = **F**
+  3. T → F = **F**. So the whole thing is **F**.
+  (Order: brackets first, then ¬, then ∧, then ∨, then →, then ↔.)
 - In this course, "or" means the **inclusive** ∨, not ⊕.
 - **English "or" ≠ logical ∨ (slide caveat):** "4 + 5 = 9 or Nigeria is in Europe" is **T** in logic (one part is T), but it sounds nonsensical in English. Logic only looks at truth values, not meaning.
 - **Exclusive or** example: "The entrée is served with soup or salad" (you can't have both) → ⊕.
@@ -85,6 +123,22 @@ Think of it as a **promise**: "If you get 100% in the exam (p), you'll get an A 
 | **p is sufficient for q** | |
 
 > ⚠ **"p only if q" = p → q**, NOT q → p. Trick: add "is true": "p is true only if q is true."
+
+**Every phrase with an example.** p = "you pass", q = "you study". All of these mean **p → q** (pass → study):
+| Phrase | Example sentence |
+|---|---|
+| if p then q | "If you pass, then you studied." |
+| q if p | "You studied if you passed." |
+| p implies q | "Passing implies you studied." |
+| q whenever p | "You studied whenever you passed." |
+| **p only if q** | "You pass **only if** you study." (no study → no pass) |
+| **p is sufficient for q** | "Passing is **enough** to know you studied." |
+| **q is necessary for p** | "Studying is **needed** to pass." |
+
+**Quick test:** "You can vote only if you are 18." Let v = vote, e = 18.
+"v only if e" → **v → e**. (Being 18 doesn't force you to vote, so it is NOT e → v.)
+
+**"unless":** "p unless q" = **¬q → p**. Example: "I'll go out unless it rains" = "if it doesn't rain, I'll go out" = ¬r → g.
 
 ---
 
@@ -140,6 +194,16 @@ p→q and ¬q→¬p have identical columns, so they're equivalent. q→p differs
 | **Contradiction** | always **F** | p ∧ ¬p |
 | **Contingency** | sometimes T, sometimes F | p → q |
 
+**See it with tables:**
+| p | ¬p | p ∨ ¬p (tautology) | p ∧ ¬p (contradiction) |
+|---|---|---|---|
+| T | F | **T** | **F** |
+| F | T | **T** | **F** |
+
+- p ∨ ¬p in words: "It's raining or it's not raining" is always true, whatever the weather.
+- p ∧ ¬p in words: "It's raining and it's not raining" is always false.
+- p → q is a contingency: it's F in the row p = T, q = F, and T in the other rows (see §2).
+
 **Show [¬p ∧ (p ∨ q)] → q is a tautology (truth table):**
 | p | q | ¬p | p∨q | ¬p∧(p∨q) | [¬p∧(p∨q)]→q |
 |---|---|---|---|---|---|
@@ -168,6 +232,22 @@ The last column is all T, so it's a **tautology**.
 | Absorption | p ∨ (p ∧ q) ≡ p · p ∧ (p ∨ q) ≡ p |
 | Negation | p ∨ ¬p ≡ T · p ∧ ¬p ≡ F |
 
+**The laws in plain English** (p = "I'm hungry", q = "I'm tired"):
+| Law | Example | Why it makes sense |
+|---|---|---|
+| Identity | p ∧ T ≡ p | "I'm hungry AND (something true)" depends only on whether I'm hungry |
+| Domination | p ∨ T ≡ T | "I'm hungry OR 2+2=4" is always true, because one side is already T |
+| Idempotent | p ∨ p ≡ p | "I'm hungry or I'm hungry" just means "I'm hungry" |
+| Double negation | ¬(¬p) ≡ p | "It's not true that I'm not hungry" = "I'm hungry" |
+| Commutative | p ∧ q ≡ q ∧ p | "hungry and tired" = "tired and hungry" |
+| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) | works like a(b + c) = ab + ac in algebra |
+| **De Morgan** | ¬(p ∧ q) ≡ ¬p ∨ ¬q | "NOT (hungry and tired)" = "not hungry OR not tired" (at least one is missing) |
+| **De Morgan** | ¬(p ∨ q) ≡ ¬p ∧ ¬q | "NOT (hungry or tired)" = "not hungry AND not tired" (neither) |
+| Absorption | p ∨ (p ∧ q) ≡ p | "hungry, or hungry and tired" = just "hungry" |
+| Negation | p ∧ ¬p ≡ F | "hungry and not hungry" can never be true |
+
+**De Morgan trick:** move the ¬ inside, then **flip ∧ ↔ ∨**. Example: ¬(¬a ∨ b) ≡ ¬¬a ∧ ¬b ≡ a ∧ ¬b.
+
 **Conditional & biconditional equivalences:**
 | | |
 |---|---|
@@ -178,6 +258,10 @@ The last column is all T, so it's a **tautology**.
 | **¬(p → q) ≡ p ∧ ¬q** | |
 | (p → q) ∧ (p → r) ≡ p → (q ∧ r) | (p → r) ∧ (q → r) ≡ (p ∨ q) → r |
 | (p → q) ∨ (p → r) ≡ p → (q ∨ r) | (p → r) ∨ (q → r) ≡ (p ∧ q) → r |
+
+**The two starred ones in words:**
+- **p → q ≡ ¬p ∨ q:** "If it rains, the ground is wet" = "**Either** it doesn't rain **or** the ground is wet." Both rule out the same single case: rain with a dry ground.
+- **¬(p → q) ≡ p ∧ ¬q:** the opposite of "if it rains, the ground is wet" is "it rains **and** the ground is **not** wet."
 
 > Only ¬ and ∨ are really needed: everything else can be written with them. The others are for convenience.
 
@@ -219,6 +303,14 @@ Because **p → p is always T**, and **T ∨ anything = T** (Domination). You do
 - **Unsatisfiable:** false for EVERY assignment (= its negation is a tautology).
 - To show unsatisfiable you must rule out **every** row.
 
+**Simple examples first:**
+| Formula | Satisfiable? | Why |
+|---|---|---|
+| p ∧ q | ✅ yes | p = T, q = T makes it T (that's a solution) |
+| p ∧ ¬p | ❌ no | p can't be both T and F |
+| p → q | ✅ yes | e.g. p = F, q = F gives T |
+| (p ∨ q) ∧ ¬p ∧ ¬q | ❌ no | ¬p and ¬q force p = F, q = F, then p ∨ q = F |
+
 **In-class exercise (solved):**
 1. (p ∨ ¬q) ∧ (q ∨ ¬r) ∧ (r ∨ ¬p): **satisfiable**. True when p, q, r all have the **same** value (e.g. all T).
 2. (p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r): **satisfiable**. True when at least one is T **and** at least one is F.
@@ -235,6 +327,15 @@ XOR → 11 1001 1101 0000
 OR  → 11 1011 1111 1001
 AND → 00 0010 0010 1001
 ```
+**How to do it:** line the two strings up and look at one column at a time.
+| Bits | OR (at least one 1) | AND (both 1) | XOR (exactly one 1) |
+|---|---|---|---|
+| 1, 1 | 1 | 1 | 0 |
+| 1, 0 | 1 | 0 | 1 |
+| 0, 1 | 1 | 0 | 1 |
+| 0, 0 | 0 | 0 | 0 |
+
+Small example: 1100 and 1010 → OR = **1110**, AND = **1000**, XOR = **0110**.
 
 ---
 

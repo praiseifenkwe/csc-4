@@ -20,6 +20,8 @@ The fix: **"For all x, if x is an octopus then x has 8 limbs"**, i.e. **∀x (P(
 | **Multivariable predicate** | a **relationship** between subjects | "x *is taller than* y", "x is at least n inches taller than y" |
 
 - **P(x) is NOT a proposition** until x is given a value or x is **quantified**. P(Johnny) has a truth value.
+- **Example:** P(x) = "x > 3". P(5) = "5 > 3" = **T**. P(2) = "2 > 3" = **F**. P(x) on its own = no value yet.
+- **Two variables:** Q(x, y) = "x = y + 3". Q(1, 2) = "1 = 5" = **F**. Q(3, 0) = "3 = 3" = **T**.
 - In Java: a predicate is a **boolean method**. `isPrime(17)` is a call (a proposition), and `boolean isPrime(int n){…}` is the propositional function.
 - Different variables can have **different universes**: in "x is at least n inches taller than y", x and y are people and n ∈ R.
 
@@ -31,6 +33,16 @@ Domain Z: P(x): x² < 3 → truth set **{−1, 0, 1}** · Q(x): x² = 2 → **�
 - If **every** variable is quantified, it's a **statement**: give **True/False**.
 - **Restricted domain:** (∀x ∈ A) P(x) means "for every x in A". (∃x ∈ A) P(x) means "for some x in A".
 
+**More truth-set examples.** Domain = {1, 2, 3, 4, 5, 6}
+| Predicate | Test each value | Truth set |
+|---|---|---|
+| x is even | 2, 4, 6 pass | {2, 4, 6} |
+| x + 1 > 4 | 4, 5, 6 pass | {4, 5, 6} |
+| x² = 9 | only 3 (−3 isn't in the domain) | {3} |
+| x > 10 | none pass | ∅ |
+
+**Free vs bound:** in ∃y (x + y = 5), y is bound (it has ∃) but **x is free**, so this is a propositional function of x. In ∀x ∃y (x + y = 5), both are bound, so it's a statement with a T/F value.
+
 ## 3. The two quantifiers
 | Quantifier | Symbol | Read | ∀/∃x P(x) is TRUE when… | Is like… | To show FALSE |
 |---|---|---|---|---|---|
@@ -38,6 +50,20 @@ Domain Z: P(x): x² < 3 → truth set **{−1, 0, 1}** · Q(x): x² = 2 → **�
 | **Existential** | ∃ | "there exists" | P(x) is true for **AT LEAST ONE** x | a big OR: P(x₁) ∨ P(x₂) ∨ … | show **every** x fails |
 
 - To prove ∃: find **one positive example**. To disprove ∀: find **one counterexample**.
+
+**Worked examples.** Domain = {1, 2, 3, 4}
+| Statement | Check each x | Result |
+|---|---|---|
+| ∀x (x > 0) | 1>0 T, 2>0 T, 3>0 T, 4>0 T | **T** (all pass) |
+| ∀x (x < 4) | 1 T, 2 T, 3 T, **4<4 F** | **F** (x = 4 is the counterexample) |
+| ∃x (x > 3) | 1 F, 2 F, 3 F, **4 T** | **T** (x = 4 is the example) |
+| ∃x (x > 10) | all F | **F** (no example exists) |
+| ∀x (x is even) | 1 is odd | **F** |
+| ∃x (x is even) | 2 is even | **T** |
+
+**With English:** domain = students in this class, P(x) = "x has a laptop".
+- ∀x P(x) = "**every** student has a laptop". One student without a laptop makes it F.
+- ∃x P(x) = "**at least one** student has a laptop". One student with a laptop makes it T.
 - A quantifier placed in front **binds** the variable and turns P(x) into a proposition.
 - **Illegal:** binding a variable twice, e.g. ∀x(∀x P(x)), is nonsense ("everybody is an everybody is an octopus").
 
@@ -85,6 +111,16 @@ Read **left to right**: ∃x ∀y ∃z P(x,y,z) = "there is an x such that for a
 **Example (slide):** ¬∀x ∃y (x² ≤ y) ≡ ∃x ∀y ¬(x² ≤ y) ≡ **∃x ∀y (x² > y)**
 
 **Negating the inside, useful facts:** ¬(a ≤ b) is a > b · ¬(P → Q) is P ∧ ¬Q · ¬(P ∧ Q) is ¬P ∨ ¬Q
+
+**English examples:**
+| Statement | Negation (symbols) | Negation (English) |
+|---|---|---|
+| ∀x P(x): "Every student passed" | ∃x ¬P(x) | "**Some** student did **not** pass" |
+| ∃x P(x): "Some student cheated" | ∀x ¬P(x) | "**No** student cheated" (every student didn't cheat) |
+| ∀x (S(x) → H(x)): "Every student is happy" | ∃x (S(x) ∧ ¬H(x)) | "Some student is **not** happy" |
+| ∃x (x > 5) | ∀x (x ≤ 5) | "Every x is at most 5" |
+
+⚠ The negation of "every student passed" is **not** "every student failed". One failure is enough.
 
 ## 7. Logical equivalence with quantifiers
 Two expressions are **logically equivalent** if they have the same truth value **for every universe and every predicate**.

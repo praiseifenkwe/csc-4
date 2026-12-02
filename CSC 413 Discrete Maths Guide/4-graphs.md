@@ -28,6 +28,30 @@
 | **Multiple (parallel) edges** | two or more edges joining the **same pair** of vertices |
 | **Loop** | an edge from a vertex to itself |
 
+**Every term on ONE example graph.** Vertices A, B, C, D, E. Edges: A–B, B–C, C–A, C–D, D–E.
+```
+  A
+  | \
+  |  C ─── D ─── E
+  | /
+  B
+```
+| Term | In this graph |
+|---|---|
+| Path | A → B → C → D → E (follows edges, vertices not repeated) |
+| Cycle | A → B → C → A (back to the start). It's a **triangle**, i.e. length 3 |
+| Connected? | **Yes**: from any vertex you can reach any other |
+| Degrees | A = 2, B = 2, C = **3**, D = 2, E = 1 (sum = 10 = 2 × 5 edges ✅ handshaking) |
+| Regular? | **No**, degrees differ. (The triangle A, B, C on its own is 2-regular.) |
+| Complete subgraph | A, B, C are all joined to each other, so they form **K₃** |
+| Cut vertex | **C** (removing it cuts D, E off from A, B) and **D** (removing it isolates E) |
+| Bridge | **C–D** and **D–E** (remove either and the graph splits). A–B is NOT a bridge, since you can still go A–C–B |
+| Tree? | **No**, it has a cycle. Delete A–B and it becomes a tree: 5 vertices, 4 edges (n − 1 ✅) |
+| Bipartite? | **No**, the triangle is an odd cycle |
+| Planar? | **Yes**, it's drawn above with no crossings |
+
+**Loop & multiple edges example:** if we add an edge D–D, that's a **loop** (deg(D) goes up by 2). If we add a second C–D edge, those are **multiple edges**, and the graph becomes a multigraph/pseudograph (§2).
+
 **Quick numbers:**
 - A connected graph on n vertices has **at least n − 1 edges** (exactly n − 1 ⇒ it's a tree).
 - A connected graph **with a cycle** needs **at least n edges** (a cycle Cₙ has n).
@@ -43,6 +67,13 @@
 | **Directed graph (digraph)** | yes | ❌ | ✅ | an **ordered** pair (u, v) = u → v; E ⊆ V × V |
 | **Directed multigraph** | yes | ✅ | ✅ | labelled: f(e) = (u, v) |
 
+**Real-life examples:**
+- **Simple:** Facebook friendships (friendship goes both ways, you can't be friends twice, or with yourself).
+- **Multigraph:** cities joined by roads, where two different roads can join the same two cities.
+- **Pseudograph:** the same, plus a ring road that leaves a city and comes back to it (a loop).
+- **Directed:** Twitter/Instagram "follows" (A follows B doesn't mean B follows A), or one-way streets.
+- **Directed multigraph:** several one-way flights from Lagos to Abuja.
+
 - In a digraph edge (a, b): a = **source**, b = **target**.
 - Max edges in a simple graph on n vertices = **n(n−1)/2** (every pair once).
 - Number of possible digraphs on n vertices = **2^(n²)** (each of the n² ordered pairs is in or out).
@@ -54,6 +85,16 @@
 - **Degree deg(v)** (undirected) = the number of edges at v, where **a loop counts 2**.
   Slide example: vertex 2 has 3 normal edges + 2 loops → deg(2) = 1 + 1 + 1 + 2 + 2 = **7**
 - **Directed:** **in-degree deg⁻(v)** = edges coming IN, **out-degree deg⁺(v)** = edges going OUT. (A loop adds 1 to each.)
+
+**Directed example:** edges a→b, a→c, b→c, c→a
+| Vertex | in-degree (arrows pointing in) | out-degree (arrows going out) |
+|---|---|---|
+| a | 1 (from c) | 2 (to b, c) |
+| b | 1 (from a) | 1 (to c) |
+| c | 2 (from a, b) | 1 (to a) |
+| **Total** | **4** | **4** = number of edges ✅ |
+
+**Undirected example (using the graph in §1):** A is **adjacent** to B and C. Edge C–D is **incident** with C and D. If we added a vertex F with no edges, F would be **isolated** (deg 0).
 
 ## 4. Handshaking theorem
 | Undirected | Directed |
@@ -76,12 +117,25 @@ Sum of degrees = 5 × 3 = 15, but it must equal 2|E| (even). 15 is odd, so **imp
 | **Qₙ** n-cube | 2 copies of Qₙ₋₁ with matching vertices joined | **2ⁿ** | **n·2ⁿ⁻¹** | n |
 | **Kₘ,ₙ** complete bipartite | m vertices one side, n the other, all cross edges | m+n | **m·n** | m or n |
 
+**Plug in numbers (these come up as objectives):**
+| Graph | Edges |
+|---|---|
+| K₄ | 4·3/2 = **6** |
+| K₅ | 5·4/2 = **10** |
+| C₆ | **6** |
+| W₅ | 2·5 = **10** (5 rim + 5 spokes), 6 vertices |
+| Q₃ | 3·2² = **12** edges, 2³ = 8 vertices (a cube) |
+| K₂,₃ | 2·3 = **6** |
+
 - C₁ and C₂ (loop / double edge) are **pseudographs**.
 - Q₀ is a single vertex. Q₃ is the 3D cube.
 
 ## 6. Bipartite graphs
 **Bipartite:** V can be split into V₁ and V₂ so that every edge goes **between** V₁ and V₂ (none inside a part).
 Same thing: **2-colourable (bichromatic)**, i.e. colour with 2 colours so no neighbours match.
+
+**Yes example:** C₄ (square a–b–c–d–a). Put V₁ = {a, c}, V₂ = {b, d}. Every edge (a–b, b–c, c–d, d–a) goes between the two groups, so it's **bipartite**.
+**No example:** C₃ (triangle a–b–c). Put a in V₁, so b goes in V₂, so c goes in V₁. But c–a is then an edge inside V₁, so it's **not bipartite**.
 
 - **Cₙ is bipartite ⇔ n is EVEN.** Alternate red/green around the cycle. With odd n, the last vertex clashes with the first.
 - **Rule of thumb:** a graph is bipartite ⇔ it has **no odd cycle** (no triangle, no 5-cycle…).

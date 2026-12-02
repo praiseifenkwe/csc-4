@@ -25,6 +25,17 @@
 - {x ∈ N | ∃y (x = 2y)} = the even natural numbers
 - {x³ | x ∈ N} = the perfect cubes {0, 1, 8, 27, 64, …}
 
+**More examples (practise converting both ways):**
+| Set-builder | Read it as | Listed |
+|---|---|---|
+| {x \| x is a positive prime < 15} | "x such that x is a prime below 15" | {2, 3, 5, 7, 11, 13} |
+| {x ∈ Z \| −2 ≤ x < 2} | "integers from −2 up to (not incl.) 2" | {−2, −1, 0, 1} |
+| {2x \| x ∈ {1, 2, 3}} | "double each of 1, 2, 3" | {2, 4, 6} |
+| {x \| x is a vowel} | | {a, e, i, o, u} |
+
+**∈ / ∉ examples:** A = {1, 2, 3}
+- 2 ∈ A ✅ (2 is listed) · 5 ∉ A ✅ (5 is not listed) · {2} ∈ A ❌ ({2} is a set, and A contains numbers, not sets)
+
 ## 3. Standard number sets
 | Set | Name | Elements |
 |---|---|---|
@@ -43,7 +54,33 @@
 - **S ⊂ T** (S is a **proper** subset): S ⊆ T **and** S ≠ T.
 - **Empty set ∅ = { }**: no elements (also called the null set).
 - ∅ is a subset of **every** set, and every set is a subset of itself.
-- ⚠ **∅ ≠ {∅}**. ∅ has 0 elements, {∅} has 1 element (the empty set).
+- ⚠ **∅ ≠ {∅}**. ∅ has 0 elements, {∅} has 1 element (the empty set). Think: an empty bag vs. a bag holding an empty bag.
+
+**Subset examples:**
+| Statement | True? | Why |
+|---|---|---|
+| {1, 2} ⊆ {1, 2, 3} | ✅ | 1 and 2 are both in the right set |
+| {1, 2} ⊂ {1, 2, 3} | ✅ | subset **and** not equal (3 is extra) → proper |
+| {1, 4} ⊆ {1, 2, 3} | ❌ | 4 is not in the right set |
+| {1, 2, 3} ⊆ {1, 2, 3} | ✅ | every set is a subset of itself |
+| {1, 2, 3} ⊂ {1, 2, 3} | ❌ | equal, so not *proper* |
+| ∅ ⊆ {5, 6} | ✅ | ∅ is a subset of every set |
+
+### ⭐ ∈ vs ⊆ (the #1 objective trap)
+- **x ∈ A** asks: "Is x **one of the things listed** inside A?"
+- **X ⊆ A** asks: "Is **every** element of X also inside A?" (X must be a set)
+
+Take **A = {1, {2}, 3}** (3 elements: 1, the set {2}, and 3):
+| Statement | Answer | Reason |
+|---|---|---|
+| 1 ∈ A | **T** | 1 is listed |
+| 2 ∈ A | **F** | 2 itself isn't listed, only {2} is |
+| {2} ∈ A | **T** | {2} is listed as an element |
+| {1} ⊆ A | **T** | its only element, 1, is in A |
+| {2} ⊆ A | **F** | its element 2 is not in A |
+| {{2}} ⊆ A | **T** | its element {2} is in A |
+| ∅ ∈ A | **F** | ∅ isn't listed |
+| ∅ ⊆ A | **T** | ∅ ⊆ every set |
 
 ## 5. Cardinality |S|
 **|S| = the number of DISTINCT elements.** Finite if it's a whole number, otherwise infinite (N, Z, Q, R are infinite).
@@ -138,6 +175,16 @@ These mirror the logic laws (∪ ↔ ∨, ∩ ↔ ∧, complement ↔ ¬, U ↔ 
 | **De Morgan** | **complement(A ∩ B) = Ā ∪ B̄ · complement(A ∪ B) = Ā ∩ B̄** |
 | Absorption | A ∪ (A ∩ B) = A · A ∩ (A ∪ B) = A |
 | Complement | A ∪ Ā = U · A ∩ Ā = ∅ |
+
+**Check the laws with real sets.** U = {1,…,6}, A = {1,2,3}, B = {3,4}
+| Law | Left side | Right side |
+|---|---|---|
+| Identity: A ∪ ∅ = A | {1,2,3} ∪ { } = {1,2,3} | A = {1,2,3} ✅ |
+| Domination: A ∩ ∅ = ∅ | nothing in common with { } | ∅ ✅ |
+| De Morgan: complement(A ∪ B) = Ā ∩ B̄ | A ∪ B = {1,2,3,4} → complement **{5,6}** | Ā = {4,5,6}, B̄ = {1,2,5,6} → ∩ = **{5,6}** ✅ |
+| De Morgan: complement(A ∩ B) = Ā ∪ B̄ | A ∩ B = {3} → complement **{1,2,4,5,6}** | {4,5,6} ∪ {1,2,5,6} = **{1,2,4,5,6}** ✅ |
+| Absorption: A ∪ (A ∩ B) = A | {1,2,3} ∪ {3} = {1,2,3} | A ✅ |
+| Complement: A ∩ Ā = ∅ | {1,2,3} ∩ {4,5,6} = { } | ∅ ✅ |
 
 ## 10. Proofs
 **(a) De Morgan, complement(A ∩ B) = Ā ∪ B̄, by set-builder:**
