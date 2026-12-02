@@ -1,6 +1,6 @@
 # 1 · Logic (Propositional Logic)
 
-[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2)
+[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2) · 🎥 [Prefer videos? Watch list here](1-logic-videos.md)
 
 **Contents:** [Propositions](#1-propositions) · [Connectives](#2-the-6-connectives--truth-tables) · [Conditional →](#3-the-conditional--the-tricky-one) · [Translating English](#4-translating-english--logic) · [Converse / Contrapositive / Inverse](#5-converse-contrapositive-inverse) · [Tautology etc.](#6-tautology-contradiction-contingency) · [Equivalence laws](#7-logical-equivalences-the-laws) · [Proof by laws](#8-proving-with-the-laws) · [Satisfiability](#9-satisfiability) · [Bit strings](#10-bit-strings) · [Propositions from data](#11-evaluating-propositions-from-data-asked-202122) · [Logic puzzles](#12-logic-puzzles-asked-202122) · [✅ Check yourself](#-check-yourself)
 
