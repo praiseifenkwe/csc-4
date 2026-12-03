@@ -107,6 +107,16 @@ Think of it as a **promise**: "If you score 100% (p), you'll get an A (q)."
 ## A4. The laws (reference card)
 You **use** these in Task 7. You don't need to understand proofs of them, just recognise each one.
 
+> 😮‍💨 **Feels like a lot? You really only need these 6 for almost every proof:**
+> 1. **Implication:** p → q ≡ ¬p ∨ q (kills the arrow, always step 1)
+> 2. **De Morgan:** ¬(p ∧ q) ≡ ¬p ∨ ¬q · ¬(p ∨ q) ≡ ¬p ∧ ¬q (push ¬ in, flip ∧/∨)
+> 3. **Double negation:** ¬¬p ≡ p
+> 4. **Negation:** p ∨ ¬p ≡ T · p ∧ ¬p ≡ F (spot a letter with its opposite)
+> 5. **Domination / Identity:** T ∨ x ≡ T · F ∨ x ≡ x (finish off)
+> 6. **Commutative / Associative / Distributive:** shuffle things so a letter sits next to its opposite
+>
+> The rest of the table is there for objectives ("which law is this?").
+
 | Law | Formulas | In plain words |
 |---|---|---|
 | Identity | p ∧ T ≡ p · p ∨ F ≡ p | "and true" / "or false" changes nothing |
