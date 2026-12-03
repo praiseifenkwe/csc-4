@@ -28,7 +28,7 @@ Built from the lecture slides (Dr Odumuyiwa), `LOGIC.pdf`, the class quiz, and *
 | **Quantifier truth values / truth sets** | 2016/17, 2019/20, 2024/25 | [Predicates §2–3](3-predicates-and-quantifiers.md#2-universe-of-discourse-predicates-propositional-functions) |
 | **Isomorphism** | 2017/18, 2019/20, 2021/22 | [Graphs §9](4-graphs.md#9-isomorphism) |
 | **∈ vs ⊆, set T/F** | 2016/17, 2021/22 | [Sets §4](2-sets.md#4-subsets-and-the-empty-set) |
-| **Tautology proof / satisfiability** | 2019/20, 2021/22 | [Logic Tasks 7–8](1-logic.md#task-7-prove-with-the-laws-no-truth-table) |
+| **Tautology proof / satisfiability** | 2019/20, 2021/22 | [Logic §9–10](1-logic.md#9-proving-with-the-laws-no-truth-table) |
 
 > Since 2017/18: **answer 4 questions, Q1 and Q2 compulsory**. Q1 always has a predicates/quantifiers part.
 > Papers used: 2013/14 · 2016/17 · 2017/18 · 2019/20 · 2021/22 · 2024/25 (page 2 only). Questions on other topics (functions, relations, Huffman, hashing, induction, NP…) were left out.
