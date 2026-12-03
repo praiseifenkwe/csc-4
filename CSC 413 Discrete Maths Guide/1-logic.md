@@ -1,7 +1,6 @@
 # 1 · Logic (Propositional Logic)
 
-[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2) · 🎥 [Videos](1-logic-videos.md)
-
+[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2)
 > **What this topic is, in one line:** you take statements that are True or False, join them with symbols (and, or, not, if…then), and work out whether the result is True or False.
 >
 > **How this page works:**

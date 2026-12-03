@@ -10,7 +10,7 @@ Built from the lecture slides (Dr Odumuyiwa), `LOGIC.pdf`, the class quiz, and *
 
 | Step | Open | What to do | Time |
 |---|---|---|---|
-| **1** | [**Logic**](1-logic.md) · 🎥 [**watch instead**](1-logic-videos.md) | Learn the truth tables, the → tricks, the laws. Do the tautology proof yourself on paper. | 60 min |
+| **1** | [**Logic**](1-logic.md) | Learn the truth tables, the → tricks, the laws. Do the tautology proof yourself on paper. | 60 min |
 | **2** | [**Sets**](2-sets.md) | Notation, ∈ vs ⊆, power set, operations, **3-set inclusion–exclusion**, the 2 proofs. | 40 min |
 | **3** | [**Predicates & Quantifiers**](3-predicates-and-quantifiers.md) | ∀/∃ truth values, truth sets, negation, and the **"express in predicates" method**. | 45 min |
 | **4** | [**Graphs**](4-graphs.md) | Terms table, degree/handshaking, special graphs, bipartite, isomorphism, **colouring**, **Kruskal**, nearest neighbour. | 75 min |
