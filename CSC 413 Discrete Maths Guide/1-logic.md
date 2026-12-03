@@ -1,102 +1,66 @@
 # 1 · Logic (Propositional Logic)
 
-[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2) · 🎥 [Prefer videos? Watch list here](1-logic-videos.md)
+[← back to the guide](README.md) · Slides: Compilation pp. 1–50 + `LOGIC.pdf` (part 2) · 🎥 [Videos](1-logic-videos.md)
 
-**Contents:** [Propositions](#1-propositions) · [Connectives](#2-the-6-connectives--truth-tables) · [Conditional →](#3-the-conditional--the-tricky-one) · [Translating English](#4-translating-english--logic) · [Converse / Contrapositive / Inverse](#5-converse-contrapositive-inverse) · [Tautology etc.](#6-tautology-contradiction-contingency) · [Equivalence laws](#7-logical-equivalences-the-laws) · [Proof by laws](#8-proving-with-the-laws) · [Satisfiability](#9-satisfiability) · [Bit strings](#10-bit-strings) · [Propositions from data](#11-evaluating-propositions-from-data-asked-202122) · [Logic puzzles](#12-logic-puzzles-asked-202122) · [✅ Check yourself](#-check-yourself)
+> **What this topic is, in one line:** you take statements that are True or False, join them with symbols (and, or, not, if…then), and work out whether the result is True or False.
+>
+> **How this page works:**
+> **Part A** = the 4 things you must KNOW (the toolkit). Learn them once, because every question uses them.
+> **Part B** = the 11 things they can ask you to DO. Each task shows: 🗣 what the question looks like → 🪜 the steps → ✍ a worked example → 🧪 one for you (tap to check) → 📜 **the real past questions on it**, with answers.
 
----
+**Part A · Toolkit:** [A1 Proposition](#a1-what-a-proposition-is) · [A2 The 6 symbols](#a2-the-6-symbols-and-their-truth-tables) · [A3 The → arrow](#a3-the-arrow--ifthen-the-tricky-one) · [A4 The laws](#a4-the-laws-reference-card)
 
-## 🎯 What you must be able to DO (read this first)
-This whole page boils down to these skills. Each one has a mini exam question. If you can answer it, move on. If not, open the section.
-
-| # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
-|---|---|---|---|---|
-| 1 | say whether a sentence is a proposition | Is "Close the door!" a proposition? | No (a command) | [§1](#1-propositions) |
-| 2 | fill in a truth table for any connective | p = T, q = F: find p → q and p ↔ q | F, F | [§2](#2-the-6-connectives--truth-tables) |
-| 3 | work out a bigger formula's value | p = F, q = T, r = F: (p ∨ q) ∧ ¬r | T ∧ T = **T** | [§2](#2-the-6-connectives--truth-tables) |
-| 4 | turn "only if / sufficient / necessary / unless" into → | "You pass only if you study" (p, s) | p → s | [§3](#3-the-conditional--the-tricky-one) |
-| 5 | translate an English sentence into symbols | "It's hot and not sunny" (h, s) | h ∧ ¬s | [§4](#4-translating-english--logic) |
-| 6 | write the converse, contrapositive, inverse and say which is equivalent | Contrapositive of p → q? | ¬q → ¬p (the equivalent one) | [§5](#5-converse-contrapositive-inverse) |
-| 7 | 📝 draw a full truth table and say tautology / contradiction / contingency | Classify p ∨ ¬p | tautology | [§6](#6-tautology-contradiction-contingency) |
-| 8 | negate using De Morgan | ¬(p ∧ q) = ? | ¬p ∨ ¬q | [§7](#7-logical-equivalences-the-laws) |
-| 9 | 📝 **prove an equivalence/tautology with the laws, naming each law** (asked most) | Show ¬(p → q) ≡ p ∧ ¬q | ¬(¬p ∨ q) → ¬¬p ∧ ¬q (De Morgan) → p ∧ ¬q (double negation) | [§8](#8-proving-with-the-laws) |
-| 10 | say if a formula is satisfiable | Is p ∧ ¬p satisfiable? | No | [§9](#9-satisfiability) |
-| 11 | do OR / AND / XOR on bit strings | 1100 XOR 1010 | 0110 | [§10](#10-bit-strings) |
-| 12 | 📝 evaluate a sentence from a data table | (see the phones example) | | [§11](#11-evaluating-propositions-from-data-asked-202122) |
-| 13 | 📝 solve a "who says what" logic puzzle | (see the professors example) | | [§12](#12-logic-puzzles-asked-202122) |
-
-📝 = shows up as **theory** (written/solving). The rest usually come as **objectives**.
+**Part B · Tasks:**
+| # | Task | Usually |
+|---|---|---|
+| 1 | [Is it a proposition?](#task-1-is-it-a-proposition) | 🅾 objective |
+| 2 | [Work out the T/F value of a formula](#task-2-work-out-the-tf-value-of-a-formula) | 🅾 |
+| 3 | [Build a truth table + say tautology / contradiction / contingency](#task-3-build-a-truth-table) | 📝 theory |
+| 4 | [Translate English → symbols](#task-4-translate-english--symbols) | 🅾 + 📝 |
+| 5 | [Write the converse, contrapositive, inverse](#task-5-converse-contrapositive-inverse) | 🅾 |
+| 6 | [Show two formulas are equivalent with a truth table](#task-6-show-two-formulas-are-equivalent-truth-table) | 📝 |
+| 7 | [⭐ Prove with the laws (no truth table)](#task-7-prove-with-the-laws-no-truth-table) | 📝 📜 asked 2019/20 |
+| 8 | [Is it satisfiable?](#task-8-is-it-satisfiable) | 📝 📜 asked 2021/22 |
+| 9 | [Bit strings (OR / AND / XOR)](#task-9-bit-string-operations) | 🅾 |
+| 10 | [Evaluate a sentence from a data table](#task-10-evaluate-a-sentence-from-data) | 📝 📜 asked 2021/22 |
+| 11 | [Solve a logic puzzle](#task-11-logic-puzzles) | 📝 📜 asked 2021/22 |
 
 ---
 
-## 1. Propositions
-**A proposition is a declarative sentence that is either TRUE or FALSE, but not both.**
+# PART A · The toolkit (know these)
+
+## A1. What a proposition is
+**A proposition = a sentence that is either TRUE or FALSE (not both).** We name them with letters: p, q, r…
 
 | Sentence | Proposition? | Why |
 |---|---|---|
-| 2 + 3 = 7 | ✅ yes, **F** | it states a fact (a wrong one is still a proposition) |
-| Julius Caesar was president of the US | ✅ yes, **F** | |
-| 2 + 2 = 4 | ✅ yes, **T** | |
-| What time is it? | ❌ | a question has no truth value |
+| 2 + 3 = 7 | ✅ (it's **F**) | a wrong fact is still a proposition |
+| Julius Caesar was president of the US | ✅ (**F**) | |
+| 2 + 2 = 4 | ✅ (**T**) | |
+| What time is it? / How are you? | ❌ | a question has no T/F |
 | Be quiet! | ❌ | a command |
-| How are you? | ❌ | a question |
-| The difference of two primes. | ❌ | not a sentence that claims anything |
-| x + 1 = 2 | ❌ | depends on x (becomes one once x is given) |
+| The difference of two primes. | ❌ | doesn't claim anything |
+| x + 1 = 2 | ❌ | depends on x (it becomes one once x is given) |
 
-> These are **Questions 1 & 2 from the class quiz** (Questions.pdf). The answers above are the lecturer's.
+(These are Questions 1 and 2 from the class quiz, with the lecturer's answers.)
 
-### Atomic vs compound propositions
-**Atomic proposition** = one simple statement that can't be broken into smaller statements. We give each one a letter (p, q, r, s…).
+- **Atomic** = one simple statement: p = "It is raining".
+- **Compound** = statements joined with symbols: p ∧ q = "It is raining **and** I carry an umbrella".
+- Logic only cares about **T/F, not meaning**. "Clinton was president (T) and lions like to sleep (T)" = T ∧ T = **T**, even though they're unrelated. Same for "4 + 5 = 9 **or** Nigeria is in Europe" = T ∨ F = **T**. It sounds silly in English but is fine in logic.
 
-| Letter | Atomic proposition | Truth value |
-|---|---|---|
-| p | "It is raining." | (say) T |
-| q | "I carry an umbrella." | (say) F |
-| r | "Lagos is in Nigeria." | T |
+## A2. The 6 symbols and their truth tables
+Example: p = "I passed", q = "I'm happy".
 
-**Compound proposition** = two or more atomic ones joined with **connectives** (¬ ∧ ∨ ⊕ → ↔, explained in §2).
-
-| English | In symbols | How to get its truth value (p = T, q = F) |
-|---|---|---|
-| "It is **not** raining." | ¬p | ¬T = **F** |
-| "It is raining **and** I carry an umbrella." | p ∧ q | T ∧ F = **F** |
-| "It is raining **or** I carry an umbrella." | p ∨ q | T ∨ F = **T** |
-| "**If** it is raining **then** I carry an umbrella." | p → q | T → F = **F** |
-
-👉 **How to spot them:** if the sentence has "and / or / not / if…then / if and only if" joining two claims, it's **compound**. If it's just one claim, it's **atomic**.
-
-### Logic only looks at T/F, not meaning
-Propositional logic doesn't care what the sentences are *about*. Only whether each part is T or F.
-- p = "Clinton was president" (T), q = "Lions like to sleep" (T).
-- p ∧ q = T ∧ T = **T**. Logic happily joins them even though they have nothing to do with each other.
-- Same with "2 + 2 = 4 and the sky is blue": T ∧ T = **T**.
-
----
-
-## 2. The 6 connectives + truth tables
-
-| Name | Symbol | Read as | Java | True when… |
+| Symbol | Name | Say it | TRUE when… | Example |
 |---|---|---|---|---|
-| Negation | ¬p | not p | `!p` | p is false |
-| Conjunction | p ∧ q | p and q | `p && q` | **both** true |
-| Disjunction | p ∨ q | p or q | `p \|\| q` | **at least one** true |
-| Exclusive or | p ⊕ q | p xor q | `p != q` | **exactly one** true |
-| Conditional | p → q | if p then q | `!p \|\| q` | **false only when T → F** |
-| Biconditional | p ↔ q | p if and only if q | `p == q` | **same** truth value |
+| ¬p | negation | not p | p is F | "I did **not** pass" |
+| p ∧ q | conjunction | p and q | **both** T | "I passed **and** I'm happy" |
+| p ∨ q | disjunction | p or q | **at least one** T | "I passed **or** I'm happy (or both)" |
+| p ⊕ q | exclusive or | p xor q | **exactly one** T | "Soup **or** salad, not both" |
+| p → q | conditional | if p then q | **F only when T → F** | "If I passed, then I'm happy" |
+| p ↔ q | biconditional | p if and only if q | **both the same** | "I'm happy if and only if I passed" |
 
-**Each connective with a real example.** Let p = "I passed" and q = "I'm happy".
-
-| Connective | English | When is it TRUE? | Example values → result |
-|---|---|---|---|
-| ¬p | "I did **not** pass" | when p is F | p = T → ¬p = **F** |
-| p ∧ q | "I passed **and** I'm happy" | both happened | p = T, q = F → **F** (I'm not happy) |
-| p ∨ q | "I passed **or** I'm happy" | at least one happened | p = F, q = T → **T** |
-| p ⊕ q | "**Either** I passed **or** I'm happy, **not both**" | exactly one happened | p = T, q = T → **F** (both happened) |
-| p → q | "**If** I passed **then** I'm happy" | only fails when I passed but I'm NOT happy | p = T, q = F → **F** · p = F, q = F → **T** |
-| p ↔ q | "I'm happy **if and only if** I passed" | both same (both T or both F) | p = F, q = F → **T** |
-
-**All in one table (learn this):**
-
+**The master truth table (memorise this one table):**
 | p | q | ¬p | p∧q | p∨q | p⊕q | p→q | p↔q |
 |---|---|---|---|---|---|---|---|
 | T | T | F | **T** | T | F | **T** | **T** |
@@ -104,245 +68,377 @@ Propositional logic doesn't care what the sentences are *about*. Only whether ea
 | F | T | T | F | T | **T** | **T** | F |
 | F | F | T | F | **F** | F | **T** | **T** |
 
-**Memory tricks:**
-- ∧ is T only in row 1. ∨ is F only in row 4. **→ is F only in row 2 (T→F).**
-- ↔ is the **opposite** of ⊕ (that's the slide's question "which operator is the opposite of ↔?" → **XOR**).
-- ¬ is **unary** (one input), the rest are **binary** (two inputs). Example: ¬p needs only p, while p ∧ q needs both p and q.
-- **Evaluating a bigger one, step by step.** p = T, q = F, r = T. Find (p ∨ q) → ¬r:
-  1. p ∨ q = T ∨ F = **T**
-  2. ¬r = ¬T = **F**
-  3. T → F = **F**. So the whole thing is **F**.
-  (Order: brackets first, then ¬, then ∧, then ∨, then →, then ↔.)
-- In this course, "or" means the **inclusive** ∨, not ⊕.
-- **English "or" ≠ logical ∨ (slide caveat):** "4 + 5 = 9 or Nigeria is in Europe" is **T** in logic (one part is T), but it sounds nonsensical in English. Logic only looks at truth values, not meaning.
-- **Exclusive or** example: "The entrée is served with soup or salad" (you can't have both) → ⊕.
-- **Parity remark (slide):** combining only ¬ and ⊕ can never give a column with **3 T's and 1 F** (like ∨ or →). You need other operators for that.
-- **Rows in a truth table = 2ⁿ** for n variables (2 vars → 4, 3 → 8, 4 → 16, 5 → 32).
+**How to remember it:**
+- ∧ is T **only in row 1**. ∨ is F **only in row 4**. → is F **only in row 2** (T → F).
+- ↔ is the **opposite of ⊕**. (Slide question: "which operator is the opposite of ↔?" → **XOR**.)
+- "or" in this course means ∨ (inclusive) unless it says "but not both".
+- ¬ takes one input (**unary**). The others take two (**binary**).
+- Java: ¬ `!p` · ∧ `p && q` · ∨ `p || q` · ⊕ `p != q` · → `!p || q` · ↔ `p == q`
+- **Order (like BODMAS):** brackets → ¬ → ∧ → ∨ → → → ↔
+- Parity remark (slide): using only ¬ and ⊕ you can never get a column with 3 T's and 1 F.
 
----
+## A3. The arrow → (if…then): the tricky one
+**p → q is FALSE in only one case: p is T and q is F.** Everything else is T.
 
-## 3. The conditional → (the tricky one)
-**p → q is false ONLY when p is true and q is false.** p = hypothesis / antecedent / premise, q = conclusion / consequence.
-
-Think of it as a **promise**: "If you get 100% in the exam (p), you'll get an A (q)."
-| p | q | Promise broken? | p → q |
+Think of it as a **promise**: "If you score 100% (p), you'll get an A (q)."
+| You scored 100%? | Got an A? | Was the promise broken? | p → q |
 |---|---|---|---|
-| got 100% | got A | no | T |
-| got 100% | no A | **yes, cheated!** | **F** |
-| not 100% | got A | no (promise says nothing) | T |
-| not 100% | no A | no | T |
+| yes | yes | no | T |
+| yes | **no** | **yes, broken** | **F** |
+| no | yes | no (the promise says nothing about this case) | T |
+| no | no | no | T |
 
-- **Why F → F is True:** "If 0 = 1 then 3 = 9" is TRUE: from 0 = 1 you can derive 1 = 2, then 3 = 6, then 0 = 3, add them: 3 = 9. A false premise can "prove" anything.
-- **No cause and effect needed:** "If you study well then 5 × 5 = 25" is always T (the conclusion is true).
-- **Programming `if` is different:** `if p then S` just runs S when p is true. It isn't a true/false statement.
+- "If 0 = 1 then 3 = 9" is **TRUE** (F → F). A false start "proves" anything.
+- "If you study then 5 × 5 = 25" is **TRUE** (the conclusion is T). No cause and effect is needed.
+- A programming `if p then S` just runs S. It isn't a T/F statement.
 
-**Ways to say p → q** (very examinable):
-| Same order | Reversed order (still p → q!) |
+**All of these mean p → q** (very examinable). p = "you pass", q = "you study":
+| Phrase | Example |
 |---|---|
-| if p then q | q if p |
-| p implies q | q whenever p |
-| if p, q | **q is necessary for p** |
-| **p only if q** | |
-| **p is sufficient for q** | |
+| if p then q · if p, q · p implies q | "If you pass, then you studied" |
+| q if p · q whenever p | "You studied if you passed" |
+| **p only if q** | "You pass **only if** you study" |
+| **p is sufficient for q** | "Passing is enough to know you studied" |
+| **q is necessary for p** | "Studying is needed to pass" |
+| **p unless q** = ¬q → p | "I'll go out unless it rains" = ¬rain → out |
 
-> ⚠ **"p only if q" = p → q**, NOT q → p. Trick: add "is true": "p is true only if q is true."
+⚠ **"p only if q" is p → q, NOT q → p.** Trick: "You can vote only if you're 18" is vote → 18. Being 18 doesn't force you to vote.
 
-**Every phrase with an example.** p = "you pass", q = "you study". All of these mean **p → q** (pass → study):
-| Phrase | Example sentence |
-|---|---|
-| if p then q | "If you pass, then you studied." |
-| q if p | "You studied if you passed." |
-| p implies q | "Passing implies you studied." |
-| q whenever p | "You studied whenever you passed." |
-| **p only if q** | "You pass **only if** you study." (no study → no pass) |
-| **p is sufficient for q** | "Passing is **enough** to know you studied." |
-| **q is necessary for p** | "Studying is **needed** to pass." |
+## A4. The laws (reference card)
+You **use** these in Task 7. You don't need to understand proofs of them, just recognise each one.
 
-**Quick test:** "You can vote only if you are 18." Let v = vote, e = 18.
-"v only if e" → **v → e**. (Being 18 doesn't force you to vote, so it is NOT e → v.)
-
-**"unless":** "p unless q" = **¬q → p**. Example: "I'll go out unless it rains" = "if it doesn't rain, I'll go out" = ¬r → g.
-
----
-
-## 4. Translating English → logic
-1. Find the atomic propositions and give them letters.
-2. Find the connective words (and, or, not, if…then, only if, unless).
-3. Write the formula.
-
-**Example (slide):** "You can access the Internet from campus **only if** you are a CS major **or** you are **not** a freshman."
-a = access the Internet, c = CS major, f = freshman → **a → (c ∨ ¬f)**
-
-**Example (slide):** "The automated reply cannot be sent **when** the file system is full."
-p = reply can be sent, q = file system is full → **q → ¬p**
-
-**Example (slide):** p = "Cruise ships only go on big rivers", q = "Cruise ships go on the Hudson", r = "The Hudson is a big river".
-"If cruise ships only go on big rivers and go on the Hudson, then the Hudson is a big river" → **(p ∧ q) → r**
-
-**Uses of logic:** translating English, logic puzzles, Boolean searches, **logic circuits** (Claude Shannon, 1938), **system specifications**.
-
----
-
-## 5. Converse, Contrapositive, Inverse
-Start from **p → q**:
-
-| Name | Form | Same truth value as p → q? |
+| Law | Formulas | In plain words |
 |---|---|---|
-| **Contrapositive** | ¬q → ¬p | ✅ **YES (always equivalent)** |
-| Converse | q → p | ❌ no |
-| Inverse | ¬p → ¬q | ❌ no |
+| Identity | p ∧ T ≡ p · p ∨ F ≡ p | "and true" / "or false" changes nothing |
+| Domination | p ∨ T ≡ T · p ∧ F ≡ F | one T in an OR wins · one F in an AND wins |
+| Idempotent | p ∨ p ≡ p · p ∧ p ≡ p | saying it twice = once |
+| Double negation | ¬(¬p) ≡ p | two nots cancel |
+| Commutative | p ∨ q ≡ q ∨ p · p ∧ q ≡ q ∧ p | swap the order |
+| Associative | (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) · same for ∧ | move the brackets |
+| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) · p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) | like a(b + c) = ab + ac |
+| **De Morgan** | **¬(p ∧ q) ≡ ¬p ∨ ¬q · ¬(p ∨ q) ≡ ¬p ∧ ¬q** | push ¬ inside and **flip ∧ ↔ ∨** |
+| Absorption | p ∨ (p ∧ q) ≡ p · p ∧ (p ∨ q) ≡ p | the bigger part gets swallowed |
+| Negation | p ∨ ¬p ≡ T · p ∧ ¬p ≡ F | "raining or not" is always T |
 
-- **Converse ≡ Inverse** (they're contrapositives of each other).
-- Example: p → q = "If Donald is a duck then Donald is a bird."
-  - Converse: "If Donald is a bird then Donald is a duck." (not the same!)
-  - Contrapositive: "If Donald is not a bird then Donald is not a duck." (same)
-  - Inverse: "If Donald is not a duck then Donald is not a bird."
+**Arrow laws (the ⭐ ones are used constantly):**
+| | |
+|---|---|
+| ⭐ **p → q ≡ ¬p ∨ q** (call it "implication law") | ⭐ **p ↔ q ≡ (p → q) ∧ (q → p)** |
+| ⭐ **¬(p → q) ≡ p ∧ ¬q** | p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q) |
+| p → q ≡ ¬q → ¬p (contrapositive) | p ↔ q ≡ ¬p ↔ ¬q |
+| p ∨ q ≡ ¬p → q | ¬(p ↔ q) ≡ p ↔ ¬q |
+| p ∧ q ≡ ¬(p → ¬q) | |
+| (p → q) ∧ (p → r) ≡ p → (q ∧ r) | (p → r) ∧ (q → r) ≡ (p ∨ q) → r |
+| (p → q) ∨ (p → r) ≡ p → (q ∨ r) | (p → r) ∨ (q → r) ≡ (p ∧ q) → r |
 
-**Proof by truth table** (identical last columns = equivalent):
+In words: "If it rains, the ground is wet" = "**Either** it doesn't rain **or** the ground is wet" (p → q ≡ ¬p ∨ q).
+(Fact: only ¬ and ∨ are truly needed, since every other symbol can be rewritten with them.)
+
+---
+
+# PART B · The tasks (what they ask you to DO)
+
+## Task 1: Is it a proposition?
+🗣 **They ask:** "Which of these is a proposition?" or "Which are propositions? Give the truth value of those that are."
+
+🪜 **Steps:** ask "Can I answer this with True or False?"
+- Question, command, or has an unknown x → ❌ not a proposition.
+- Otherwise → ✅, and give its T/F.
+
+✍ **Example:** "Lagos is in Ghana." ✅, **F**. · "Open the window." ❌ (command). · "x > 5" ❌ (depends on x).
+
+<details><summary>🧪 Your turn: "5 is a prime number" · "Is 5 prime?" · "y + 2 = 7"</summary>
+
+✅ (T) · ❌ question · ❌ depends on y
+</details>
+
+---
+
+## Task 2: Work out the T/F value of a formula
+🗣 **They ask:** "If p is true, q is false and r is true, find the truth value of (p ∨ q) → ¬r."
+
+🪜 **Steps:**
+1. Write the T/F under each letter.
+2. Work **inside brackets first**, then ¬, then ∧ / ∨, then →, then ↔.
+3. Use the master table (A2) for each symbol.
+
+✍ **Example:** p = T, q = F, r = T. Find (p ∨ q) → ¬r.
+```
+p ∨ q = T ∨ F = T
+¬r    = ¬T    = F
+T → F         = F      ← answer: FALSE
+```
+
+<details><summary>🧪 Your turn: p = T, q = F, r = F. Find (p → q) ∨ (q ↔ r).</summary>
+
+p → q = T → F = F · q ↔ r = F ↔ F = T · F ∨ T = **T**
+</details>
+
+---
+
+## Task 3: Build a truth table
+🗣 **They ask:** "Construct the truth table for [¬p ∧ (p ∨ q)] → q" and often "Is it a tautology?"
+
+**The three words:**
+| Word | Meaning | Example |
+|---|---|---|
+| **Tautology** | last column ALL **T** | p ∨ ¬p ("raining or not raining") |
+| **Contradiction** | last column ALL **F** | p ∧ ¬p ("raining and not raining") |
+| **Contingency** | a mix of T and F | p → q |
+
+🪜 **Steps:**
+1. **Count the letters** n → you need **2ⁿ rows** (2 letters → 4, 3 → 8, 4 → 16, 5 → 32).
+2. **Fill the letter columns** in this pattern so you never miss a row:
+   - 2 letters: p = T T F F, q = T F T F
+   - 3 letters: p = TTTT FFFF, q = TT FF TT FF, r = T F T F T F T F
+3. **Add one column per piece**, from the inside out (e.g. ¬p, then p ∨ q, then ¬p ∧ (p ∨ q), then the whole thing).
+4. Fill each column using the master table, **row by row**.
+5. **Look at the last column and write a conclusion sentence:** "All T, so it is a tautology."
+
+✍ **Example:** [¬p ∧ (p ∨ q)] → q
+| p | q | ¬p | p∨q | ¬p∧(p∨q) | [¬p∧(p∨q)] → q |
+|---|---|---|---|---|---|
+| T | T | F | T | F | **T** |
+| T | F | F | T | F | **T** |
+| F | T | T | T | T | **T** |
+| F | F | T | F | F | **T** |
+**The last column is all T, so it is a tautology.**
+
+<details><summary>🧪 Your turn: truth table for p → (p ∨ q). Tautology?</summary>
+
+| p | q | p∨q | p→(p∨q) |
+|---|---|---|---|
+| T | T | T | T |
+| T | F | T | T |
+| F | T | T | T |
+| F | F | F | T (F → F) |
+All T → **tautology**.
+</details>
+
+<details><summary>🧪 Your turn: classify p ∧ ¬p and p → q.</summary>
+
+p ∧ ¬p: contradiction (always F). p → q: contingency (F only in row T, F).
+</details>
+
+💡 In code, a tautology or contradiction usually means a bug: `while (x <= 3 || x > 3)` is always true, and `if (x > y) if (x == y)` can never run.
+
+---
+
+## Task 4: Translate English → symbols
+🗣 **They ask:** "Let p = …, q = …. Write the following in symbols: …" (or the reverse: symbols → English).
+
+🪜 **Steps:**
+1. **Give a letter to each simple statement.** Always make the letter the **positive** version ("I am a freshman", not "not a freshman").
+2. **Circle the joining words** and swap them for symbols: and/but → ∧ · or → ∨ · not → ¬ · if…then / only if / sufficient / necessary / unless → → (use the A3 table) · if and only if → ↔
+3. **Write the formula, with brackets** around each side of the main →.
+
+✍ **Example (slide):** "You can access the Internet from campus **only if** you are a CS major **or** you are **not** a freshman."
+- a = you can access the Internet, c = you are a CS major, f = you are a freshman
+- "a only if (c or not f)" → **a → (c ∨ ¬f)**
+
+✍ **Example (slide):** "The automated reply cannot be sent **when** the file system is full." p = reply can be sent, q = file system is full → **q → ¬p** ("when" = "if").
+
+✍ **Example (slide):** p = cruise ships only go on big rivers, q = cruise ships go on the Hudson, r = the Hudson is a big river. "If cruise ships only go on big rivers and go on the Hudson, then the Hudson is a big river" → **(p ∧ q) → r**
+
+<details><summary>🧪 Your turn: "I'll go to the party unless I'm tired" (g, t)</summary>
+
+¬t → g
+</details>
+
+<details><summary>🧪 Your turn: "You cannot ride the roller coaster if you are under 4 feet tall unless you are older than 16" (r = ride, u = under 4 ft, s = older than 16)</summary>
+
+(u ∧ ¬s) → ¬r
+</details>
+
+(Uses of logic, from the slides: translating English, logic puzzles, Boolean searches, logic circuits (Shannon, 1938), system specifications.)
+
+---
+
+## Task 5: Converse, contrapositive, inverse
+🗣 **They ask:** "Write the converse / contrapositive / inverse of: If it rains, the match is cancelled." or "Which is equivalent to p → q?"
+
+🪜 **Steps:** start from p → q and apply the recipe:
+| Name | Recipe | Form | Same as p → q? |
+|---|---|---|---|
+| **Converse** | **swap** | q → p | ❌ |
+| **Inverse** | **negate both** | ¬p → ¬q | ❌ |
+| **Contrapositive** | **swap AND negate** | ¬q → ¬p | ✅ **always** |
+
+(Converse ≡ Inverse, because they're contrapositives of each other.)
+
+✍ **Example (slide):** "If Donald is a duck, then Donald is a bird."
+- Converse: If Donald is a bird, then Donald is a duck. ❌ (not the same)
+- Inverse: If Donald is not a duck, then Donald is not a bird. ❌
+- Contrapositive: If Donald is not a bird, then Donald is not a duck. ✅ (same meaning)
+
+<details><summary>🧪 Your turn: "If it rains, the match is cancelled."</summary>
+
+Converse: If the match is cancelled, it rains. · Inverse: If it doesn't rain, the match is not cancelled. · Contrapositive: If the match is not cancelled, it did not rain. (Only the contrapositive is equivalent.)
+</details>
+
+---
+
+## Task 6: Show two formulas are equivalent (truth table)
+🗣 **They ask:** "Show that p → q and ¬q → ¬p are logically equivalent." (≡ means "same truth value in every row")
+
+🪜 **Steps:**
+1. Build ONE truth table with a column for each formula (as in Task 3).
+2. Compare the two final columns.
+3. Conclude: **identical → equivalent**. If any row differs → **not equivalent** (point to that row).
+
+✍ **Example:**
 | p | q | p→q | ¬q | ¬p | ¬q→¬p | q→p |
 |---|---|---|---|---|---|---|
 | T | T | **T** | F | F | **T** | T |
 | T | F | **F** | T | F | **F** | T ← differs |
 | F | T | **T** | F | T | **T** | F ← differs |
 | F | F | **T** | T | T | **T** | T |
+"The columns for p → q and ¬q → ¬p are identical, so **p → q ≡ ¬q → ¬p**. The q → p column differs in rows 2 and 3, so the converse is **not** equivalent."
 
-p→q and ¬q→¬p have identical columns, so they're equivalent. q→p differs in rows 2 and 3, so it's NOT equivalent.
+<details><summary>🧪 Your turn: are ¬(p ∧ q) and ¬p ∨ ¬q equivalent?</summary>
 
----
-
-## 6. Tautology, Contradiction, Contingency
-| Term | Meaning | Example |
-|---|---|---|
-| **Tautology** | always **T** (every row) | p ∨ ¬p |
-| **Contradiction** | always **F** | p ∧ ¬p |
-| **Contingency** | sometimes T, sometimes F | p → q |
-
-**See it with tables:**
-| p | ¬p | p ∨ ¬p (tautology) | p ∧ ¬p (contradiction) |
-|---|---|---|---|
-| T | F | **T** | **F** |
-| F | T | **T** | **F** |
-
-- p ∨ ¬p in words: "It's raining or it's not raining" is always true, whatever the weather.
-- p ∧ ¬p in words: "It's raining and it's not raining" is always false.
-- p → q is a contingency: it's F in the row p = T, q = F, and T in the other rows (see §2).
-
-**Show [¬p ∧ (p ∨ q)] → q is a tautology (truth table):**
-| p | q | ¬p | p∨q | ¬p∧(p∨q) | [¬p∧(p∨q)]→q |
-|---|---|---|---|---|---|
-| T | T | F | T | F | **T** |
-| T | F | F | T | F | **T** |
-| F | T | T | T | T | **T** |
-| F | F | T | F | F | **T** |
-The last column is all T, so it's a **tautology**.
-
-- **Logical equivalence:** p ≡ q (also written p ⇔ q) when **p ↔ q is a tautology**, i.e. identical last columns.
-- **In code:** tautologies and contradictions usually mean bad design. E.g. `while (x <= 3 || x > 3)` is always true, and `if (x > y) if (x == y)` can never run.
+| p | q | p∧q | ¬(p∧q) | ¬p | ¬q | ¬p∨¬q |
+|---|---|---|---|---|---|---|
+| T | T | T | F | F | F | F |
+| T | F | F | T | F | T | T |
+| F | T | F | T | T | F | T |
+| F | F | F | T | T | T | T |
+Identical columns → **equivalent** (this is De Morgan's law).
+</details>
 
 ---
 
-## 7. Logical equivalences (the laws)
-| Law | Formulas |
-|---|---|
-| Identity | p ∧ T ≡ p · p ∨ F ≡ p |
-| Domination | p ∨ T ≡ T · p ∧ F ≡ F |
-| Idempotent | p ∨ p ≡ p · p ∧ p ≡ p |
-| Double negation | ¬(¬p) ≡ p |
-| Commutative | p ∨ q ≡ q ∨ p · p ∧ q ≡ q ∧ p |
-| Associative | (p ∨ q) ∨ r ≡ p ∨ (q ∨ r) · same for ∧ |
-| Distributive | p ∨ (q ∧ r) ≡ (p ∨ q) ∧ (p ∨ r) · p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) |
-| **De Morgan** | **¬(p ∧ q) ≡ ¬p ∨ ¬q · ¬(p ∨ q) ≡ ¬p ∧ ¬q** |
-| Absorption | p ∨ (p ∧ q) ≡ p · p ∧ (p ∨ q) ≡ p |
-| Negation | p ∨ ¬p ≡ T · p ∧ ¬p ≡ F |
+## Task 7: Prove with the laws (no truth table)
+🗣 **They ask:** "**Without using a truth table**, show that [¬p ∧ (p ∨ q)] → q is a tautology" or "…show that A ≡ B."
 
-**The laws in plain English** (p = "I'm hungry", q = "I'm tired"):
-| Law | Example | Why it makes sense |
-|---|---|---|
-| Identity | p ∧ T ≡ p | "I'm hungry AND (something true)" depends only on whether I'm hungry |
-| Domination | p ∨ T ≡ T | "I'm hungry OR 2+2=4" is always true, because one side is already T |
-| Idempotent | p ∨ p ≡ p | "I'm hungry or I'm hungry" just means "I'm hungry" |
-| Double negation | ¬(¬p) ≡ p | "It's not true that I'm not hungry" = "I'm hungry" |
-| Commutative | p ∧ q ≡ q ∧ p | "hungry and tired" = "tired and hungry" |
-| Distributive | p ∧ (q ∨ r) ≡ (p ∧ q) ∨ (p ∧ r) | works like a(b + c) = ab + ac in algebra |
-| **De Morgan** | ¬(p ∧ q) ≡ ¬p ∨ ¬q | "NOT (hungry and tired)" = "not hungry OR not tired" (at least one is missing) |
-| **De Morgan** | ¬(p ∨ q) ≡ ¬p ∧ ¬q | "NOT (hungry or tired)" = "not hungry AND not tired" (neither) |
-| Absorption | p ∨ (p ∧ q) ≡ p | "hungry, or hungry and tired" = just "hungry" |
-| Negation | p ∧ ¬p ≡ F | "hungry and not hungry" can never be true |
+🪜 **Steps:**
+1. **Get rid of every →** first, using **p → q ≡ ¬p ∨ q**.
+2. **Push every ¬ inside** using **De Morgan** (and cancel ¬¬ with double negation).
+3. **Tidy up** with distributive / commutative / associative until you see **p ∨ ¬p (= T)** or **p ∧ ¬p (= F)**.
+4. Finish with **Domination / Identity**.
+5. ✍ Write **one step per line** with the **law's name** beside it. That's where the marks are.
+- Tautology → end at **T**. Equivalence → start from the left side and end at the right side.
 
-**De Morgan trick:** move the ¬ inside, then **flip ∧ ↔ ∨**. Example: ¬(¬a ∨ b) ≡ ¬¬a ∧ ¬b ≡ a ∧ ¬b.
-
-**Conditional & biconditional equivalences:**
-| | |
-|---|---|
-| **p → q ≡ ¬p ∨ q** ⭐ | **p ↔ q ≡ (p → q) ∧ (q → p)** ⭐ |
-| p → q ≡ ¬q → ¬p | p ↔ q ≡ ¬p ↔ ¬q |
-| p ∨ q ≡ ¬p → q | p ↔ q ≡ (p ∧ q) ∨ (¬p ∧ ¬q) |
-| p ∧ q ≡ ¬(p → ¬q) | ¬(p ↔ q) ≡ p ↔ ¬q |
-| **¬(p → q) ≡ p ∧ ¬q** | |
-| (p → q) ∧ (p → r) ≡ p → (q ∧ r) | (p → r) ∧ (q → r) ≡ (p ∨ q) → r |
-| (p → q) ∨ (p → r) ≡ p → (q ∨ r) | (p → r) ∨ (q → r) ≡ (p ∧ q) → r |
-
-**The two starred ones in words:**
-- **p → q ≡ ¬p ∨ q:** "If it rains, the ground is wet" = "**Either** it doesn't rain **or** the ground is wet." Both rule out the same single case: rain with a dry ground.
-- **¬(p → q) ≡ p ∧ ¬q:** the opposite of "if it rains, the ground is wet" is "it rains **and** the ground is **not** wet."
-
-> Only ¬ and ∨ are really needed: everything else can be written with them. The others are for convenience.
-
----
-
-## 8. Proving with the laws
-Same tautology as §6, now **by proof** (each line names the law used):
+✍ **Example (the slide one):**
 ```
 [¬p ∧ (p ∨ q)] → q
 ≡ [(¬p ∧ p) ∨ (¬p ∧ q)] → q     Distributive
 ≡ [F ∨ (¬p ∧ q)] → q            Negation   (¬p ∧ p ≡ F)
-≡ [¬p ∧ q] → q                  Identity   (F ∨ x ≡ x)
-≡ ¬[¬p ∧ q] ∨ q                 p → q ≡ ¬p ∨ q
-≡ [¬(¬p) ∨ ¬q] ∨ q              De Morgan
-≡ [p ∨ ¬q] ∨ q                  Double negation
-≡ p ∨ [¬q ∨ q]                  Associative
-≡ p ∨ [q ∨ ¬q]                  Commutative
-≡ p ∨ T                         Negation
-≡ T                             Domination   ∎
+≡ (¬p ∧ q) → q                  Identity   (F ∨ x ≡ x)
+≡ ¬(¬p ∧ q) ∨ q                 Implication (p → q ≡ ¬p ∨ q)
+≡ (¬¬p ∨ ¬q) ∨ q                De Morgan
+≡ (p ∨ ¬q) ∨ q                  Double negation
+≡ p ∨ (¬q ∨ q)                  Associative
+≡ p ∨ T                         Negation   (¬q ∨ q ≡ T)
+≡ T                             Domination   ∎ tautology
 ```
 
-**Shortcut example:** why is (p → p) ∨ (¬(s ∧ r) ∨ ¬t) ∨ (¬q → r) a tautology?
-Because **p → p is always T**, and **T ∨ anything = T** (Domination). You don't need a 32-row table.
+✍ **Short example:** show ¬(p → q) ≡ p ∧ ¬q
+```
+¬(p → q)
+≡ ¬(¬p ∨ q)        Implication
+≡ ¬¬p ∧ ¬q         De Morgan
+≡ p ∧ ¬q           Double negation  ∎
+```
 
-**In-class exercises (solved):**
-1. *"I don't drink and drive" ≡ "If I drink, then I don't drive"*: let d = drink, v = drive.
-   ¬(d ∧ v) ≡ ¬d ∨ ¬v (De Morgan) ≡ d → ¬v (since p → q ≡ ¬p ∨ q) ✅
-2. *Java method for (p → q) ↔ r:*
-   ```java
-   static boolean f(boolean p, boolean q, boolean r) {
-       return (!p || q) == r;     // p → q is (!p || q);  ↔ is ==
-   }
-   ```
+✍ **In-class exercise:** "I don't drink and drive" ≡ "If I drink, then I don't drive" (d = drink, v = drive)
+```
+¬(d ∧ v) ≡ ¬d ∨ ¬v     De Morgan
+         ≡ d → ¬v      Implication (read backwards: ¬p ∨ q is p → q)  ∎
+```
+
+💡 **Shortcut:** spot a part that's always T. (p → p) ∨ (¬(s ∧ r) ∨ ¬t) ∨ (¬q → r) is a tautology because p → p is always T, and **T ∨ anything = T** (Domination). There's no need for a 32-row table.
+
+<details><summary>🧪 Your turn: show p → q ≡ ¬q → ¬p using laws</summary>
+
+```
+p → q
+≡ ¬p ∨ q           Implication
+≡ q ∨ ¬p           Commutative
+≡ ¬(¬q) ∨ ¬p       Double negation
+≡ ¬q → ¬p          Implication  ∎
+```
+</details>
+
+<details><summary>🧪 Your turn: show (p ∧ q) → p is a tautology</summary>
+
+```
+(p ∧ q) → p
+≡ ¬(p ∧ q) ∨ p       Implication
+≡ (¬p ∨ ¬q) ∨ p      De Morgan
+≡ (¬p ∨ p) ∨ ¬q      Commutative + Associative
+≡ T ∨ ¬q             Negation
+≡ T                  Domination  ∎
+```
+</details>
+
+(In-class Java exercise: (p → q) ↔ r is `return (!p || q) == r;`)
+
+#### 📜 Past question [2019/20 Q1c-ii] (4 marks)
+"Using the table of logical equivalences, demonstrate that [¬p ∧ (p ∨ q)] → q is a tautology."
+**This is exactly the worked example above.** Write it out with a law on every line and finish with "≡ T, so it is a tautology."
 
 ---
 
-## 9. Satisfiability
-- **Satisfiable:** at least ONE assignment of T/F makes it true (that assignment is a **solution**).
-- **Unsatisfiable:** false for EVERY assignment (= its negation is a tautology).
-- To show unsatisfiable you must rule out **every** row.
+## Task 8: Is it satisfiable?
+🗣 **They ask:** "Determine whether each compound proposition is satisfiable." / "…is unsatisfiable."
 
-**Simple examples first:**
-| Formula | Satisfiable? | Why |
-|---|---|---|
-| p ∧ q | ✅ yes | p = T, q = T makes it T (that's a solution) |
-| p ∧ ¬p | ❌ no | p can't be both T and F |
-| p → q | ✅ yes | e.g. p = F, q = F gives T |
-| (p ∨ q) ∧ ¬p ∧ ¬q | ❌ no | ¬p and ¬q force p = F, q = F, then p ∨ q = F |
+**Words:**
+- **Satisfiable** = at least ONE choice of T/F makes it **T** (that choice is called a **solution**).
+- **Unsatisfiable** = it's F for **every** choice (it's a contradiction).
 
-**In-class exercise (solved):**
-1. (p ∨ ¬q) ∧ (q ∨ ¬r) ∧ (r ∨ ¬p): **satisfiable**. True when p, q, r all have the **same** value (e.g. all T).
-2. (p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r): **satisfiable**. True when at least one is T **and** at least one is F.
-3. Both of the above joined with ∧: **unsatisfiable**. Part 1 needs all the same, part 2 needs them NOT all the same. Impossible.
+🪜 **Steps:**
+1. Try to **find one assignment** that makes it T. If you find one, write it down: "**satisfiable**, e.g. p = T, q = F."
+2. If you can't, **show every case fails** (a truth table, or an argument like "part 1 needs X but part 2 needs not-X"): "**unsatisfiable**."
+
+✍ **Simple examples:**
+| Formula | Answer |
+|---|---|
+| p ∧ q | satisfiable (p = T, q = T) |
+| p ∧ ¬p | unsatisfiable |
+| (p ∨ q) ∧ ¬p ∧ ¬q | unsatisfiable (¬p, ¬q force both F, then p ∨ q = F) |
+
+✍ **In-class exercise:**
+1. (p ∨ ¬q) ∧ (q ∨ ¬r) ∧ (r ∨ ¬p) → **satisfiable**: true when p, q, r are **all the same** (e.g. all T).
+2. (p ∨ q ∨ r) ∧ (¬p ∨ ¬q ∨ ¬r) → **satisfiable**: needs at least one T **and** at least one F (e.g. p = T, q = F).
+3. Both joined with ∧ → **unsatisfiable**: part 1 needs all the same, part 2 needs them NOT all the same.
+
+<details><summary>🧪 Your turn: (p ∨ q) ∧ ¬p</summary>
+
+Satisfiable: p = F, q = T.
+</details>
+
+#### 📜 Past question [2021/22 Q3b] (4 marks)
+Determine whether each is satisfiable: **i.** (p → q) ∧ (p → ¬q) ∧ (¬p → q) ∧ (¬p → ¬q) **ii.** (p ↔ q) ∧ (¬p ↔ q)
+<details><summary>✅ Answer</summary>
+
+**i. Unsatisfiable.**
+- (p → q) ∧ (p → ¬q) both true ⇒ p must be **F** (if p were T we'd need q and ¬q).
+- (¬p → q) ∧ (¬p → ¬q) both true ⇒ ¬p must be **F**, i.e. p is **T**.
+- p can't be both F and T, so no assignment works. *(Or: show all 4 truth-table rows are F.)*
+
+**ii. Unsatisfiable.** p ↔ q needs q **the same** as p. ¬p ↔ q needs q **opposite** to p. Both can't hold.
+| p | q | p↔q | ¬p↔q | (p↔q)∧(¬p↔q) |
+|---|---|---|---|---|
+| T | T | T | F | F |
+| T | F | F | T | F |
+| F | T | F | T | F |
+| F | F | T | F | F |
+</details>
 
 ---
 
-## 10. Bit strings
-1 = True, 0 = False. Apply the operator **bit by bit**:
+## Task 9: Bit-string operations
+🗣 **They ask:** "Find the bitwise OR, AND and XOR of 01 1011 0110 and 11 0001 1101."
+
+🪜 **Steps:** 1 = T, 0 = F. Line the strings up and do **one column at a time**:
+| Bits | OR (any 1) | AND (both 1) | XOR (exactly one 1) |
+|---|---|---|---|
+| 1, 1 | 1 | 1 | 0 |
+| 1, 0 / 0, 1 | 1 | 0 | 1 |
+| 0, 0 | 0 | 0 | 0 |
+
+✍ **Example (slide):**
 ```
       01 1011 0010 1001
       10 0010 1111 1001
@@ -350,31 +446,58 @@ XOR → 11 1001 1101 0000
 OR  → 11 1011 1111 1001
 AND → 00 0010 0010 1001
 ```
-**How to do it:** line the two strings up and look at one column at a time.
-| Bits | OR (at least one 1) | AND (both 1) | XOR (exactly one 1) |
-|---|---|---|---|
-| 1, 1 | 1 | 1 | 0 |
-| 1, 0 | 1 | 0 | 1 |
-| 0, 1 | 1 | 0 | 1 |
-| 0, 0 | 0 | 0 | 0 |
 
-Small example: 1100 and 1010 → OR = **1110**, AND = **1000**, XOR = **0110**.
+<details><summary>🧪 Your turn: 10110 and 11100</summary>
+
+OR = 11110 · AND = 10100 · XOR = 01010
+</details>
 
 ---
 
-## 11. Evaluating propositions from data (asked 2021/22)
-**Method:** split the sentence into atomic parts, find each part's T/F from the data, then apply the connective.
-Phones: A (256 MB RAM, 32 GB ROM, 8 MP) · B (288, 64, 4) · C (128, 32, 5)
-- "C has more ROM **or** a higher-resolution camera than B": 32 > 64 is F, 5 > 4 is T → F ∨ T = **T**
-- "**If** B has more RAM and more ROM than C, **then** it has a higher-resolution camera": (T ∧ T) → (4 > 5 = F) → T → F = **F**
+## Task 10: Evaluate a sentence from data
+🗣 **They ask (2021/22):** a table of data, then "Determine whether each statement is true or false."
 
-## 12. Logic puzzles (asked 2021/22)
-**Method:** for each person's statement, ask "what must be true for them to say this?"
-*Three professors are asked "Does everyone want coffee?" P1: "I don't know." P2: "I don't know." P3: "No, not everyone wants coffee."*
-- If P1 did NOT want coffee, P1 would know the answer is "No". P1 says "I don't know", so **P1 wants coffee**.
-- Same reasoning for P2: **P2 wants coffee**.
-- P3 knows P1 and P2 both want it. If P3 wanted it too, P3 would say "Yes". P3 says "No", so **P3 doesn't want coffee**.
-- **The hostess gives coffee to P1 and P2 only.**
+🪜 **Steps:**
+1. Split the sentence into its simple parts.
+2. Look up each part in the data → T or F.
+3. Join them with the symbol (A2) → the final answer.
+
+#### 📜 Past question [2021/22 Q1c] (1 mark each)
+Phones: **A** (256 MB RAM, 32 GB ROM, 8 MP camera) · **B** (288 MB, 64 GB, 4 MP) · **C** (128 MB, 32 GB, 5 MP). Find the truth value of:
+i. C has more ROM or a higher resolution camera than B.
+ii. B has more RAM, more ROM, and a higher resolution camera than A.
+iii. If B has more RAM and more ROM than C, then it also has a higher resolution camera.
+iv. A has more RAM than B if and only if B has more RAM than A.
+<details><summary>✅ Answer</summary>
+
+| | Working | Value |
+|---|---|---|
+| i | C ROM > B ROM: 32 > 64 **F**; C camera > B camera: 5 > 4 **T** → F ∨ T | **True** |
+| ii | RAM 288 > 256 **T**; ROM 64 > 32 **T**; camera 4 > 8 **F** → T ∧ T ∧ F | **False** |
+| iii | RAM 288 > 128 **T** ∧ ROM 64 > 32 **T** = T. Camera 4 > 5 **F** → T → F | **False** |
+| iv | A > B RAM: 256 > 288 **F**; B > A RAM: **T** → F ↔ T | **False** |
+</details>
+
+---
+
+## Task 11: Logic puzzles
+🗣 **They ask (2021/22):** a story where people say things, then "who…?"
+
+🪜 **Steps:** for each person's statement, ask **"what must be true for them to say this?"** Then try each possibility and throw out the ones that lead to a contradiction.
+
+#### 📜 Past question [2021/22 Q1d] (2 marks), worked as the example
+Three professors are asked "Does everyone want coffee?" P1: "I don't know." P2: "I don't know." P3: "No, not everyone wants coffee."
+- If P1 did NOT want coffee, P1 would already know the answer is "No". P1 says "I don't know", so **P1 wants coffee**.
+- Same for P2: **P2 wants coffee**.
+- P3 knows P1 and P2 want it. If P3 wanted it too, P3 would say "Yes". P3 says "No", so **P3 doesn't want coffee**.
+- **Answer: the hostess gives coffee to P1 and P2 only.**
+
+<details><summary>🧪 Your turn (knights always tell the truth, knaves always lie): A says "B is a knight." B says "We are opposite types." What are A and B?</summary>
+
+Try A = knight → B is a knight → B's claim "opposite types" would be true, but they're both knights. ✗ Contradiction.
+So A = knave → A's claim is false → B is a knave. Check: B says "opposite types", but both are knaves, so it's false, which fits a knave ✓.
+**Both are knaves.**
+</details>
 
 ---
 

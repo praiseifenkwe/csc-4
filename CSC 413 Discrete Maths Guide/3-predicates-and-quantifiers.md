@@ -59,6 +59,36 @@ Domain Z: P(x): x² < 3 → truth set **{−1, 0, 1}** · Q(x): x² = 2 → **�
 
 **Free vs bound:** in ∃y (x + y = 5), y is bound (it has ∃) but **x is free**, so this is a propositional function of x. In ∀x ∃y (x + y = 5), both are bound, so it's a statement with a T/F value.
 
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 📝 [2019/20 Q3b] Domain Z. Find the truth set: i. x³ ≥ 1 ii. x² = 2 iii. x < x² iv. x² < 3 v. x² > x vi. 2x + 1 = 0 (6 marks)
+<details><summary>✅ Answer</summary>
+
+| | Truth set | Why |
+|---|---|---|
+| i | **{1, 2, 3, …} = Z⁺** | x³ ≥ 1 ⇔ x ≥ 1 |
+| ii | **∅** | x = ±√2, not an integer |
+| iii | **Z − {0, 1}** | fails only for x = 0 (0 < 0) and x = 1 (1 < 1). Negatives work: −2 < 4 |
+| iv | **{−1, 0, 1}** | x² ∈ {0, 1} |
+| v | **Z − {0, 1}** | same inequality as iii |
+| vi | **∅** | x = −½, not an integer |
+</details>
+
+#### 📜 Past question: 📝 [2024/25 Q5c] A = {1, …, 10}. If it's a statement give its truth value; if it's a propositional function give its truth set.
+i. (∀x∈A)(∃y∈A)(x + y < 14) ii. (∀y∈A)(x + y < 14) iii. (∀x∈A)(∀y∈A)(x + y < 14) iv. (∃y∈A)(x + y < 14)
+<details><summary>✅ Answer</summary>
+
+| | Type | Answer | Working |
+|---|---|---|---|
+| i | statement | **True** | for any x, pick y = 1: x + 1 ≤ 11 < 14 |
+| ii | propositional function of x (x is free) | truth set **{1, 2, 3}** | need x + y < 14 for ALL y, including y = 10 → x + 10 < 14 → x < 4 |
+| iii | statement | **False** | counterexample x = y = 10: 20 < 14 is false |
+| iv | propositional function of x | truth set **{1, …, 10} = A** | need SOME y: take y = 1 → x + 1 < 14 → x < 13, true for every x in A |
+</details>
+
+
 ## 3. The two quantifiers
 | Quantifier | Symbol | Read | ∀/∃x P(x) is TRUE when… | Is like… | To show FALSE |
 |---|---|---|---|---|---|
@@ -82,6 +112,22 @@ Domain Z: P(x): x² < 3 → truth set **{−1, 0, 1}** · Q(x): x² = 2 → **�
 - ∃x P(x) = "**at least one** student has a laptop". One student with a laptop makes it T.
 - A quantifier placed in front **binds** the variable and turns P(x) into a proposition.
 - **Illegal:** binding a variable twice, e.g. ∀x(∀x P(x)), is nonsense ("everybody is an everybody is an octopus").
+
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 🅾 [2016/17 Q18–21] Domain = all integers. True or False? 18. ∀n (n + 1 > n) 19. ∃n (2n = 3n) 20. ∃n (n = −n) 21. ∀n (3n ≤ 4n)
+<details><summary>✅ Answer</summary>
+
+| # | Answer | Why |
+|---|---|---|
+| 18 | **T** | adding 1 always makes it bigger |
+| 19 | **T** | n = 0 works (one example is enough for ∃) |
+| 20 | **T** | n = 0 works |
+| 21 | **F** | counterexample n = −1: −3 ≤ −4 is false |
+</details>
+
 
 ## 4. The Leo / Jan / Bill example
 Universe: **Leo** (a lion), **Jan** (an octopus with 8 tentacles), **Bill** (an octopus with only 7).
@@ -164,6 +210,76 @@ Two expressions are **logically equivalent** if they have the same truth value *
 | Every student in this class has visited Canada **or** Mexico | all people | **∀x (S(x) → (C(x) ∨ M(x)))** |
 | Every mail message larger than one megabyte will be compressed | messages; y ∈ Z⁺ | **∀x (P(x, 1) → Q(x))**, P(x,y) = "x is larger than y MB", Q(x) = "x will be compressed" |
 | If a user is active, at least one network link will be available | users; links | **∃x A(x) → ∃y L(y)**, A(x) = "user x is active", L(y) = "link y is available" |
+
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+> **⭐ Method for every "express using predicates and quantifiers" question:**
+> ① State the **domain** ② **Define each predicate** in words ③ "every/all/each" → **∀ with →** · "some/at least one/there is" → **∃ with ∧** ④ Write the formula.
+> Even if your formula is slightly off, the definitions earn marks.
+
+#### 📜 Past question: 📝 [2017/18 Q1a] Express using predicates, quantifiers and logical connectives: (2 marks each)
+i. At least one mail message, among the nonempty set of messages, can be saved if there is a disk with more than 10 kilobytes of free space.
+ii. Whenever there is an active alert, all queued messages are transmitted.
+iii. The diagnostic monitor tracks the status of all systems except the main console.
+iv. Each participant on the conference call whom the host of the call did not put on a special list was billed.
+<details><summary>✅ Answer</summary>
+
+**i.** D(x, y): "disk x has more than y kilobytes of free space"; S(m): "mail message m can be saved".
+**∃x D(x, 10) → ∃m S(m)**
+
+**ii.** A(x): "alert x is active"; Q(m): "message m is queued"; T(m): "message m is transmitted".
+**∃x A(x) → ∀m (Q(m) → T(m))**
+
+**iii.** Domain: all systems. T(x): "the diagnostic monitor tracks the status of system x".
+**∀x (x ≠ main console → T(x))**
+
+**iv.** Domain: participants on the call. L(x): "the host put x on the special list"; B(x): "x was billed".
+**∀x (¬L(x) → B(x))**
+</details>
+
+#### 📜 Past question: 📝 [2019/20 Q1b] Express using predicates and quantifiers: (2 marks each)
+i. A passenger on an airline qualifies as an elite flyer if the passenger flies more than 25,000 miles in a year or takes more than 25 flights during that year.
+ii. If a user is active, at least one network link will be available.
+<details><summary>✅ Answer</summary>
+
+**i.** Domain: passengers. M(x, y): "x flies more than y miles in a year"; F(x, y): "x takes more than y flights in a year"; E(x): "x qualifies as an elite flyer".
+**∀x ((M(x, 25000) ∨ F(x, 25)) → E(x))**
+
+**ii.** A(u): "user u is active"; L(n): "network link n is available".
+**∃u A(u) → ∃n L(n)**
+</details>
+
+#### 📜 Past question: 📝 [2021/22 Q1b] Express using predicates, quantifiers and logical connectives: (2 marks each)
+i. A student must take at least 60 course hours, or at least 45 course hours and write a master's thesis, and receive a grade no lower than a B in all required courses, to receive a master's degree.
+ii. Video on demand can be delivered when there are at least 8 megabytes of memory available and the connection speed is at least 56 kilobits per second.
+iii. At least one router is functioning normally if the throughput is between 100 kbps and 500 kbps and the proxy server is not in diagnostic mode.
+iv. Each participant on the conference call whom the host did not put on a special list was billed.
+<details><summary>✅ Answer</summary>
+
+**i.** Domain: students. H(x, n): "x has taken at least n course hours"; T(x): "x wrote a master's thesis"; G(x): "x got at least a B in all required courses"; M(x): "x receives a master's degree".
+"must … to receive" means these are **necessary** conditions, so M(x) is on the LEFT:
+**∀x (M(x) → ((H(x, 60) ∨ (H(x, 45) ∧ T(x))) ∧ G(x)))**
+
+**ii.** M(y): "at least y MB of memory is available"; S(y): "connection speed is at least y kbps"; V: "video on demand can be delivered".
+"when" = "if": **(M(8) ∧ S(56)) → V**
+
+**iii.** N(r): "router r is functioning normally"; T(y): "throughput is y kbps"; D(p): "proxy p is in diagnostic mode".
+**(∃y (T(y) ∧ 100 ≤ y ≤ 500) ∧ ¬D(proxy)) → ∃r N(r)**
+
+**iv.** Same as 2017/18 iv: **∀x (¬L(x) → B(x))** (domain: participants on the call).
+</details>
+
+#### 📜 Past question: 📝 [2021/22 Q3a] P(x): "x is a baby", Q(x): "x is logical", R(x): "x is able to manage a crocodile", S(x): "x is despised". Domain: all people. Express: (2 marks each)
+i. Nobody is despised who can manage a crocodile. ii. Illogical persons are despised. iii. Babies cannot manage crocodiles.
+<details><summary>✅ Answer</summary>
+
+- **i.** ∀x (R(x) → ¬S(x)) *(equivalently ¬∃x (R(x) ∧ S(x)))*
+- **ii.** ∀x (¬Q(x) → S(x))
+- **iii.** ∀x (P(x) → ¬R(x))
+</details>
+
 
 ## 9. Preconditions and postconditions
 Predicates are used to prove programs **correct**:

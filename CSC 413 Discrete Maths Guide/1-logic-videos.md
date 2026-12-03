@@ -24,8 +24,8 @@ I haven't watched the videos, so **check each one is discrete maths (not geometr
 | 7 | **Logical equivalence + the laws (De Morgan etc.)** | ≡ means same last column; the laws table; p → q ≡ ¬p ∨ q | `key logical equivalences De Morgan's laws discrete math` | [Key logical equivalences incl. De Morgan (1.3.2)](https://www.youtube.com/watch?v=aXobNQArW64) · [De Morgan's laws](https://www.youtube.com/watch?v=PEueLlvrdFA) |
 | 8 | **Proving equivalence with the laws (no truth table)** ⭐ theory | one step per line, name the law each time | `logical equivalence without truth tables` | [Logical equivalence without truth tables](https://www.youtube.com/watch?v=sETBoJ6OMbg) · [De Morgan's law equivalence example](https://www.youtube.com/watch?v=-3PBWIAM6Ic) |
 | 9 | **Bit strings (bitwise OR / AND / XOR)** | column by column: OR = any 1, AND = both 1, XOR = exactly one 1 | `bitwise OR AND XOR bit strings discrete math` | [Bitwise OR, AND, XOR exercise](https://www.youtube.com/watch?v=o7QBkoCHPQA) |
-| 10 | **Logic puzzles (knights & knaves / "I don't know")** | ask "what must be true for them to say this?" | `logic puzzles knights and knaves discrete math` | (any result works; then do the professors/coffee one in [the notes §12](1-logic.md#12-logic-puzzles-asked-202122)) |
-| 11 | **Evaluating propositions from data** | split into parts, get each T/F from the data, apply the connective | (no video needed: 2 minutes in [the notes §11](1-logic.md#11-evaluating-propositions-from-data-asked-202122)) | |
+| 10 | **Logic puzzles (knights & knaves / "I don't know")** | ask "what must be true for them to say this?" | `logic puzzles knights and knaves discrete math` | (any result works; then do the professors/coffee one in [the notes, Task 11](1-logic.md#task-11-logic-puzzles)) |
+| 11 | **Evaluating propositions from data** | split into parts, get each T/F from the data, apply the connective | (no video needed: 2 minutes in [the notes, Task 10](1-logic.md#task-10-evaluate-a-sentence-from-data)) | |
 
 **Whole-topic recap (watch last, or instead if short on time):**
 [Propositional Logic: the complete crash course](https://youtube.com/watch?v=AVl3wK2yTEc) · [Review of propositional & predicate logic](https://www.youtube.com/watch?v=-d3TiAfmZuA)
@@ -33,4 +33,4 @@ I haven't watched the videos, so **check each one is discrete maths (not geometr
 ---
 
 ### After watching
-Do the **✅ Check yourself** at the bottom of [the logic notes](1-logic.md#-check-yourself), then the **Logic** past questions in [Past Questions](5-past-questions.md).
+Do the **✅ Check yourself** at the bottom of [the logic notes](1-logic.md#-check-yourself), then the 📜 past questions inside Tasks 7, 8, 10 and 11 of the same page.

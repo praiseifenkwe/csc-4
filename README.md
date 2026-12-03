@@ -8,7 +8,8 @@
 | 2 | [Sets](CSC%20413%20Discrete%20Maths%20Guide/2-sets.md) |
 | 3 | [Predicates & Quantifiers](CSC%20413%20Discrete%20Maths%20Guide/3-predicates-and-quantifiers.md) |
 | 4 | [Graphs](CSC%20413%20Discrete%20Maths%20Guide/4-graphs.md) |
-| 5 | [📝 Past Questions (4 topics)](CSC%20413%20Discrete%20Maths%20Guide/5-past-questions.md) |
+
+Past questions are inside each topic, under the section they test (look for 📜).
 
 ---
 

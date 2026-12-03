@@ -14,10 +14,24 @@ Built from the lecture slides (Dr Odumuyiwa), `LOGIC.pdf`, the class quiz, and *
 | **2** | [**Sets**](2-sets.md) | Notation, ∈ vs ⊆, power set, operations, **3-set inclusion–exclusion**, the 2 proofs. | 40 min |
 | **3** | [**Predicates & Quantifiers**](3-predicates-and-quantifiers.md) | ∀/∃ truth values, truth sets, negation, and the **"express in predicates" method**. | 45 min |
 | **4** | [**Graphs**](4-graphs.md) | Terms table, degree/handshaking, special graphs, bipartite, isomorphism, **colouring**, **Kruskal**, nearest neighbour. | 75 min |
-| **5** | [**📝 Past Questions + Answers**](5-past-questions.md) | Every past question on these topics, with full worked answers. **Try first, then tap ✅ Answer.** | 90 min |
-| **6** | The cheat sheet below | Read it last thing tonight and again before the test. | 10 min |
+| **5** | The cheat sheet below | Read it last thing tonight and again before the test. | 10 min |
 
-**Each topic page has:** plain explanation → slide examples worked out → ✅ "Check yourself" questions at the end (tap to reveal).
+**Each topic page has:** 🎯 what you must be able to do → the explanation with worked examples → 📜 **the real past questions for that section, right under it** (try first, then tap ✅ Answer) → ✅ "Check yourself" at the end.
+
+## 📊 What keeps coming back in past papers
+| Question type | Years | Where |
+|---|---|---|
+| **Express specifications using predicates & quantifiers** | 2017/18, 2019/20, 2021/22 (Q1, compulsory) | [Predicates §8](3-predicates-and-quantifiers.md#8-translating-english--logic-expressions) |
+| **Kruskal / MST** | 2013/14, 2016/17, 2019/20, 2021/22 | [Graphs §13](4-graphs.md#13-spanning-trees--mst-kruskal--prim) |
+| **Colouring / scheduling** (stations, exams, zoo, map) | every year | [Graphs §10](4-graphs.md#10-graph-colouring) |
+| **Inclusion–exclusion (3 sets)** | 2016/17, 2019/20, 2024/25 | [Sets §8](2-sets.md#8-set-operations) |
+| **Quantifier truth values / truth sets** | 2016/17, 2019/20, 2024/25 | [Predicates §2–3](3-predicates-and-quantifiers.md#2-universe-of-discourse-predicates-propositional-functions) |
+| **Isomorphism** | 2017/18, 2019/20, 2021/22 | [Graphs §9](4-graphs.md#9-isomorphism) |
+| **∈ vs ⊆, set T/F** | 2016/17, 2021/22 | [Sets §4](2-sets.md#4-subsets-and-the-empty-set) |
+| **Tautology proof / satisfiability** | 2019/20, 2021/22 | [Logic Tasks 7–8](1-logic.md#task-7-prove-with-the-laws-no-truth-table) |
+
+> Since 2017/18: **answer 4 questions, Q1 and Q2 compulsory**. Q1 always has a predicates/quantifiers part.
+> Papers used: 2013/14 · 2016/17 · 2017/18 · 2019/20 · 2021/22 · 2024/25 (page 2 only). Questions on other topics (functions, relations, Huffman, hashing, induction, NP…) were left out.
 📱 **On your phone:** tap a step → read top to bottom → do its Check-yourself questions.
 
 ---
