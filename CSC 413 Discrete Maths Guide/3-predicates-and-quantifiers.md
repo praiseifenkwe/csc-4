@@ -6,6 +6,9 @@
 
 ---
 
+> **Priority key:** 🔴 top priority, do first · 🟡 medium · ⚪ low, skip if short on time · 🧩 standalone (start anywhere) · 🔗 needs another section first
+> **Fast path:** read only the 🔴 sections, in order. Then 🟡 if you have time.
+
 ## 🎯 What you must be able to DO (read this first)
 | # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
 |---|---|---|---|---|
@@ -23,11 +26,17 @@
 ---
 
 ## 1. Why propositions aren't enough
+
+> ⚪ **LOW: skip if short on time** · 🧩 **Standalone**: needs nothing before it · *motivation only*
+
 "If Zeph is an octopus then Zeph has 8 limbs": p → q. If Zeph isn't an octopus, it's **True** just because F → anything is T. That's unsatisfying, because propositional logic ignores **meaning**.
 
 The fix: **"For all x, if x is an octopus then x has 8 limbs"**, i.e. **∀x (P(x) → Q(x))**, with P(x) = "x is an octopus" and Q(x) = "x has 8 limbs".
 
 ## 2. Universe of discourse, predicates, propositional functions
+
+> 🔴 **TOP PRIORITY** · 🧩 **Standalone**: needs nothing before it · *📜 truth sets asked 2019/20, 2024/25*
+
 | Term | Meaning | Example |
 |---|---|---|
 | **Universe of discourse (domain)** | the collection of things the variables can be | people; integers Z; Johnny, Debbie & Andre |
@@ -90,6 +99,9 @@ i. (∀x∈A)(∃y∈A)(x + y < 14) ii. (∀y∈A)(x + y < 14) iii. (∀x∈A)(�
 
 
 ## 3. The two quantifiers
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §2 · *📜 T/F objectives asked*
+
 | Quantifier | Symbol | Read | ∀/∃x P(x) is TRUE when… | Is like… | To show FALSE |
 |---|---|---|---|---|---|
 | **Universal** | ∀ | "for all" | P(x) is true for **EVERY** x | a big AND: P(x₁) ∧ P(x₂) ∧ … | find **ONE counterexample** |
@@ -130,6 +142,9 @@ Try first, then tap ✅ Answer.
 
 
 ## 4. The Leo / Jan / Bill example
+
+> ⚪ **LOW: skip if short on time** · 🔗 **Needs first:** §3 · *just an example of §3*
+
 Universe: **Leo** (a lion), **Jan** (an octopus with 8 tentacles), **Bill** (an octopus with only 7).
 P(x) = "x is an octopus", Q(x) = "x has 8 limbs".
 
@@ -143,6 +158,9 @@ P(x) = "x is an octopus", Q(x) = "x has 8 limbs".
 - **∀x (P(x) → Q(x)) = FALSE.** It's an AND, and Bill's row is F (Bill is the **counterexample**).
 
 ## 5. Multiple quantifiers (order matters!)
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §3 · *📜 2024/25 Q5c uses it*
+
 Read **left to right**: ∃x ∀y ∃z P(x,y,z) = "there is an x such that for all y there is a z such that P(x,y,z)".
 
 **Example:** universe N = {0,1,2,…}, R(x, y) = "x < y"
@@ -163,6 +181,9 @@ Read **left to right**: ∃x ∀y ∃z P(x,y,z) = "there is an x such that for a
 **Java view of ∃x ∀y Q(x,y):** an outer loop over x that returns true if `forAll_y(x)`; an inner loop over y that returns false at the first `!Q(x,y)`.
 
 ## 6. Negating quantifiers (De Morgan)
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §3 + Logic De Morgan · *objective material*
+
 | | |
 |---|---|
 | **¬∀x P(x) ≡ ∃x ¬P(x)** | "not everyone" = "someone doesn't" |
@@ -185,6 +206,9 @@ Read **left to right**: ∃x ∀y ∃z P(x,y,z) = "there is an x such that for a
 ⚠ The negation of "every student passed" is **not** "every student failed". One failure is enough.
 
 ## 7. Logical equivalence with quantifiers
+
+> ⚪ **LOW: skip if short on time** · 🔗 **Needs first:** §3, §6 · *not asked in past papers*
+
 Two expressions are **logically equivalent** if they have the same truth value **for every universe and every predicate**.
 - ∀x ∃y Q(x,y) ≡ ∀y ∃x Q(y,x) ✅ (just renamed variables)
 - ∀x ∃y Q(x,y) and ∃y ∀x Q(x,y) ❌ not equivalent (order)
@@ -194,6 +218,9 @@ Two expressions are **logically equivalent** if they have the same truth value *
 - **Case II (LHS false → RHS false):** both ∀x A(x) and ∀x B(x) are false, so there's an x₁ with A(x₁) F and an x₂ with B(x₂) F. Then A(x₁) ∨ B(x₂) = F ∨ F = F, a counterexample to the RHS. ∎
 
 ## 8. Translating English → logic expressions
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §3 + Logic A3 (→) + Logic Task 4 · *📜 Q1 is COMPULSORY and asks this every year*
+
 **Steps:** ① rewrite with "for every…" / "there is…" ② introduce a variable ③ name the predicates ④ apply the quantifier.
 
 > ⭐ **The rule that catches most people:**
@@ -282,12 +309,18 @@ i. Nobody is despised who can manage a crocodile. ii. Illogical persons are desp
 
 
 ## 9. Preconditions and postconditions
+
+> ⚪ **LOW: skip if short on time** · 🧩 **Standalone**: needs nothing before it · *definition only*
+
 Predicates are used to prove programs **correct**:
 - **Precondition:** what valid **input** must satisfy (checked before running).
 - **Postcondition:** what the **output** must satisfy (checked after running).
 - E.g. `Find(int[] a, int val)`: *requires* nothing; *effects*: returns index i such that a[i] = val, or −1 if there is none.
 
 ## 10. Logic programming (Prolog)
+
+> ⚪ **LOW: skip if short on time** · 🧩 **Standalone**: needs nothing before it · *definition only*
+
 - **Prolog** reasons using predicate logic, with **facts** and **rules**.
 - **Facts** define predicates: `instructor(chan, math273).` `enrolled(kevin, math273).`
 - **Rules** define new predicates from existing ones: `teaches(P, S) :- instructor(P, C), enrolled(S, C).` ("P teaches S if P instructs course C and S is enrolled in C")

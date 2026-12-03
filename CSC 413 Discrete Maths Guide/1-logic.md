@@ -7,6 +7,9 @@
 > **Part A** = the 4 things you must KNOW (the toolkit). Learn them once, because every question uses them.
 > **Part B** = the 11 things they can ask you to DO. Each task shows: 🗣 what the question looks like → 🪜 the steps → ✍ a worked example → 🧪 one for you (tap to check) → 📜 **the real past questions on it**, with answers.
 
+> **Priority key:** 🔴 top priority, do first · 🟡 medium · ⚪ low, skip if short on time · 🧩 standalone (start anywhere) · 🔗 needs another section first
+> **Fast path:** read only the 🔴 sections, in order. Then 🟡 if you have time.
+
 **Part A · Toolkit:** [A1 Proposition](#a1-what-a-proposition-is) · [A2 The 6 symbols](#a2-the-6-symbols-and-their-truth-tables) · [A3 The → arrow](#a3-the-arrow--ifthen-the-tricky-one) · [A4 The laws](#a4-the-laws-reference-card)
 
 **Part B · Tasks:**
@@ -29,6 +32,9 @@
 # PART A · The toolkit (know these)
 
 ## A1. What a proposition is
+
+> 🟡 **MEDIUM** · 🧩 **Standalone**: needs nothing before it · *quick, used in objectives*
+
 **A proposition = a sentence that is either TRUE or FALSE (not both).** We name them with letters: p, q, r…
 
 | Sentence | Proposition? | Why |
@@ -48,6 +54,9 @@
 - Logic only cares about **T/F, not meaning**. "Clinton was president (T) and lions like to sleep (T)" = T ∧ T = **T**, even though they're unrelated. Same for "4 + 5 = 9 **or** Nigeria is in Europe" = T ∨ F = **T**. It sounds silly in English but is fine in logic.
 
 ## A2. The 6 symbols and their truth tables
+
+> 🔴 **TOP PRIORITY** · 🧩 **Standalone**: needs nothing before it · *every other part uses this table*
+
 Example: p = "I passed", q = "I'm happy".
 
 | Symbol | Name | Say it | TRUE when… | Example |
@@ -77,6 +86,9 @@ Example: p = "I passed", q = "I'm happy".
 - Parity remark (slide): using only ¬ and ⊕ you can never get a column with 3 T's and 1 F.
 
 ## A3. The arrow → (if…then): the tricky one
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** A2 · *the trickiest symbol, used everywhere*
+
 **p → q is FALSE in only one case: p is T and q is F.** Everything else is T.
 
 Think of it as a **promise**: "If you score 100% (p), you'll get an A (q)."
@@ -104,6 +116,9 @@ Think of it as a **promise**: "If you score 100% (p), you'll get an A (q)."
 ⚠ **"p only if q" is p → q, NOT q → p.** Trick: "You can vote only if you're 18" is vote → 18. Being 18 doesn't force you to vote.
 
 ## A4. The laws (reference card)
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** A2, A3 · *you need the 6 key laws for Task 7*
+
 You **use** these in Task 7. You don't need to understand proofs of them, just recognise each one.
 
 > 😮‍💨 **Feels like a lot? You really only need these 6 for almost every proof:**
@@ -148,6 +163,9 @@ In words: "If it rains, the ground is wet" = "**Either** it doesn't rain **or** 
 # PART B · The tasks (what they ask you to DO)
 
 ## Task 1: Is it a proposition?
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** A1 · *easy objective marks*
+
 🗣 **They ask:** "Which of these is a proposition?" or "Which are propositions? Give the truth value of those that are."
 
 🪜 **Steps:** ask "Can I answer this with True or False?"
@@ -164,6 +182,9 @@ In words: "If it rains, the ground is wet" = "**Either** it doesn't rain **or** 
 ---
 
 ## Task 2: Work out the T/F value of a formula
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** A2 · *the basic skill under Tasks 3, 8, 10*
+
 🗣 **They ask:** "If p is true, q is false and r is true, find the truth value of (p ∨ q) → ¬r."
 
 🪜 **Steps:**
@@ -186,6 +207,9 @@ p → q = T → F = F · q ↔ r = F ↔ F = T · F ∨ T = **T**
 ---
 
 ## Task 3: Build a truth table
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** A2, Task 2 · *theory staple*
+
 🗣 **They ask:** "Construct the truth table for [¬p ∧ (p ∨ q)] → q" and often "Is it a tautology?"
 
 **The three words:**
@@ -234,6 +258,9 @@ p ∧ ¬p: contradiction (always F). p → q: contingency (F only in row T, F).
 ---
 
 ## Task 4: Translate English → symbols
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** A2, A3 · *objectives + leads into Predicates §8*
+
 🗣 **They ask:** "Let p = …, q = …. Write the following in symbols: …" (or the reverse: symbols → English).
 
 🪜 **Steps:**
@@ -264,6 +291,9 @@ p ∧ ¬p: contradiction (always F). p → q: contingency (F only in row T, F).
 ---
 
 ## Task 5: Converse, contrapositive, inverse
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** A3 · *one objective, quick to learn*
+
 🗣 **They ask:** "Write the converse / contrapositive / inverse of: If it rains, the match is cancelled." or "Which is equivalent to p → q?"
 
 🪜 **Steps:** start from p → q and apply the recipe:
@@ -288,6 +318,9 @@ Converse: If the match is cancelled, it rains. · Inverse: If it doesn't rain, t
 ---
 
 ## Task 6: Show two formulas are equivalent (truth table)
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** Task 3 · *same skill as Task 3*
+
 🗣 **They ask:** "Show that p → q and ¬q → ¬p are logically equivalent." (≡ means "same truth value in every row")
 
 🪜 **Steps:**
@@ -318,6 +351,9 @@ Identical columns → **equivalent** (this is De Morgan's law).
 ---
 
 ## Task 7: Prove with the laws (no truth table)
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** A4 · *📜 asked 2019/20 (4 marks)*
+
 🗣 **They ask:** "**Without using a truth table**, show that [¬p ∧ (p ∨ q)] → q is a tautology" or "…show that A ≡ B."
 
 🪜 **Steps:**
@@ -390,6 +426,9 @@ p → q
 ---
 
 ## Task 8: Is it satisfiable?
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** Task 2 · *📜 asked 2021/22 (4 marks)*
+
 🗣 **They ask:** "Determine whether each compound proposition is satisfiable." / "…is unsatisfiable."
 
 **Words:**
@@ -438,6 +477,9 @@ Determine whether each is satisfiable: **i.** (p → q) ∧ (p → ¬q) ∧ (¬p
 ---
 
 ## Task 9: Bit-string operations
+
+> ⚪ **LOW: skip if short on time** · 🧩 **Standalone**: needs nothing before it · *rarely asked for logic (but the same idea is asked in Sets §11)*
+
 🗣 **They ask:** "Find the bitwise OR, AND and XOR of 01 1011 0110 and 11 0001 1101."
 
 🪜 **Steps:** 1 = T, 0 = F. Line the strings up and do **one column at a time**:
@@ -464,6 +506,9 @@ OR = 11110 · AND = 10100 · XOR = 01010
 ---
 
 ## Task 10: Evaluate a sentence from data
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** Task 2 · *📜 asked 2021/22, easy marks*
+
 🗣 **They ask (2021/22):** a table of data, then "Determine whether each statement is true or false."
 
 🪜 **Steps:**
@@ -490,6 +535,9 @@ iv. A has more RAM than B if and only if B has more RAM than A.
 ---
 
 ## Task 11: Logic puzzles
+
+> 🟡 **MEDIUM** · 🧩 **Standalone**: needs nothing before it · *📜 asked 2021/22 (2 marks)*
+
 🗣 **They ask (2021/22):** a story where people say things, then "who…?"
 
 🪜 **Steps:** for each person's statement, ask **"what must be true for them to say this?"** Then try each possibility and throw out the ones that lead to a contradiction.

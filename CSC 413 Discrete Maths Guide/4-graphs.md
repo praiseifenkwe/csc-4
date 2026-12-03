@@ -6,6 +6,9 @@
 
 ---
 
+> **Priority key:** 🔴 top priority, do first · 🟡 medium · ⚪ low, skip if short on time · 🧩 standalone (start anywhere) · 🔗 needs another section first
+> **Fast path:** read only the 🔴 sections, in order. Then 🟡 if you have time.
+
 ## 🎯 What you must be able to DO (read this first)
 | # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
 |---|---|---|---|---|
@@ -27,6 +30,9 @@
 ---
 
 ## 1. Basics
+
+> 🔴 **TOP PRIORITY** · 🧩 **Standalone**: needs nothing before it · *📜 lots of 1-mark objectives come from the terms table*
+
 - **Graph G = (V, E):** V = a non-empty set of **vertices** (nodes), E = a set of **edges** (lines joining vertices).
 - Uses in CS: car navigation, databases, web crawlers, networks, computational models.
 - A **tree** is a special graph (connected, no cycles). This course starts from graphs and restricts them to get trees.
@@ -123,6 +129,9 @@ a. {1,2},{1,2},{2,3},{3,4},{1,5},{1,5} · b. {4,5},{1,3},{1,3},{2,3},{2,5},{4,5}
 
 
 ## 2. Types of graph
+
+> 🟡 **MEDIUM** · 🧩 **Standalone**: needs nothing before it · *objectives*
+
 | Type | Directed? | Multiple edges between the same pair? | Loops (self-edges)? | Edge is… |
 |---|---|---|---|---|
 | **Simple graph** | no | ❌ | ❌ | an unordered pair {u, v} |
@@ -143,6 +152,9 @@ a. {1,2},{1,2},{2,3},{3,4},{1,5},{1,5} · b. {4,5},{1,3},{1,3},{2,3},{2,5},{4,5}
 - Number of possible digraphs on n vertices = **2^(n²)** (each of the n² ordered pairs is in or out).
 
 ## 3. Adjacent, incident, degree
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §1 · *degree is used in §4, §5, §9, §10*
+
 - **Adjacent:** two vertices are adjacent (neighbours) if an edge joins them.
 - **Incident:** an edge is incident with its endpoints (and the endpoints with the edge).
 - **Isolated vertex:** degree 0 (adjacent to nothing).
@@ -161,6 +173,9 @@ a. {1,2},{1,2},{2,3},{3,4},{1,5},{1,5} · b. {4,5},{1,3},{1,3},{2,3},{2,5},{4,5}
 **Undirected example (using the graph in §1):** A is **adjacent** to B and C. Edge C–D is **incident** with C and D. If we added a vertex F with no edges, F would be **isolated** (deg 0).
 
 ## 4. Handshaking theorem
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §3 · *quick formula*
+
 | Undirected | Directed |
 |---|---|
 | **Σ deg(v) = 2·\|E\|** (each edge has 2 ends) | **Σ deg⁻(v) = Σ deg⁺(v) = \|E\|** |
@@ -173,6 +188,9 @@ a. {1,2},{1,2},{2,3},{3,4},{1,5},{1,5} · b. {4,5},{1,3},{1,3},{2,3},{2,5},{4,5}
 Sum of degrees = 5 × 3 = 15, but it must equal 2|E| (even). 15 is odd, so **impossible**.
 
 ## 5. Special graphs: Kₙ, Cₙ, Wₙ, Qₙ, Kₘ,ₙ
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §3 · *📜 asked once; edge formulas for objectives*
+
 | Graph | What it is | Vertices | Edges | Degree of each vertex |
 |---|---|---|---|---|
 | **Kₙ** complete | every pair joined | n | **n(n−1)/2** | n−1 |
@@ -210,6 +228,9 @@ Try first, then tap ✅ Answer.
 
 
 ## 6. Bipartite graphs
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §5 · *objectives*
+
 **Bipartite:** V can be split into V₁ and V₂ so that every edge goes **between** V₁ and V₂ (none inside a part).
 Same thing: **2-colourable (bichromatic)**, i.e. colour with 2 colours so no neighbours match.
 
@@ -224,11 +245,17 @@ Same thing: **2-colourable (bichromatic)**, i.e. colour with 2 colours so no nei
 The hub is joined to every rim vertex. Take the hub h and two neighbouring rim vertices a, b: h–a, a–b and b–h form a **triangle** (an odd cycle). Colour h red, so a and b must both be green, but a and b are adjacent. A contradiction, so **W₆ is not bipartite**. (Every wheel Wₙ is non-bipartite for the same reason.)
 
 ## 7. Subgraphs and unions
+
+> ⚪ **LOW: skip if short on time** · 🔗 **Needs first:** §1 · *not asked*
+
 - **Subgraph:** H = (W, F) is a subgraph of G = (V, E) if **W ⊆ V and F ⊆ E**.
 - Q₂ (a square) is a subgraph of Q₃. Q₃ has **6** Q₂ subgraphs (its 6 faces).
 - **Union:** G₁ ∪ G₂ = (V₁ ∪ V₂, E₁ ∪ E₂). Q₃ is the union of its 6 square faces.
 
 ## 8. Representing graphs
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §3 · *📜 matrix/degree objectives asked*
+
 **Adjacency matrix:** rows and columns = vertices; entry (i, j) = **the number of edges from i to j** (0 or 1 for simple graphs).
 - **Undirected → the matrix is symmetric.** A loop puts a 1 on the diagonal.
 - Directed: (i, j) counts edges **from i to j**.
@@ -278,6 +305,9 @@ d [ 0 1 0 1 ]
 
 
 ## 9. Isomorphism
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §3, §8 · *📜 asked, but long; do after §10 and §13*
+
 **G₁ ≅ G₂ (isomorphic, "same shape")** if there's a **bijection** f: V₁ → V₂ such that the number of edges between u and v in G₁ = the number between f(u) and f(v) in G₂ (for digraphs: "from u to v").
 Intuition: you can bend, stretch and relabel one graph into the other.
 
@@ -329,6 +359,9 @@ Diagram: G₁ = square a–b–c–d–a. G₂ = vertices 1, 2, 3, 4 with edges 
 
 
 ## 10. Graph colouring
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §1, §3 · *📜 asked EVERY year (6–14 marks)*
+
 - **Colouring:** give every vertex a colour so **adjacent vertices get different colours**.
 - **Chromatic number χ(G):** the **smallest** number of colours needed.
 - **Map colouring:** regions → vertices, shared border → edge (the **dual graph**).
@@ -503,6 +536,9 @@ Check slot 1: MAT201–MAT116, MAT201–CSC405, MAT116–CSC405 are all "no comm
 
 
 ## 11. Finding a path: DFS vs BFS
+
+> ⚪ **LOW: skip if short on time** · 🔗 **Needs first:** §8 · *not asked in past papers*
+
 | | **DFS (Depth-First Search)** | **BFS (Breadth-First Search)** |
 |---|---|---|
 | Uses | a **stack** (or recursion) | a **queue** |
@@ -545,6 +581,9 @@ Each vertex has a **STATUS**: **1 = ready** (not seen) · **2 = waiting** (in th
 - The processing edges form a **spanning tree** (the DFS tree / BFS tree).
 
 ## 12. Travelling Salesman & Hamilton circuits
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §1 · *📜 asked once (nearest neighbour)*
+
 - **TSP:** given cities and the distances between them, find the **shortest route** that visits each city **exactly once** and **returns** to the start.
 - **Hamilton circuit:** visits **every vertex exactly once** and returns to the start. (It may skip edges, but not repeat vertices.)
   - Not Hamilton if it **repeats a vertex** or **misses a vertex**.
@@ -574,6 +613,9 @@ Circuit **B-A-D-E-C-B**, weight = 100 + 150 + 75 + 275 + 125 = **725**
 
 
 ## 13. Spanning trees & MST (Kruskal / Prim)
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §1 (tree) · *📜 Kruskal asked almost every year*
+
 - **Spanning tree** of a connected graph G: a subgraph that is a **tree** and includes **all vertices**. With n vertices it has **n − 1 edges**.
 - **Minimum spanning tree (MST):** a spanning tree with the smallest total weight. Used in network design (phone, electric, roads, cable) and to approximate TSP.
 - The **MST weight is unique**, but the MST itself may not be.

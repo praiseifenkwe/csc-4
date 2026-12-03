@@ -6,6 +6,9 @@
 
 ---
 
+> **Priority key:** 🔴 top priority, do first · 🟡 medium · ⚪ low, skip if short on time · 🧩 standalone (start anywhere) · 🔗 needs another section first
+> **Fast path:** read only the 🔴 sections, in order. Then 🟡 if you have time.
+
 ## 🎯 What you must be able to DO (read this first)
 | # | Skill: "I can…" | Mini exam question | Answer | Learn it in |
 |---|---|---|---|---|
@@ -26,6 +29,9 @@
 ---
 
 ## 1. What is a set?
+
+> 🟡 **MEDIUM** · 🧩 **Standalone**: needs nothing before it · *basics, read in 1 minute*
+
 **A set is an unordered collection of distinct objects, called elements (members).**
 - **Unordered:** {1, 2, 3} = {3, 1, 2}
 - **Repeats don't count:** {1, 1, 2} = {1, 2}
@@ -33,6 +39,9 @@
 - Sets are the building block of other discrete structures: relations, graphs, finite state machines…
 
 ## 2. Notation
+
+> 🔴 **TOP PRIORITY** · 🧩 **Standalone**: needs nothing before it · *📜 asked; everything else uses it*
+
 | Symbol | Meaning |
 |---|---|
 | a ∈ A | a **is an element of** A (∈ is "epsilon") |
@@ -72,6 +81,9 @@ A = {x | x is a vowel} · B = {x | x is a letter in "little"} · C = {x | x prec
 
 
 ## 3. Standard number sets
+
+> ⚪ **LOW: skip if short on time** · 🧩 **Standalone**: needs nothing before it · *just know N, Z, Q, R*
+
 | Set | Name | Elements |
 |---|---|---|
 | **N** | natural numbers | {0, 1, 2, 3, …} (this course **includes 0**) |
@@ -85,6 +97,9 @@ A = {x | x is a vowel} · B = {x | x is a letter in "little"} · C = {x | x prec
 **Quiz from slides:** numbers in R but not in Q: **√2, π, e** (any irrational number).
 
 ## 4. Subsets and the empty set
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §2 · *📜 ∈ vs ⊆ T/F, asked twice*
+
 - **S ⊆ T** (S is a **subset** of T): every element of S is also in T. In logic: **∀x (x ∈ S → x ∈ T)**
 - **S ⊂ T** (S is a **proper** subset): S ⊆ T **and** S ≠ T.
 - **Empty set ∅ = { }**: no elements (also called the null set).
@@ -152,6 +167,9 @@ First work out the sets: B = **∅** (no real x has x² = −1) · C = {…, −
 
 
 ## 5. Cardinality |S|
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §1 · *📜 asked, 1-mark objective*
+
 **|S| = the number of DISTINCT elements.** Finite if it's a whole number, otherwise infinite (N, Z, Q, R are infinite).
 
 **Trick:** remove duplicates, then count the **top-level** commas + 1 (an empty set has 0).
@@ -175,6 +193,9 @@ Try first, then tap ✅ Answer.
 
 
 ## 6. Power set
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §4, §5 · *📜 asked, 1-mark objective*
+
 **P(S) (also written 2ˢ) = the set of ALL subsets of S. |P(S)| = 2^|S|**
 
 S = {1, 2, 3}:
@@ -201,6 +222,9 @@ Try first, then tap ✅ Answer.
 
 
 ## 7. Tuples and the Cartesian product
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §5 · *|A × B| = |A|·|B| is all most questions need*
+
 - **Ordered n-tuple** (a₁, a₂, …, aₙ): **order and repetition MATTER** (unlike sets).
   (1, 2) ≠ (2, 1), and (11, 11, 12) ≠ (11, 12). A 2-tuple is an **ordered pair**.
 - **A × B = {(a, b) | a ∈ A and b ∈ B}**: every pairing, with the first from A and the second from B.
@@ -214,6 +238,9 @@ Try first, then tap ✅ Answer.
 **∅ × S = ∅** (since 0 · |S| = 0)
 
 ## 8. Set operations
+
+> 🔴 **TOP PRIORITY** · 🔗 **Needs first:** §2 · *📜 inclusion–exclusion asked 3 times (10 marks)*
+
 | Operation | Symbol | Elements | Set-builder |
 |---|---|---|---|
 | Union | A ∪ B | in A **or** B (or both) | {x \| x ∈ A ∨ x ∈ B} |
@@ -290,6 +317,9 @@ Let x = |Chess ∩ Carrom|.
 
 
 ## 9. Set identities (laws)
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §8 + Logic A4 (same laws) · *needed for §10*
+
 These mirror the logic laws (∪ ↔ ∨, ∩ ↔ ∧, complement ↔ ¬, U ↔ T, ∅ ↔ F):
 | Law | Identities |
 |---|---|
@@ -315,6 +345,9 @@ These mirror the logic laws (∪ ↔ ∨, ∩ ↔ ∧, complement ↔ ¬, U ↔ 
 | Complement: A ∩ Ā = ∅ | {1,2,3} ∩ {4,5,6} = { } | ∅ ✅ |
 
 ## 10. Proofs
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §9 · *📜 asked once (4 marks)*
+
 **(a) De Morgan, complement(A ∩ B) = Ā ∪ B̄, by set-builder:**
 ```
 complement(A ∩ B) = {x | x ∉ A ∩ B}              def. of complement
@@ -370,6 +403,9 @@ A ⊕ B = (A − B) ∪ (B − A)
 
 
 ## 11. Sets as bit strings
+
+> 🟡 **MEDIUM** · 🔗 **Needs first:** §8 + Logic Task 9 · *📜 asked 2021/22 (3 easy marks)*
+
 Fix an order for U, then **1 = in the set, 0 = not**.
 U = {ant, beetle, cicada, dragonfly} (alphabetical):
 - {ant, dragonfly} → **1001**
