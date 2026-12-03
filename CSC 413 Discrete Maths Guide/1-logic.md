@@ -419,9 +419,27 @@ p → q
 
 (In-class Java exercise: (p → q) ↔ r is `return (!p || q) == r;`)
 
-#### 📜 Past question [2019/20 Q1c-ii] (4 marks)
-"Using the table of logical equivalences, demonstrate that [¬p ∧ (p ∨ q)] → q is a tautology."
-**This is exactly the worked example above.** Write it out with a law on every line and finish with "≡ T, so it is a tautology."
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 📝 [2019/20 Q1c-ii] Using the table of logical equivalences, demonstrate that [¬p ∧ (p ∨ q)] → q is a tautology. (4 marks)
+<details><summary>✅ Answer</summary>
+
+```
+[¬p ∧ (p ∨ q)] → q
+≡ [(¬p ∧ p) ∨ (¬p ∧ q)] → q     Distributive law
+≡ [F ∨ (¬p ∧ q)] → q            Negation law
+≡ (¬p ∧ q) → q                  Identity law
+≡ ¬(¬p ∧ q) ∨ q                 Implication (p → q ≡ ¬p ∨ q)
+≡ (¬¬p ∨ ¬q) ∨ q                De Morgan's law
+≡ (p ∨ ¬q) ∨ q                  Double negation
+≡ p ∨ (¬q ∨ q)                  Associative law
+≡ p ∨ T                         Negation law
+≡ T                             Domination law
+```
+It's equivalent to T, so it's a **tautology**. ∎ (Write the law name on every line. That's where the marks are.)
+</details>
 
 ---
 
@@ -456,8 +474,12 @@ p → q
 Satisfiable: p = F, q = T.
 </details>
 
-#### 📜 Past question [2021/22 Q3b] (4 marks)
-Determine whether each is satisfiable: **i.** (p → q) ∧ (p → ¬q) ∧ (¬p → q) ∧ (¬p → ¬q) **ii.** (p ↔ q) ∧ (¬p ↔ q)
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 📝 [2021/22 Q3b] Determine whether each compound proposition is satisfiable. (4 marks)
+**i.** (p → q) ∧ (p → ¬q) ∧ (¬p → q) ∧ (¬p → ¬q) **ii.** (p ↔ q) ∧ (¬p ↔ q)
 <details><summary>✅ Answer</summary>
 
 **i. Unsatisfiable.**
@@ -516,7 +538,20 @@ OR = 11110 · AND = 10100 · XOR = 01010
 2. Look up each part in the data → T or F.
 3. Join them with the symbol (A2) → the final answer.
 
-#### 📜 Past question [2021/22 Q1c] (1 mark each)
+✍ **Example:** Ada is 20 years old, Bola is 18, and Chi is 25.
+- "Ada is older than Bola **and** older than Chi": 20 > 18 **T**, 20 > 25 **F** → T ∧ F = **F**
+- "**If** Chi is older than Ada, **then** Bola is the youngest": 25 > 20 **T**, 18 is the smallest **T** → T → T = **T**
+
+<details><summary>🧪 Your turn: "Bola is older than Ada if and only if Chi is younger than Ada"</summary>
+
+18 > 20 **F**, 25 < 20 **F** → F ↔ F = **T**
+</details>
+
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 📝 [2021/22 Q1c] Find the truth value of each statement. (1 mark each)
 Phones: **A** (256 MB RAM, 32 GB ROM, 8 MP camera) · **B** (288 MB, 64 GB, 4 MP) · **C** (128 MB, 32 GB, 5 MP). Find the truth value of:
 i. C has more ROM or a higher resolution camera than B.
 ii. B has more RAM, more ROM, and a higher resolution camera than A.
@@ -542,18 +577,28 @@ iv. A has more RAM than B if and only if B has more RAM than A.
 
 🪜 **Steps:** for each person's statement, ask **"what must be true for them to say this?"** Then try each possibility and throw out the ones that lead to a contradiction.
 
-#### 📜 Past question [2021/22 Q1d] (2 marks), worked as the example
-Three professors are asked "Does everyone want coffee?" P1: "I don't know." P2: "I don't know." P3: "No, not everyone wants coffee."
-- If P1 did NOT want coffee, P1 would already know the answer is "No". P1 says "I don't know", so **P1 wants coffee**.
-- Same for P2: **P2 wants coffee**.
-- P3 knows P1 and P2 want it. If P3 wanted it too, P3 would say "Yes". P3 says "No", so **P3 doesn't want coffee**.
-- **Answer: the hostess gives coffee to P1 and P2 only.**
+✍ **Example (knights always tell the truth, knaves always lie):** A says "B is a knight." B says "We are opposite types." What are A and B?
+- Try **A = knight** → A tells the truth → B is a knight → B's claim "opposite types" would be true, but they're both knights. ✗ Contradiction.
+- So **A = knave** → A's claim is false → B is a knave. Check: B says "opposite types", but both are knaves, so the claim is false, which fits a knave ✓.
+- **Both are knaves.**
 
-<details><summary>🧪 Your turn (knights always tell the truth, knaves always lie): A says "B is a knight." B says "We are opposite types." What are A and B?</summary>
+<details><summary>🧪 Your turn: A says "We are both knaves." What are A and B?</summary>
 
-Try A = knight → B is a knight → B's claim "opposite types" would be true, but they're both knights. ✗ Contradiction.
-So A = knave → A's claim is false → B is a knave. Check: B says "opposite types", but both are knaves, so it's false, which fits a knave ✓.
-**Both are knaves.**
+If A were a knight, A would be telling the truth, so A would be a knave. ✗ Contradiction.
+So **A is a knave**, and the statement is false: they are NOT both knaves. A is a knave, so **B must be a knight**.
+</details>
+
+---
+### 📜 Past questions on this section
+Try first, then tap ✅ Answer.
+
+#### 📜 Past question: 📝 [2021/22 Q1d] Three professors are asked "Does everyone want coffee?" P1: "I do not know." P2: "I do not know." P3: "No, not everyone wants coffee." The hostess then gives coffee to the right professors. How did she figure it out? (2 marks)
+<details><summary>✅ Answer</summary>
+
+- If P1 did **not** want coffee, P1 would already know the answer is "No". P1 said "I don't know", so **P1 wants coffee**.
+- Same reasoning: **P2 wants coffee**.
+- P3 now knows P1 and P2 want coffee. If P3 also wanted it, P3 would answer "Yes". P3 said "No", so **P3 doesn't want coffee**.
+- **She serves P1 and P2 only.**
 </details>
 
 ---
